@@ -4,6 +4,9 @@ using Runia.Services.Common;
 using Runia.Services.Core.Navigation;
 using Runia.Services.Core.Launcher; // Добавлена ссылка на сервис запуска
 using CommunityToolkit.Mvvm.Input;
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Threading;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -66,7 +69,7 @@ namespace Runia.ViewModels.Windows
                     var progressHandler = new Progress<string>(msg =>
                     {
                         // Возвращаемся в UI поток для обновления свойств
-                        System.Windows.Application.Current.Dispatcher.Invoke(() =>
+                        Dispatcher.UIThread.Post(() =>
                         {
                             // Логика разделения текста: 
                             // Если в логе есть проценты или инфа о скачке — кидаем в мелкий шрифт (CurrentFileName)
@@ -180,7 +183,8 @@ namespace Runia.ViewModels.Windows
             Debug.WriteLine("[MainWindowViewModel] Close command invoked");
             try
             {
-                var win = System.Windows.Application.Current?.Windows.OfType<Runia.Ui.Windows.MainWindow>().FirstOrDefault();
+                var win = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Windows
+                    .OfType<Runia.Ui.Windows.MainWindow>().FirstOrDefault();
                 win?.Close();
             }
             catch (Exception ex)
@@ -195,8 +199,9 @@ namespace Runia.ViewModels.Windows
             Debug.WriteLine("[MainWindowViewModel] Minimize command invoked");
             try
             {
-                var win = System.Windows.Application.Current?.Windows.OfType<Runia.Ui.Windows.MainWindow>().FirstOrDefault();
-                if (win != null) win.WindowState = System.Windows.WindowState.Minimized;
+                var win = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Windows
+                    .OfType<Runia.Ui.Windows.MainWindow>().FirstOrDefault();
+                if (win != null) win.WindowState = Avalonia.Controls.WindowState.Minimized;
             }
             catch (Exception ex)
             {

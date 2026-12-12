@@ -5,7 +5,7 @@ namespace Runia.Services.Common
     {
         void ShowMessage(string message, string title = "Сообщение");
         void ShowError(string message, string title = "Ошибка");
-        bool ShowConfirmation(string message, string title = "Подтверждение");
+        Task<bool> ShowConfirmationAsync(string message, string title = "Подтверждение");
         void ShowMainWindow();
         void ShowLoginWindow();
         void CloseLoginWindow();

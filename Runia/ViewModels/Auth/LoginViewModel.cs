@@ -7,7 +7,6 @@ using Runia.Ui.Windows;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
-using System.Windows;
 
 namespace Runia.ViewModels.Auth
 {
@@ -76,10 +75,20 @@ namespace Runia.ViewModels.Auth
                 
                     _dialog.ShowMainWindow();
                 }
+                else if (result == AuthResult.InvalidCredentials)
+                {
+                    Debug.WriteLine("[LoginCommand] Login rejected: invalid credentials");
+                    _dialog.ShowError("Неверный логин или пароль");
+                }
+                else if (result == AuthResult.NetworkError)
+                {
+                    Debug.WriteLine("[LoginCommand] Login failed because the API is unreachable");
+                    _dialog.ShowError("Не удалось подключиться к серверу. Проверьте подключение к интернету и настройки прокси.", "Нет подключения");
+                }
                 else
                 {
-                    Debug.WriteLine("[LoginCommand] Login failed");
-                    _dialog.ShowError("Неверный логин или пароль");
+                    Debug.WriteLine($"[LoginCommand] Login failed: {result}");
+                    _dialog.ShowError("Не удалось выполнить вход. Попробуйте позже.");
                 }
             }
             catch (Exception ex)

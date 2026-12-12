@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Runia.Services.Auth;
 using Runia.Services.Common;
 using Runia.Services.Core.Navigation;
+using Avalonia.Controls;
 using System.Diagnostics;
 
 
@@ -54,7 +55,7 @@ namespace Runia.ViewModels.Windows
 
             try
             {
-                if (hostControl is System.Windows.Controls.ContentControl cc)
+                if (hostControl is ContentControl cc)
                 {
                     _nav.SetHost(cc);
 

@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +19,7 @@ namespace Runia.Domain.Models
         private string _fullDesc = string.Empty;
         private int _online;
         private List<string> _mods = [];
+        private string? _localImagePath;
 
         [JsonPropertyName("id")]
         public string Id { get => _id; set { if (_id == value) return; _id = value; OnPropertyChanged(nameof(Id)); } }
@@ -48,6 +49,19 @@ namespace Runia.Domain.Models
             }
         }
 
+        [JsonIgnore]
+        public string? LocalImagePath
+        {
+            get => _localImagePath;
+            set
+            {
+                if (_localImagePath == value) return;
+                _localImagePath = value;
+                OnPropertyChanged(nameof(LocalImagePath));
+                OnPropertyChanged(nameof(DisplayImageUrl));
+            }
+        }
+
         [JsonPropertyName("modsHash")]
         public string ModsHash { get => _modsHash; set { if (_modsHash == value) return; _modsHash = value ?? string.Empty; OnPropertyChanged(nameof(ModsHash)); } }
 
@@ -70,9 +84,9 @@ namespace Runia.Domain.Models
         }
 
         [JsonIgnore]
-        public string DisplayImageUrl => string.IsNullOrWhiteSpace(ImageUrl)
-            ? "pack://application:,,,/Runia;component/assets/Images/news_default.png"
-            : ImageUrl;
+        public string DisplayImageUrl => !string.IsNullOrWhiteSpace(LocalImagePath)
+            ? LocalImagePath
+            : "avares://Runia/assets/Images/news_default.png";
 
         public event PropertyChangedEventHandler? PropertyChanged;
 

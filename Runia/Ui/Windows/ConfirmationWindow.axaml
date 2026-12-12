@@ -1,0 +1,29 @@
+<Window x:Class="Runia.Ui.Windows.ConfirmationWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="420"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        SystemDecorations="None"
+        Background="Transparent">
+    <Border Padding="24"
+            CornerRadius="16"
+            Background="{DynamicResource BackgroundBrush}"
+            BorderBrush="{DynamicResource AccentBrush}"
+            BorderThickness="1">
+        <StackPanel Spacing="16">
+            <TextBlock x:Name="TitleText"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryBrush}" />
+            <TextBlock x:Name="MessageText"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextBrush}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                <Button Content="Отмена" MinWidth="100" Click="CancelClick" />
+                <Button Content="Продолжить" MinWidth="120" Click="ConfirmClick" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

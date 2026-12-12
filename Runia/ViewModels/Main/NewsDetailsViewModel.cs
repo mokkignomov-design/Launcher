@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Runia.Domain.Models;
 using Runia.Services.Core.Navigation;
@@ -20,10 +20,7 @@ namespace Runia.ViewModels.Main
                 if (!string.IsNullOrWhiteSpace(SelectedNews?.LocalImagePath))
                     return SelectedNews!.LocalImagePath!;
 
-                if (!string.IsNullOrWhiteSpace(SelectedNews?.ImageUrl))
-                    return SelectedNews!.ImageUrl;
-
-                return "pack://application:,,,/Runia;component/assets/Images/news_default.png";
+                return "avares://Runia/assets/Images/news_default.png";
             }
         }
 

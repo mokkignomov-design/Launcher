@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Runia.Domain.Models;
 using Runia.Services.Common;
 using Runia.Services.Core.Infrastructure.Configuration;
+using Runia.Services.Core.Infrastructure.Network;
 using Runia.Services.Core.Navigation;
 using Runia.Services.Core.Launcher;
 using System;
@@ -20,16 +21,26 @@ namespace Runia.ViewModels.Main
         private readonly IDialogService dialogService;
         private readonly LauncherService _launcher;
         private readonly ServerClient _serverClient;
+        private readonly IAppConfig _config;
+        private readonly IImageDownloader _imageDownloader;
 
         // Для отмены предыдущих запросов
         private CancellationTokenSource? _loadCts;
 
-        public ServerViewModel(INavigationService nav, IDialogService dialog, LauncherService launcher, ServerClient serverClient)
+        public ServerViewModel(
+            INavigationService nav,
+            IDialogService dialog,
+            LauncherService launcher,
+            ServerClient serverClient,
+            IAppConfig config,
+            IImageDownloader imageDownloader)
         {
             navigationService = nav;
             dialogService = dialog;
             _launcher = launcher;
             _serverClient = serverClient;
+            _config = config;
+            _imageDownloader = imageDownloader;
 
             Debug.WriteLine("[ServerViewModel] Constructor called");
             LoadServersAsync();
@@ -89,6 +100,7 @@ namespace Runia.ViewModels.Main
                 foreach (var pack in result.Data ?? [])
                 {
                     Servers.Add(pack);
+                    _ = LoadServerImageAsync(pack);
                 }
 
                 Debug.WriteLine($"[ServerViewModel] Successfully loaded {Servers.Count} servers");
@@ -106,6 +118,28 @@ namespace Runia.ViewModels.Main
             {
                 IsLoading = false;
             }
+        }
+
+        private async Task LoadServerImageAsync(ServerPack server)
+        {
+            if (string.IsNullOrWhiteSpace(server.ImageUrl))
+                return;
+
+            var imageUrl = server.ImageUrl;
+            if (!Uri.TryCreate(imageUrl, UriKind.Absolute, out var absoluteUri))
+            {
+                if (!Uri.TryCreate(_config.ApiBaseUrl, UriKind.Absolute, out var baseUri) ||
+                    !Uri.TryCreate(baseUri, imageUrl, out absoluteUri))
+                {
+                    Debug.WriteLine($"[ServerViewModel] Invalid image URL for {server.Title}: {imageUrl}");
+                    return;
+                }
+            }
+
+            server.ImageUrl = absoluteUri.AbsoluteUri;
+            var localPath = await _imageDownloader.GetLocalPathAsync(absoluteUri.AbsoluteUri);
+            if (!string.IsNullOrWhiteSpace(localPath))
+                server.LocalImagePath = localPath;
         }
 
         [RelayCommand]

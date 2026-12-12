@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Runia.Domain.Models;
 using Runia.Services.Core.Infrastructure.Network;
+using Runia.Services.Core.Infrastructure.Configuration;
 using Runia.Services.Common;
 using Runia.Services.Core.Navigation;
 using System.Collections.ObjectModel;
@@ -17,6 +18,7 @@ namespace Runia.ViewModels.Main
         private readonly INavigationService _nav;
         private readonly NewsClient _newsClient;
         private readonly IImageDownloader _imageDownloader;
+        private readonly IAppConfig _config;
 
         [ObservableProperty]
         private ObservableCollection<NewsItem> newsItems = [];
@@ -25,13 +27,15 @@ namespace Runia.ViewModels.Main
             IDialogService dialog,
             INavigationService nav,
             NewsClient newsClient,
-            IImageDownloader imageDownloader
+            IImageDownloader imageDownloader,
+            IAppConfig config
         )
         {
             _dialog = dialog;
             _nav = nav;
             _newsClient = newsClient;
             _imageDownloader = imageDownloader;
+            _config = config;
 
             Debug.WriteLine("[HomeViewModel] Constructor called");
             _ = InitDataAsync();
@@ -110,12 +114,25 @@ namespace Runia.ViewModels.Main
         {
             try
             {
-                var path = await _imageDownloader.GetLocalPathAsync(item.ImageUrl);
-                if (!string.IsNullOrWhiteSpace(path))
+                if (string.IsNullOrWhiteSpace(item.ImageUrl))
+                    return;
+
+                var imageUrl = item.ImageUrl;
+                if (!Uri.TryCreate(imageUrl, UriKind.Absolute, out var absoluteUri))
                 {
-                    // Set local path on model; UI layer will convert this path to ImageSource
-                    item.LocalImagePath = path;
+                    if (!Uri.TryCreate(_config.ApiBaseUrl, UriKind.Absolute, out var baseUri) ||
+                        !Uri.TryCreate(baseUri, imageUrl, out absoluteUri))
+                    {
+                        Debug.WriteLine($"[HomeViewModel] Invalid image URL for {item.Title}: {imageUrl}");
+                        return;
+                    }
                 }
+
+                var resolvedUrl = absoluteUri.AbsoluteUri;
+                item.ImageUrl = resolvedUrl;
+                var path = await _imageDownloader.GetLocalPathAsync(resolvedUrl);
+                if (!string.IsNullOrWhiteSpace(path))
+                    item.LocalImagePath = path;
             }
             catch (Exception ex)
             {

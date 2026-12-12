@@ -1,0 +1,80 @@
+<Window x:Class="Runia.Ui.Windows.LoginWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Background="Transparent"
+        Title="Runia — вход"
+        Height="520"
+        Width="860">
+    <Border x:Name="MainBorder"
+            Background="{DynamicResource BackgroundBrush}"
+            BorderBrush="#26FFFFFF"
+            BorderThickness="1"
+            CornerRadius="28"
+            ClipToBounds="True">
+        <Grid ColumnDefinitions="1.05*,0.95*">
+            <Border Grid.Column="0" Background="{DynamicResource BackgroundBrush}">
+                <ContentControl x:Name="LoginContentHost"
+                                Margin="42,30"
+                                VerticalAlignment="Center"
+                                Content="{Binding CurrentPageViewModel}"
+                                Focusable="False"
+                                IsTabStop="False" />
+            </Border>
+
+            <Grid Grid.Column="1" ClipToBounds="True">
+                <Image Source="avares://Runia/assets/Images/Back2.png"
+                       Stretch="UniformToFill"
+                       PointerPressed="OnPointerPressed" />
+                <Border Background="{DynamicResource LoginBannerOverlayBrush}"
+                        IsHitTestVisible="False"/>
+                <Border Height="270"
+                        VerticalAlignment="Bottom"
+                        Background="{DynamicResource LoginBannerBottomBrush}"
+                        IsHitTestVisible="False"/>
+                <Grid Margin="34">
+                    <TextBlock Text="RUNIA"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Top"
+                               FontFamily="avares://Runia/assets/Fonts/#Gabriela"
+                               FontSize="20"
+                               Foreground="{DynamicResource LoginBannerTextBrush}"
+                               LetterSpacing="4" />
+                    <StackPanel VerticalAlignment="Bottom" Spacing="8">
+                        <Border Width="38"
+                                Height="3"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource PrimaryBrush}"
+                                CornerRadius="2" />
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="ТВОЯ ИГРА."
+                                       FontSize="26"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource LoginBannerTextBrush}" />
+                            <TextBlock Text="ТВОЁ СООБЩЕСТВО."
+                                       FontSize="26"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource LoginBannerTextBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <TextBlock Text="Присоединяйся к Runia — миру без P2W."
+                                   FontSize="13"
+                                   LineHeight="19"
+                                   Foreground="{DynamicResource LoginBannerTextBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+                <Button Classes="WindowCloseButton"
+                        Content="×"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,22,22,0"
+                        Command="{Binding CloseCommand}" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

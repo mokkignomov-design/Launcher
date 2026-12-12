@@ -7,7 +7,9 @@ using Runia.Services.Installers;
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
-using System.Windows;
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Threading;
 using Runia.Services.Core.Infrastructure.Network.Clients;
 
 
@@ -171,7 +173,7 @@ namespace Runia.Services.Core.Launcher
                     {
                         name = "RuniaSkinAPI",
                         type = "CustomSkinAPI",
-                        root = "https://api.runia.su/api/v1/skins/info/"
+                        root = "https://api.runia.su/api/skins/launcher/"
                     };
 
                     string extraListJson = JsonSerializer.Serialize(runiaExtraSkinSource, _jsonOptions);
@@ -201,9 +203,10 @@ namespace Runia.Services.Core.Launcher
 
                     if (Runia.Properties.Settings.Default.AutoCloseLauncher)
                     {
-                        Application.Current.Dispatcher.Invoke(() =>
+                        Dispatcher.UIThread.Post(() =>
                         {
-                            var mainWin = Application.Current.Windows.OfType<Runia.Ui.Windows.MainWindow>().FirstOrDefault();
+                            var mainWin = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Windows
+                                .OfType<Runia.Ui.Windows.MainWindow>().FirstOrDefault();
                             mainWin?.Hide();
                         });
                     }
@@ -224,13 +227,14 @@ namespace Runia.Services.Core.Launcher
 
                             if (Runia.Properties.Settings.Default.AutoCloseLauncher)
                             {
-                                Application.Current.Dispatcher.Invoke(() =>
+                                Dispatcher.UIThread.Post(() =>
                                 {
-                                    var mainWin = Application.Current.Windows.OfType<Runia.Ui.Windows.MainWindow>().FirstOrDefault();
+                                    var mainWin = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Windows
+                                        .OfType<Runia.Ui.Windows.MainWindow>().FirstOrDefault();
                                     if (mainWin != null)
                                     {
                                         mainWin.Show();
-                                        mainWin.WindowState = WindowState.Normal;
+                                        mainWin.WindowState = Avalonia.Controls.WindowState.Normal;
                                         mainWin.Activate();
                                     }
                                 });

@@ -1,8 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
+using Avalonia.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using System.Diagnostics;
 
@@ -13,7 +12,7 @@ namespace Runia.Services.Core.Navigation
         private readonly Dictionary<Type, Type> _mappings = [];
         private object? _host;
         private object? _currentViewModel;
-        private readonly Dictionary<Type, FrameworkElement> _viewCache = [];
+        private readonly Dictionary<Type, Control> _viewCache = [];
 
         public object? CurrentViewModel => _currentViewModel;
         // Expose the current host so callers can decide whether to clear it
@@ -21,9 +20,11 @@ namespace Runia.Services.Core.Navigation
 
         public void SetHost(object? host)
         {
+            if (ReferenceEquals(_host, host))
+                return;
+
             _host = host;
             _currentViewModel = null;
-            // Если host = null, то очищаем кэш (окно закрывается)
             if (host == null)
             {
                 ClearCache();
@@ -37,7 +38,7 @@ namespace Runia.Services.Core.Navigation
             _currentViewModel = null;
         }
 
-        public void RegisterMapping<TViewModel, TView>() where TView : FrameworkElement
+        public void RegisterMapping<TViewModel, TView>() where TView : Control
         {
             _mappings[typeof(TViewModel)] = typeof(TView);
         }
@@ -81,7 +82,7 @@ namespace Runia.Services.Core.Navigation
             if (viewType == null) return;
 
 
-            FrameworkElement? view = null;
+            Control? view = null;
 
             // 0. Check cache first
             try
@@ -100,18 +101,18 @@ namespace Runia.Services.Core.Navigation
             if (view == null)
             {
                 // 1. Пытаемся достать из DI (если страница там есть)
-                try { view = App.Services.GetService(viewType) as FrameworkElement; } catch (Exception ex) { Debug.WriteLine($"[NavigationService] DI resolution failed: {ex}"); }
+                try { view = App.Services.GetService(viewType) as Control; } catch (Exception ex) { Debug.WriteLine($"[NavigationService] DI resolution failed: {ex}"); }
 
                 // 2. Fallback: Создаем вручную, передавая ViewModel в конструктор
                 if (view == null)
                 {
-                    try { view = Activator.CreateInstance(viewType, viewModel) as FrameworkElement; } catch (Exception ex) { Debug.WriteLine($"[NavigationService] Activator with VM failed: {ex}"); }
+                    try { view = Activator.CreateInstance(viewType, viewModel) as Control; } catch (Exception ex) { Debug.WriteLine($"[NavigationService] Activator with VM failed: {ex}"); }
                 }
 
                 // 3. Last Resort: Создаем пустую страницу
                 if (view == null)
                 {
-                    try { view = Activator.CreateInstance(viewType) as FrameworkElement; } catch (Exception ex) { Debug.WriteLine($"[NavigationService] Activator empty failed: {ex}"); }
+                    try { view = Activator.CreateInstance(viewType) as Control; } catch (Exception ex) { Debug.WriteLine($"[NavigationService] Activator empty failed: {ex}"); }
                 }
 
                 if (view != null)

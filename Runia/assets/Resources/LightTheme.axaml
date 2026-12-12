@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#E9E9D2" />
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#FDFDF7" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#DA9EA8" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="#7AAB9B" />
+    <SolidColorBrush x:Key="LoginButtonBrush" Color="#B96878" />
+    <SolidColorBrush x:Key="LoginBannerTextBrush" Color="#4A424A" />
+    <SolidColorBrush x:Key="LoginCloseBackgroundBrush" Color="#55FFFFFF" />
+    <LinearGradientBrush x:Key="LoginBannerOverlayBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#22FDFDF7" Offset="0" />
+        <GradientStop Color="#11FDFDF7" Offset="0.55" />
+        <GradientStop Color="#00FDFDF7" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LoginBannerBottomBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#00FDFDF7" Offset="0" />
+        <GradientStop Color="#DDFDFDF7" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="TextBrush" Color="#5D535E" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#DA9EA8" />
+    <SolidColorBrush x:Key="HighlightBrush" Color="#E8B5C0" />
+    <SolidColorBrush x:Key="GrayBrush" Color="#7A727D" />
+    <SolidColorBrush x:Key="DarkGrayBrush" Color="#4A424A" />
+    <SolidColorBrush x:Key="DarkerGrayBrush" Color="#3D353D" />
+    <SolidColorBrush x:Key="PlaceholderBrush" Color="#9A9EAB" />
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#FDFDF7" />
+    <SolidColorBrush x:Key="SidebarIconBrush" Color="#7A727D" />
+    <SolidColorBrush x:Key="SidebarHighlightBrush" Color="#E8B5C0" />
+    <SolidColorBrush x:Key="LoadingPanelBackgroundBrush" Color="#BBFFFFFF" />
+    <SolidColorBrush x:Key="ServerCardBackgroundBrush" Color="#FDFDF7" />
+    <SolidColorBrush x:Key="NavPanelBackgroundBrush" Color="#DEDECF" />
+    <SolidColorBrush x:Key="InputPanelBackgroundBrush" Color="#EAEAE1" />
+    <SolidColorBrush x:Key="InputPanelBorderBrush" Color="#CADED6" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#F1F1E8" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#CADED6" />
+    <SolidColorBrush x:Key="ServerBackGround" Color="#F4F4EA" />
+    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#ECD7D0" />
+</ResourceDictionary>

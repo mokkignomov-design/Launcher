@@ -1,7 +1,11 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using Microsoft.Extensions.Logging;
-using Microsoft.Win32;
 using Runia.Services.Common;
 using Runia.Services.Core.Infrastructure.Configuration;
 using Runia.Services.Core.Infrastructure.Network.Clients;
@@ -10,7 +14,6 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
-using System.Windows.Media.Imaging;
 
 namespace Runia.ViewModels.Main
 {
@@ -61,10 +64,24 @@ namespace Runia.ViewModels.Main
         [ObservableProperty] private string role = string.Empty;
         [ObservableProperty] private bool isLoadingProfile;
         [ObservableProperty] private string profileLoadError = string.Empty;
-        [ObservableProperty] private BitmapSource? skinSource;
+        [ObservableProperty] private Bitmap? skinSource;
         [ObservableProperty] private string skinPath = string.Empty;
         [ObservableProperty] private bool isLoadingSkin;
-        [ObservableProperty] private int selectedTabIndex = 0;
+        [ObservableProperty] private int selectedTabIndex;
+
+        public bool HasProfileLoadError => !string.IsNullOrWhiteSpace(ProfileLoadError);
+        public bool IsHomeTabSelected => SelectedTabIndex == 0;
+        public bool IsSecurityTabSelected => SelectedTabIndex == 1;
+        public bool IsPaymentHistoryTabSelected => SelectedTabIndex == 2;
+
+        partial void OnProfileLoadErrorChanged(string value) => OnPropertyChanged(nameof(HasProfileLoadError));
+
+        partial void OnSelectedTabIndexChanged(int value)
+        {
+            OnPropertyChanged(nameof(IsHomeTabSelected));
+            OnPropertyChanged(nameof(IsSecurityTabSelected));
+            OnPropertyChanged(nameof(IsPaymentHistoryTabSelected));
+        }
 
         private async Task InitializeAsync()
         {
@@ -164,22 +181,25 @@ namespace Runia.ViewModels.Main
         [RelayCommand]
         private async Task LoadSkinAsync()
         {
-            var openFileDialog = new OpenFileDialog
+            var owner = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow
+                ?? throw new InvalidOperationException("The launcher window is not available.");
+            var selectedFiles = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
             {
-                Filter = "Minecraft Skin (*.png)|*.png",
-                Title = "Выберите файл скина (64x64)"
-            };
+                Title = "Выберите файл скина (64x64)",
+                AllowMultiple = false,
+                FileTypeFilter = [new FilePickerFileType("Minecraft Skin") { Patterns = ["*.png"] }]
+            });
 
-            if (openFileDialog.ShowDialog() != true)
+            if (selectedFiles.Count == 0)
                 return;
 
             IsLoadingSkin = true;
             try
             {
-                string filePath = openFileDialog.FileName;
-                bool success = await _skinService.UploadSkinAsync(filePath, Username);
+                string filePath = selectedFiles[0].Path.LocalPath;
+                var uploadResult = await _skinService.UploadSkinAsync(filePath, Username);
 
-                if (success)
+                if (uploadResult.IsSuccess)
                 {
                     SkinPath = filePath;
                     UpdateSkin(filePath);
@@ -188,7 +208,13 @@ namespace Runia.ViewModels.Main
                 }
                 else
                 {
-                    _dialog.ShowError("Сервер отклонил файл. Проверьте формат PNG и размер.", "Ошибка");
+                    var errorMessage = uploadResult.StatusCode switch
+                    {
+                        404 => "API вернул 404: маршрут загрузки скинов не найден. Проверьте версию и маршрутизацию API.",
+                        int statusCode => $"API отклонил загрузку (HTTP {statusCode}). Проверьте требования сервера к скину.",
+                        _ => "Не удалось связаться с API. Проверьте подключение и настройки прокси."
+                    };
+                    _dialog.ShowError(errorMessage, "Ошибка загрузки скина");
                 }
             }
             catch (Exception ex)
@@ -208,15 +234,10 @@ namespace Runia.ViewModels.Main
 
             try
             {
-                var bitmap = new BitmapImage();
-                bitmap.BeginInit();
-                bitmap.UriSource = new Uri(path, UriKind.RelativeOrAbsolute);
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
-                bitmap.EndInit();
-                bitmap.Freeze();
-
+                var bitmap = new Bitmap(path);
+                var previous = SkinSource;
                 SkinSource = bitmap;
+                previous?.Dispose();
             }
             catch (Exception ex)
             {

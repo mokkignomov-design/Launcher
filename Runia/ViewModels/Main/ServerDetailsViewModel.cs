@@ -5,6 +5,7 @@ using Runia.Services.Core.Navigation;
 using Runia.Services.Core.Launcher;
 using Runia.Services.Common;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Text.Json;
 
@@ -58,10 +59,15 @@ namespace Runia.ViewModels.Main
         {
             if (si == null) return;
 
+            if (_selectedServer is not null)
+                _selectedServer.PropertyChanged -= OnSelectedServerPropertyChanged;
+            _selectedServer = si;
+            _selectedServer.PropertyChanged += OnSelectedServerPropertyChanged;
+
             ServerName = si.Title;
             ServerDescription = si.ShortDesc;
             PlayerCount = si.Online;
-            ImageUrl = si.ImageUrl ?? string.Empty;
+            ImageUrl = si.DisplayImageUrl;
             FullDescription = si.FullDesc ?? string.Empty;
             // Если сервер уже содержит список модов от API - используем его сразу,
             // иначе попытаемся подгрузить дополнительные детали из локального appsettings.json
@@ -88,14 +94,22 @@ namespace Runia.ViewModels.Main
         }
 
         public string DisplayImageUrl => string.IsNullOrWhiteSpace(ImageUrl)
-            ? "pack://application:,,,/Runia;component/assets/Images/news_default.png"
+            ? "avares://Runia/assets/Images/news_default.png"
             : ImageUrl;
+
+        private Runia.Domain.Models.ServerPack? _selectedServer;
 
         [ObservableProperty]
         private string fullDescription = string.Empty;
 
         [ObservableProperty]
         private ObservableCollection<string> mods = [];
+
+        private void OnSelectedServerPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (ReferenceEquals(sender, _selectedServer) && e.PropertyName == nameof(Runia.Domain.Models.ServerPack.DisplayImageUrl))
+                ImageUrl = _selectedServer.DisplayImageUrl;
+        }
 
         private void LoadDetailsForServer(Runia.Domain.Models.ServerPack si)
         {
@@ -121,7 +135,8 @@ namespace Runia.ViewModels.Main
                                 (el.TryGetProperty("id", out var idEl) && idEl.GetString() == si.Id.ToString()))
                             {
                                 if (el.TryGetProperty("fullDesc", out var full)) FullDescription = full.GetString() ?? string.Empty;
-                                if (el.TryGetProperty("imageUrl", out var icon)) ImageUrl = icon.GetString() ?? string.Empty;
+                                if (string.IsNullOrWhiteSpace(ImageUrl) && el.TryGetProperty("imageUrl", out var icon))
+                                    ImageUrl = icon.GetString() ?? string.Empty;
                                 if (el.TryGetProperty("mods", out var modsEl))
                                 {
                                     Mods = [];

@@ -1,0 +1,203 @@
+﻿<Application x:Class="Runia.App"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Runia"
+             xmlns:common="using:Runia.Services.Common"
+             xmlns:auth="using:Runia.ViewModels.Auth"
+             xmlns:pagesAuth="using:Runia.Ui.PagesUser">
+    <Application.DataTemplates>
+        <DataTemplate DataType="{x:Type auth:LoginViewModel}"><pagesAuth:LoginPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type auth:RegisterViewModel}"><pagesAuth:RegisterPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type auth:ForgotPasswordViewModel}"><pagesAuth:ForgotPasswordPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type auth:ResetPasswordViewModel}"><pagesAuth:ResetPasswordPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type auth:ConfirmEmailViewModel}"><pagesAuth:ConfirmEmailPage /></DataTemplate>
+    </Application.DataTemplates>
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://Runia/assets/Resources/DarkTheme.axaml" />
+                <ResourceInclude Source="avares://Runia/assets/Resources/AppResources.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <FontFamily x:Key="MainLogoFont">avares://Runia/assets/Fonts/#Gabriela</FontFamily>
+            <local:BoolToInvertBoolConverter x:Key="BoolToInvertBoolConverter" />
+            <common:ImageSourceValueConverter x:Key="ImageSourceConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+    <Application.Styles>
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Light" Accent="#DA9EA8" />
+                <ColorPaletteResources x:Key="Dark" Accent="#E4BCD6" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontFamily" Value="Segoe UI, Arial" />
+        </Style>
+        <Style Selector="TextBlock.HeaderText">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.HintText">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource GrayBrush}" />
+        </Style>
+        <Style Selector="Button.PrimaryButtonStyle">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="#201820" />
+            <Setter Property="Padding" Value="15,8" />
+        </Style>
+        <Style Selector="Button.LoginPrimaryButton">
+            <Setter Property="Background" Value="{DynamicResource LoginButtonBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Padding" Value="15,8" />
+        </Style>
+        <Style Selector="Button.GhostButtonStyle">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource GrayBrush}" />
+        </Style>
+        <Style Selector="Button.TextButtonStyle">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource GrayBrush}" />
+        </Style>
+        <Style Selector="Button.TransparentButtonStyle">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Button.SocialButtonStyle">
+            <Setter Property="Width" Value="48" />
+            <Setter Property="Height" Value="48" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+        <Style Selector="Button.WindowCloseButton">
+            <Setter Property="Width" Value="36" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Foreground" Value="{DynamicResource LoginBannerTextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource LoginCloseBackgroundBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="18" />
+        </Style>
+        <Style Selector="Border.ModernCard, Border.CharacterCardStyle, Border.ServerCardStyle, Border.NewsCardStyle, Border.HeroBorderStyle">
+            <Setter Property="Background" Value="{DynamicResource ServerCardBackgroundBrush}" />
+            <Setter Property="CornerRadius" Value="16" />
+        </Style>
+        <Style Selector="Border.ModernCard, Border.CharacterCardStyle, Border.ServerCardStyle">
+            <Setter Property="Padding" Value="16" />
+        </Style>
+        <Style Selector="Border.NewsCardStyle, Border.HeroBorderStyle">
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style Selector="Border.HeroBorderStyle">
+            <Setter Property="Height" Value="160" />
+            <Setter Property="Margin" Value="0,0,0,20" />
+            <Setter Property="CornerRadius" Value="15" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+        <Style Selector="Border.NewsCardStyle, Border.ServerCardStyle">
+            <Setter Property="RenderTransform" Value="scale(1)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.16" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.NewsCardStyle:pointerover, Border.ServerCardStyle:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.015)" />
+        </Style>
+        <Style Selector="ComboBox.PremiumComboBoxStyle">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+        </Style>
+        <Style Selector="ProgressBar.GoogleProgressStyle">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+        </Style>
+        <Style Selector="ScrollViewer.GooglePageScroll">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="TextBox.ModernTextBox, TextBox.PasswordBoxStyle">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,8" />
+        </Style>
+        <Style Selector="TextBox.LoginInput">
+            <Setter Property="Background" Value="#1AFFFFFF" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="#35FFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,12" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style Selector="Button.CircleBackButtonStyle">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="CheckBox.CheckBoxStyle">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        </Style>
+        <Style Selector="RadioButton.NavRadioStyle, Button.NavActionStyle">
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="RadioButton.NavRadioStyle">
+            <Setter Property="Template">
+                <ControlTemplate TargetType="RadioButton">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.NavRadioStyle:checked">
+            <Setter Property="Background" Value="{DynamicResource SidebarHighlightBrush}" />
+        </Style>
+        <Style Selector="TextBlock.NavIconStyle">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="{DynamicResource SidebarIconBrush}" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.NavTextStyle">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="10,0,0,0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Slider.ModernSliderStyle">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+        </Style>
+        <Style Selector="ToggleSwitch.iOSToggleStyle">
+            <Setter Property="OnContent" Value="" />
+            <Setter Property="OffContent" Value="" />
+            <Setter Property="Width" Value="52" />
+            <Setter Property="MinWidth" Value="52" />
+            <Setter Property="MaxWidth" Value="52" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TabControl.HiddenTabControlStyle">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </Application.Styles>
+</Application>

@@ -21,6 +21,7 @@ namespace Runia.Services.Auth
 
         public string? AccessToken { get; private set; }
         public string? RefreshToken { get; private set; }
+        public NetworkError LastRefreshError { get; private set; }
 
         public UserProfile? CurrentUser { get; private set; }
         public List<ServerInfo> CachedServers { get; private set; } = [];
@@ -146,10 +147,14 @@ namespace Runia.Services.Auth
             await _refreshLock.WaitAsync(ct);
             try
             {
-                // Предпочитаем использовать текущий in-memory refresh token если он есть
+                LastRefreshError = NetworkError.None;
                 var (_, storedRefresh, storedUsername) = await _tokenStore.GetTokensAsync();
                 var refresh = !string.IsNullOrWhiteSpace(RefreshToken) ? RefreshToken : storedRefresh;
-                if (string.IsNullOrWhiteSpace(refresh)) return false;
+                if (string.IsNullOrWhiteSpace(refresh))
+                {
+                    LastRefreshError = NetworkError.Unauthorized;
+                    return false;
+                }
 
                 var req = new { refreshToken = refresh };
                 var res = await _api.PostAsync<object, AuthResponse>("api/auth/refresh", req, ct);
@@ -169,6 +174,7 @@ namespace Runia.Services.Auth
                     return true;
                 }
 
+                LastRefreshError = res.Error;
                 return false;
             }
             finally
@@ -184,6 +190,7 @@ namespace Runia.Services.Auth
 
             AccessToken = access;
             RefreshToken = refresh;
+            LastRefreshError = NetworkError.None;
             _rememberSession = true;
             CurrentUser = new UserProfile { Name = storedUsername ?? "Player", Rank = "Player", Balance = 0 };
             return AuthResult.Success;

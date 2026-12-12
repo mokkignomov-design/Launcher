@@ -1,0 +1,115 @@
+<UserControl x:Class="Runia.Ui.PagesUser.RegisterPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:Runia.Ui.PagesUser"
+             xmlns:vm="using:Runia.ViewModels.Auth"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="450"
+             Background="Transparent">
+
+    <StackPanel Margin="20" VerticalAlignment="Center">
+        <TextBlock Text="Регистрация" 
+                   FontSize="40"
+                   FontFamily="avares://Runia/assets/Fonts/#Gabriela"
+                   Foreground="{DynamicResource PrimaryBrush}"
+                   HorizontalAlignment="Center" 
+                   Margin="0,0,0,25"/>
+
+        <Border Margin="0,0,0,10" CornerRadius="8"
+                Background="{DynamicResource InputPanelBackgroundBrush}"
+                BorderBrush="{DynamicResource InputPanelBorderBrush}" 
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="👤" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
+                           Foreground="{DynamicResource PlaceholderBrush}"/>
+
+                <Grid Grid.Column="1">
+                    <TextBox x:Name="UsernameText" 
+                             Background="Transparent"
+                             Foreground="{DynamicResource TextBrush}"
+                             BorderThickness="0"
+                             Padding="0,10,10,10" 
+                             VerticalContentAlignment="Center"
+                             Watermark="Имя пользователя"
+                             Text="{Binding Username}"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Margin="0,0,0,10" CornerRadius="8"
+                Background="{DynamicResource InputPanelBackgroundBrush}"
+                BorderBrush="{DynamicResource InputPanelBorderBrush}" 
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="✉" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
+                           Foreground="{DynamicResource PlaceholderBrush}"/>
+
+                <Grid Grid.Column="1">
+                    <TextBox x:Name="EmailText" 
+                             Background="Transparent"
+                             Foreground="{DynamicResource TextBrush}"
+                             BorderThickness="0"
+                             Padding="0,10,10,10" 
+                             VerticalContentAlignment="Center"
+                             Watermark="Email"
+                             Text="{Binding Email}"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <StackPanel Margin="0,0,0,20">
+            <Border CornerRadius="8"
+                    Background="{DynamicResource InputPanelBackgroundBrush}"
+                    BorderBrush="{DynamicResource InputPanelBorderBrush}" 
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="🔒" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
+                               Foreground="{DynamicResource PlaceholderBrush}"/>
+
+                    <Grid Grid.Column="1">
+                        <TextBox PasswordChar="●" x:Name="PassBox" 
+                                     Background="Transparent"
+                                     Foreground="{DynamicResource TextBrush}"
+                                     BorderThickness="0"
+                                     Padding="0,10,10,10"
+                                     VerticalContentAlignment="Center"
+                                     Watermark="Придумайте пароль"
+                                     Text="{Binding Password, Mode=TwoWay}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <TextBlock FontSize="10" Margin="5,2,0,0">
+                
+            </TextBlock>
+        </StackPanel>
+
+        <Button Content="Зарегистрироваться"
+                Classes="PrimaryButtonStyle"
+                Command="{Binding RegisterCommand}"
+                Height="39" 
+                Width="276"/>
+
+        <Button HorizontalAlignment="Center" 
+                Margin="0,15,0,0"
+                Classes="TransparentButtonStyle"
+                Command="{Binding BackToLoginCommand}">
+            <TextBlock Text="Вернуться ко входу" Foreground="{DynamicResource SecondaryBrush}"/>
+        </Button>
+    </StackPanel>
+</UserControl>

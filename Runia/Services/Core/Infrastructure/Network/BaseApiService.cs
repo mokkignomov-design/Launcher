@@ -79,6 +79,11 @@ public sealed class BaseApiService(HttpClient httpClient, ILogger<BaseApiService
             logger.LogWarning(ex, "GET cancelled: {Url}", url);
             return Result<T?>.Fail(NetworkError.Timeout, "Request timeout");
         }
+        catch (OperationCanceledException ex)
+        {
+            logger.LogWarning(ex, "GET timed out: {Url}", url);
+            return Result<T?>.Fail(NetworkError.Timeout, "Request timed out");
+        }
         catch (HttpRequestException ex)
         {
             logger.LogWarning(ex, "GET network error: {Url}", url);
@@ -120,6 +125,11 @@ public sealed class BaseApiService(HttpClient httpClient, ILogger<BaseApiService
             logger.LogWarning(ex, "POST cancelled: {Url}", url);
             return Result<TOut?>.Fail(NetworkError.Timeout, "Request timeout");
         }
+        catch (OperationCanceledException ex)
+        {
+            logger.LogWarning(ex, "POST timed out: {Url}", url);
+            return Result<TOut?>.Fail(NetworkError.Timeout, "Request timed out");
+        }
         catch (HttpRequestException ex)
         {
             logger.LogWarning(ex, "POST network error: {Url}", url);
@@ -160,6 +170,11 @@ public sealed class BaseApiService(HttpClient httpClient, ILogger<BaseApiService
             logger.LogWarning(ex, "POST cancelled: {Url}", url);
             return Result<bool>.Fail(NetworkError.Timeout, "Request timeout");
         }
+        catch (OperationCanceledException ex)
+        {
+            logger.LogWarning(ex, "POST timed out: {Url}", url);
+            return Result<bool>.Fail(NetworkError.Timeout, "Request timed out");
+        }
         catch (HttpRequestException ex)
         {
             logger.LogWarning(ex, "POST network error: {Url}", url);
@@ -195,6 +210,11 @@ public sealed class BaseApiService(HttpClient httpClient, ILogger<BaseApiService
         {
             logger.LogWarning(ex, "PUT cancelled: {Url}", url);
             return Result<TOut?>.Fail(NetworkError.Timeout, "Request timeout");
+        }
+        catch (OperationCanceledException ex)
+        {
+            logger.LogWarning(ex, "PUT timed out: {Url}", url);
+            return Result<TOut?>.Fail(NetworkError.Timeout, "Request timed out");
         }
         catch (HttpRequestException ex)
         {
@@ -235,6 +255,11 @@ public sealed class BaseApiService(HttpClient httpClient, ILogger<BaseApiService
         {
             logger.LogWarning(ex, "DELETE cancelled: {Url}", url);
             return Result<bool>.Fail(NetworkError.Timeout, "Request timeout");
+        }
+        catch (OperationCanceledException ex)
+        {
+            logger.LogWarning(ex, "DELETE timed out: {Url}", url);
+            return Result<bool>.Fail(NetworkError.Timeout, "Request timed out");
         }
         catch (HttpRequestException ex)
         {

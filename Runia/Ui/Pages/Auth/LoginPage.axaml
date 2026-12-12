@@ -1,0 +1,107 @@
+<UserControl x:Class="Runia.Ui.PagesUser.LoginPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="460" d:DesignWidth="390"
+             Background="Transparent">
+    <StackPanel VerticalAlignment="Center" Spacing="0">
+        <TextBlock Text="Runia"
+                   FontSize="46"
+                   FontFamily="avares://Runia/assets/Fonts/#Gabriela"
+                   Foreground="{DynamicResource PrimaryBrush}"
+                   HorizontalAlignment="Left"
+                   Margin="0,0,0,22" />
+
+        <Border CornerRadius="8"
+                Background="{DynamicResource InputPanelBackgroundBrush}"
+                BorderBrush="{DynamicResource InputPanelBorderBrush}"
+                BorderThickness="1">
+            <Grid ColumnDefinitions="42,*">
+                <TextBlock Text="&#xE77B;"
+                           FontFamily="Segoe MDL2 Assets"
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Foreground="{DynamicResource PlaceholderBrush}" />
+                <TextBox x:Name="UsernameText"
+                         Grid.Column="1"
+                         Classes="LoginInput"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         CaretBrush="{DynamicResource PrimaryBrush}"
+                         Watermark="Имя пользователя"
+                         Text="{Binding Username}" />
+            </Grid>
+        </Border>
+
+        <Border CornerRadius="8"
+                Margin="0,10,0,0"
+                Background="{DynamicResource InputPanelBackgroundBrush}"
+                BorderBrush="{DynamicResource InputPanelBorderBrush}"
+                BorderThickness="1">
+            <Grid ColumnDefinitions="42,*">
+                <TextBlock Text="&#xE72E;"
+                           FontFamily="Segoe MDL2 Assets"
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Foreground="{DynamicResource PlaceholderBrush}" />
+                <TextBox x:Name="PasswordBox"
+                         Grid.Column="1"
+                         Classes="LoginInput"
+                         PasswordChar="●"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         CaretBrush="{DynamicResource PrimaryBrush}"
+                         Watermark="Пароль"
+                         Text="{Binding Password, Mode=TwoWay}" />
+            </Grid>
+        </Border>
+
+        <Grid Margin="0,14,0,0">
+            <CheckBox Content="Запомнить меня"
+                      Foreground="{DynamicResource TextBrush}"
+                      IsChecked="{Binding RememberMe, Mode=TwoWay}"
+                      Classes="CheckBoxStyle" />
+            <Button HorizontalAlignment="Right"
+                    Classes="TransparentButtonStyle"
+                    Command="{Binding ForgotPasswordCommand}">
+                <TextBlock Text="Забыли пароль?"
+                           Foreground="{DynamicResource SecondaryBrush}"
+                           FontSize="12" />
+            </Button>
+        </Grid>
+
+        <Button Content="Войти в аккаунт"
+                Classes="LoginPrimaryButton"
+                Command="{Binding LoginCommand}"
+                HorizontalAlignment="Stretch"
+                Height="40"
+                Margin="0,22,0,0" />
+        <ProgressBar IsIndeterminate="True"
+                     Height="2"
+                     Margin="0,7,0,0"
+                     Foreground="{DynamicResource PrimaryBrush}"
+                     IsVisible="{Binding IsLoading}" />
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,13,0,0"
+                    Spacing="4">
+            <TextBlock Text="Нет аккаунта?"
+                       Foreground="{DynamicResource GrayBrush}"
+                       VerticalAlignment="Center"
+                       FontSize="12" />
+            <Button Classes="TransparentButtonStyle"
+                    Command="{Binding RegisterCommand}"
+                    Padding="4,2">
+                <TextBlock Text="Создать аккаунт"
+                           Foreground="{DynamicResource SecondaryBrush}"
+                           TextDecorations="Underline"
+                           FontSize="12" />
+            </Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

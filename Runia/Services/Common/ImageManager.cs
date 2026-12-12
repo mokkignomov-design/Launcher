@@ -2,7 +2,7 @@
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
-using System.Windows.Media.Imaging;
+using Avalonia.Media.Imaging;
 using Microsoft.Extensions.Logging;
 using System.Net.Http;
 
@@ -15,7 +15,7 @@ namespace Runia.Services.Common
     public class ImageManager : IDisposable
     {
         private readonly string _cachePath;
-        private readonly ConcurrentDictionary<string, BitmapImage> _memoryCache = new();
+        private readonly ConcurrentDictionary<string, Bitmap> _memoryCache = new();
         private readonly IHttpClientFactory _httpFactory;
         private readonly ILogger<ImageManager> _logger;
 
@@ -28,7 +28,7 @@ namespace Runia.Services.Common
             if (!Directory.Exists(_cachePath)) Directory.CreateDirectory(_cachePath);
         }
 
-        public async Task<BitmapImage?> GetImageAsync(string? url)
+        public async Task<Bitmap?> GetImageAsync(string? url)
         {
             if (string.IsNullOrWhiteSpace(url)) return null;
 
@@ -45,10 +45,7 @@ namespace Runia.Services.Common
 
             var bitmap = LoadFromFile(localPath);
             if (bitmap != null)
-            {
-                bitmap.Freeze();
                 _memoryCache.TryAdd(url, bitmap);
-            }
             return bitmap;
         }
 
@@ -69,16 +66,11 @@ namespace Runia.Services.Common
             }
         }
 
-        private static BitmapImage? LoadFromFile(string path)
+        private static Bitmap? LoadFromFile(string path)
         {
             try
             {
-                var bitmap = new BitmapImage();
-                bitmap.BeginInit();
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                bitmap.UriSource = new Uri(path);
-                bitmap.EndInit();
-                return bitmap;
+                return new Bitmap(path);
             }
             catch (Exception)
             {
@@ -107,6 +99,11 @@ namespace Runia.Services.Common
 
         public void Dispose()
         {
+            foreach (var bitmap in _memoryCache.Values)
+            {
+                bitmap.Dispose();
+            }
+
             _memoryCache.Clear();
             GC.SuppressFinalize(this);
         }

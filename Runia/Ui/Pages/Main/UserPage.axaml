@@ -1,0 +1,148 @@
+<UserControl x:Class="Runia.Ui.PagesMain.UserPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="using:Runia.Ui.Pages.Controls"
+             xmlns:profile="using:Runia.Ui.Pages.Profile"
+             mc:Ignorable="d"
+             d:DesignHeight="720"
+             d:DesignWidth="1100"
+             x:Name="Root">
+
+    
+
+    <Grid Margin="28,8,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+            <TextBlock Text="ЛИЧНЫЙ КАБИНЕТ" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource GrayBrush}"/>
+            <TextBlock Text="/" Foreground="{DynamicResource GrayBrush}" Margin="15,0" FontSize="14" VerticalAlignment="Center" Opacity="0.9"/>
+
+            <ComboBox Classes="PremiumComboBoxStyle"
+                      SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
+                      Width="220"
+                      VerticalAlignment="Center">
+                <ComboBoxItem Content="Главная"/>
+                <ComboBoxItem Content="Безопасность"/>
+                <ComboBoxItem Content="История платежей"/>
+            </ComboBox>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid IsVisible="{Binding IsHomeTabSelected}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.7*"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ScrollViewer Grid.Column="0"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                        <TextBlock Text="{Binding ProfileLoadError}"
+                                   Classes="HintText"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,10"
+                                   IsVisible="{Binding HasProfileLoadError}"/>
+                        <ProgressBar IsIndeterminate="True"
+                                     Height="2"
+                                     Margin="0,0,0,10"
+                                     Foreground="{DynamicResource PrimaryBrush}"
+                                     IsVisible="{Binding IsLoadingProfile}"/>
+
+                        <UniformGrid Columns="2" Rows="1" Margin="0,0,0,25">
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="Ваши Данные" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                                <Border Classes="ModernCard" MinHeight="160">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Никнейм" Classes="HintText" Margin="0,0,0,2"/>
+                                        <TextBlock Text="{Binding Username}" Classes="HeaderText" Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="Основная почта" Classes="HintText" Margin="0,0,0,2"/>
+                                        <TextBlock Text="{Binding PrimaryEmail}"
+                                                   Classes="HeaderText"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="Дата регистрации" Classes="HintText" Margin="0,0,0,2"/>
+                                        <TextBlock Text="{Binding RegDate}" Classes="HeaderText"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Margin="10,0,0,0">
+                                <TextBlock Text="Баланс" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                                <Border Classes="ModernCard" MinHeight="160">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Текущий баланс" Classes="HeaderText" FontSize="14"/>
+                                        <TextBlock Text="Доступно для покупок" Classes="HintText"/>
+                                        <TextBlock Text="{Binding Balance, StringFormat='{}{0} ₽'}"
+                                                   Foreground="{DynamicResource PrimaryBrush}"
+                                                   FontSize="20"
+                                                   FontWeight="Bold"
+                                                   Margin="0,12,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <TextBlock Text="Игровая Статистика" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                        <Border Classes="ModernCard">
+                            <UniformGrid Columns="2" Rows="2">
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="Время в игре" Classes="HintText"/>
+                                    <TextBlock Text="{Binding PlayedHours, StringFormat='{}{0} ч.'}" Classes="HeaderText" FontSize="16"/>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="Роль" Classes="HintText"/>
+                                    <TextBlock Text="{Binding Role}" Classes="HeaderText" FontSize="16"/>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="Убийств" Classes="HintText"/>
+                                    <TextBlock Text="{Binding Kills}" Classes="HeaderText" FontSize="16"/>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="Смертей" Classes="HintText"/>
+                                    <TextBlock Text="{Binding Deaths}" Classes="HeaderText" FontSize="16"/>
+                                </StackPanel>
+                            </UniformGrid>
+                        </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="ВИЗУАЛИЗАЦИЯ" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                        <Border Classes="CharacterCardStyle"
+                                MinHeight="320"
+                                MaxHeight="520"
+                                VerticalAlignment="Stretch">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <controls:SkinViewer Grid.Row="0" SkinSource="{Binding SkinSource}" Margin="-8"/>
+
+                                <StackPanel Grid.Row="1" Margin="4" VerticalAlignment="Bottom">
+                                    <Button Content="ИЗМЕНИТЬ СКИН" 
+                                            Command="{Binding LoadSkinCommand}" 
+                                            Classes="PrimaryButtonStyle" 
+                                            HorizontalAlignment="Stretch"
+                                            Height="45"/>
+                               
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+            </Grid>
+            <profile:SecurityUserPage IsVisible="{Binding DataContext.IsSecurityTabSelected, ElementName=Root}"/>
+            <profile:PaymentHistoryUserPage IsVisible="{Binding DataContext.IsPaymentHistoryTabSelected, ElementName=Root}"/>
+        </Grid>
+    </Grid>
+</UserControl>

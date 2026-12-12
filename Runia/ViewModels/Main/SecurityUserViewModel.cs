@@ -61,6 +61,9 @@ namespace Runia.ViewModels.Main
         [ObservableProperty] private bool isRequestingResetCode;
         [ObservableProperty] private bool isChangingPassword;
         [ObservableProperty] private int passwordResetStep = 1;
+
+        public bool IsEmailChangeBusy => IsRequestingEmailChange || IsConfirmingEmailChange;
+        public bool IsPasswordResetBusy => IsRequestingResetCode || IsChangingPassword;
         [ObservableProperty] private string passwordResetError = string.Empty;
         [ObservableProperty] private string passwordResetMessage = string.Empty;
 
@@ -69,6 +72,11 @@ namespace Runia.ViewModels.Main
         public bool IsPasswordResetPasswordStep => PasswordResetStep == 3;
         public bool IsEmailChangeDetailsStep => EmailChangeStep == 1;
         public bool IsEmailChangeConfirmationStep => EmailChangeStep == 2;
+
+        partial void OnIsRequestingEmailChangeChanged(bool value) => OnPropertyChanged(nameof(IsEmailChangeBusy));
+        partial void OnIsConfirmingEmailChangeChanged(bool value) => OnPropertyChanged(nameof(IsEmailChangeBusy));
+        partial void OnIsRequestingResetCodeChanged(bool value) => OnPropertyChanged(nameof(IsPasswordResetBusy));
+        partial void OnIsChangingPasswordChanged(bool value) => OnPropertyChanged(nameof(IsPasswordResetBusy));
 
         partial void OnPasswordResetStepChanged(int value)
         {
@@ -442,7 +450,7 @@ namespace Runia.ViewModels.Main
         [RelayCommand]
         private async Task LogoutAllDevicesAsync()
         {
-            var confirmed = _dialog.ShowConfirmation(
+            var confirmed = await _dialog.ShowConfirmationAsync(
                 "Вы выйдете из аккаунта на всех устройствах. Продолжить?",
                 "Подтверждение");
 

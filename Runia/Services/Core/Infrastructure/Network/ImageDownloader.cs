@@ -36,8 +36,27 @@ namespace Runia.Services.Core.Infrastructure.Network
             try
             {
                 using var client = _httpFactory.CreateClient("ImageClient");
-                client.Timeout = TimeSpan.FromSeconds(30);
-                var data = await client.GetByteArrayAsync(url, ct);
+                using var request = new HttpRequestMessage(HttpMethod.Get, url);
+                request.Headers.UserAgent.ParseAdd("Runia-Launcher/1.0");
+                request.Headers.Accept.ParseAdd("image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8");
+
+                using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+                if (!response.IsSuccessStatusCode)
+                {
+                    _logger.LogWarning("Image request returned {StatusCode} for {Url}", response.StatusCode, url);
+                    return null;
+                }
+
+                var mediaType = response.Content.Headers.ContentType?.MediaType;
+                if (mediaType is not null &&
+                    !mediaType.StartsWith("image/", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(mediaType, "application/octet-stream", StringComparison.OrdinalIgnoreCase))
+                {
+                    _logger.LogWarning("Image request returned unexpected content type {ContentType} for {Url}", mediaType, url);
+                    return null;
+                }
+
+                var data = await response.Content.ReadAsByteArrayAsync(ct);
                 await File.WriteAllBytesAsync(localPath, data, ct);
                 return localPath;
             }

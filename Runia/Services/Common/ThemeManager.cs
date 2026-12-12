@@ -1,47 +1,53 @@
-﻿using System.Windows;
+﻿using Avalonia;
+using Avalonia.Markup.Xaml.Styling;
+using Avalonia.Styling;
 
 namespace Runia.Services.Common
 {
     public static class ThemeManager
     {
-        private const string THEME_FOLDER = "assets/Themes/";
         public static void ApplyTheme(string themeName)
         {
-            var dictionaries = Application.Current.Resources.MergedDictionaries;
-            var oldTheme = dictionaries.FirstOrDefault(d =>
-                d.Source != null &&
-                d.Source.OriginalString.EndsWith("Theme.xaml"));
-            string newThemePath = $"pack://application:,,,/{THEME_FOLDER}{themeName}Theme.xaml";
+            if (themeName is not ("Dark" or "Light"))
+                throw new ArgumentOutOfRangeException(nameof(themeName), themeName, "Theme must be Dark or Light.");
 
-            try
-            {
-                var newTheme = new ResourceDictionary
-                {
-                    Source = new Uri(newThemePath, UriKind.Absolute)
-                };
+            var app = Application.Current ?? throw new InvalidOperationException("Avalonia application is not initialized.");
+            var dictionaries = app.Resources.MergedDictionaries;
+            var insertionIndex = dictionaries.Count;
 
-                if (oldTheme != null)
-                {
-                    int index = dictionaries.IndexOf(oldTheme);
-                    dictionaries[index] = newTheme;
-                }
-                else
-                {
-                    dictionaries.Insert(0, newTheme);
-                }
-                Properties.Settings.Default.LastTheme = themeName;
-                Properties.Settings.Default.Save();
-            }
-            catch (Exception ex)
+            for (var index = dictionaries.Count - 1; index >= 0; index--)
             {
-                System.Diagnostics.Debug.WriteLine($"Ошибка при смене темы: {ex.Message}");
+                if (dictionaries[index] is not ResourceInclude include ||
+                    !IsThemeDictionary(include.Source))
+                {
+                    continue;
+                }
+
+                insertionIndex = index;
+                dictionaries.RemoveAt(index);
             }
+
+            app.RequestedThemeVariant = themeName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+            dictionaries.Insert(Math.Min(insertionIndex, dictionaries.Count), new ResourceInclude(new Uri("avares://Runia/"))
+            {
+                Source = new Uri($"avares://Runia/assets/Resources/{themeName}Theme.axaml")
+            });
+
+            Properties.Settings.Default.LastTheme = themeName;
+            Properties.Settings.Default.Save();
         }
+
         public static void Initialize()
         {
-            string lastTheme = Properties.Settings.Default.LastTheme;
-            if (string.IsNullOrEmpty(lastTheme)) lastTheme = "Dark";
-            ApplyTheme(lastTheme);
+            var lastTheme = Properties.Settings.Default.LastTheme;
+            ApplyTheme(string.IsNullOrWhiteSpace(lastTheme) ? "Dark" : lastTheme);
+        }
+
+        private static bool IsThemeDictionary(Uri? source)
+        {
+            var path = source?.OriginalString;
+            return path?.EndsWith("DarkTheme.axaml", StringComparison.OrdinalIgnoreCase) == true ||
+                   path?.EndsWith("LightTheme.axaml", StringComparison.OrdinalIgnoreCase) == true;
         }
     }
 }

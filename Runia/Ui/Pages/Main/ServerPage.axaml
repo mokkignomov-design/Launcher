@@ -1,0 +1,76 @@
+<UserControl x:Class="Runia.Ui.PagesMain.ServerPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             UseLayoutRounding="True"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+
+    <Border Background="{DynamicResource ServerBackGround}" 
+            CornerRadius="20" 
+            Padding="15,30,8,15" 
+            ClipToBounds="True">
+
+        <Grid>
+            <ScrollViewer Classes="GooglePageScroll" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ServersList" Padding="0" ItemsSource="{Binding Servers}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Classes="ServerCardStyle"
+                                    Width="340"
+                                    MinHeight="350"
+                                    Margin="8"
+                                    ClipToBounds="True">
+                                <Grid RowDefinitions="160,*">
+                                    <Button Grid.RowSpan="2"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="0"
+                                            ZIndex="0"
+                                            Command="{Binding $parent[ItemsControl].DataContext.SelectServerCommand}"
+                                            CommandParameter="{Binding}" />
+                                    <Border Grid.Row="0" CornerRadius="12" ClipToBounds="True" IsHitTestVisible="False">
+                                        <Image Source="{Binding DisplayImageUrl, Converter={StaticResource ImageSourceConverter}}"
+                                               Stretch="UniformToFill" />
+                                    </Border>
+                                    <StackPanel Grid.Row="1"
+                                                Margin="0,12,0,54"
+                                                IsHitTestVisible="False">
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding ShortDesc}"
+                                                   Classes="HintText"
+                                                   Margin="0,6,0,0"
+                                                   TextWrapping="Wrap"
+                                                   MaxHeight="60" />
+                                        <TextBlock Text="{Binding Online, StringFormat='Онлайн: {0}'}"
+                                                   Classes="HintText"
+                                                   Margin="0,8,0,0" />
+                                    </StackPanel>
+                                    <Button Grid.Row="1"
+                                            Content="Играть"
+                                            Classes="PrimaryButtonStyle"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Bottom"
+                                            Height="40"
+                                            Margin="0,0,0,0"
+                                            ZIndex="1"
+                                            Command="{Binding $parent[ItemsControl].DataContext.JoinServerCommand}"
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

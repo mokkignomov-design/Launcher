@@ -12,6 +12,8 @@ using System.Text.Json.Serialization;
 
 namespace Runia.Services.Common
 {
+    public sealed record SkinUploadResult(bool IsSuccess, int? StatusCode);
+
     public interface ISkinService
     {
         Task<string?> GetSkinAsync(string username, string skinUrl, CancellationToken ct = default);
@@ -19,7 +21,7 @@ namespace Runia.Services.Common
         Task SetLastSelectedSkinAsync(string username, string localPath);
         Task<LastSelectedSkin?> GetLastSelectedSkinAsync();
         Task CleanOldCacheAsync();
-        Task<bool> UploadSkinAsync(string filePath, string username);
+        Task<SkinUploadResult> UploadSkinAsync(string filePath, string username);
         Task<SkinInfoResponse?> GetSkinInfoAsync(string username);
     }
 
@@ -75,7 +77,7 @@ namespace Runia.Services.Common
         {
             if (string.IsNullOrWhiteSpace(username)) return null;
 
-            var result = await _api.GetAsync<JsonElement>($"/api/v1/skins/info/{username}");
+            var result = await _api.GetAsync<JsonElement>($"/api/skins/launcher/{Uri.EscapeDataString(username)}");
 
             if (!result.IsSuccess || result.Data.ValueKind == JsonValueKind.Undefined)
             {
@@ -153,7 +155,7 @@ namespace Runia.Services.Common
                 else
                 {
                     var baseUrl = _config.ApiBaseUrl?.TrimEnd('/') ?? string.Empty;
-                    info.Url = $"{baseUrl}/api/v1/skins/info/textures/{info.Skin.TrimStart('/')}";
+                    info.Url = $"{baseUrl}/api/skins/info/textures/{info.Skin.TrimStart('/')}";
                 }
             }
 
@@ -166,7 +168,7 @@ namespace Runia.Services.Common
             return info;
         }
 
-        public async Task<bool> UploadSkinAsync(string filePath, string username)
+        public async Task<SkinUploadResult> UploadSkinAsync(string filePath, string username)
         {
             try
             {
@@ -177,27 +179,27 @@ namespace Runia.Services.Common
                 var fileContent = new ByteArrayContent(fileBytes);
                 fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse("image/png");
 
-                content.Add(fileContent, "file", Path.GetFileName(filePath));
-                content.Add(new StringContent(username), "username");
+                content.Add(fileContent, "File", Path.GetFileName(filePath));
+                content.Add(new StringContent(username), "Username");
 
                 _logger.LogInformation("Uploading skin for {Username}...", username);
 
-                var response = await client.PostAsync("api/v1/skins/upload", content);
+                using var response = await client.PostAsync("api/skins/upload", content);
 
                 if (response.IsSuccessStatusCode)
                 {
                     _logger.LogInformation("Skin uploaded successfully.");
-                    return true;
+                    return new SkinUploadResult(true, (int)response.StatusCode);
                 }
 
                 var errorMsg = await response.Content.ReadAsStringAsync();
                 _logger.LogWarning("Skin upload failed: {StatusCode} - {Msg}", response.StatusCode, errorMsg);
-                return false;
+                return new SkinUploadResult(false, (int)response.StatusCode);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error uploading skin for {Username}", username);
-                return false;
+                return new SkinUploadResult(false, null);
             }
         }
 
@@ -239,8 +241,7 @@ namespace Runia.Services.Common
 
             try
             {
-                var client = _httpFactory.CreateClient();
-                client.Timeout = TimeSpan.FromSeconds(15);
+                var client = _httpFactory.CreateClient("SkinDownloadClient");
                 var data = await client.GetByteArrayAsync(skinUrl, ct);
                 await File.WriteAllBytesAsync(localPath, data, ct);
                 _memoryCache.TryAdd(username, localPath);

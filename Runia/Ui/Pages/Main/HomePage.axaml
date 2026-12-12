@@ -1,0 +1,99 @@
+<UserControl x:Class="Runia.Ui.PagesMain.HomePage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             UseLayoutRounding="True"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+
+    <Grid Margin="20,0,20,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border x:Name="MaskBorder" 
+        Grid.Row="0" 
+        Classes="HeroBorderStyle"
+        Background="{DynamicResource ServerCardBackgroundBrush}"
+        ClipToBounds="True">
+            <Grid>
+              
+
+                <Border Padding="20">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Добро пожаловать в Runia" 
+                                   Foreground="{DynamicResource TextBrush}" 
+                                   FontSize="26" FontWeight="Bold"/>
+                        <TextBlock Text="Мир без P2W. Присоединяйся к нашему ламповому сообществу!" 
+                                   Foreground="{DynamicResource GrayBrush}" 
+                                   FontSize="14" Margin="0,5,0,15"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="База знаний" Classes="PrimaryButtonStyle" 
+                                        Command="{Binding OpenUrlCommand}"
+    CommandParameter="https://runia.su/"
+                                    Padding="25,12" Margin="0,0,20,0"/>
+                            <Button Classes="SocialButtonStyle"
+                                    Command="{Binding OpenUrlCommand}"
+                                    CommandParameter="https://discord.gg/vvcC7hDUTH"
+                                    Margin="5,0">
+                                <Image Source="avares://Runia/assets/Icons/discord.png" Width="26" Height="26" Stretch="Uniform"/>
+                            </Button>
+                            <Button Classes="SocialButtonStyle"
+                                    Command="{Binding OpenUrlCommand}"
+                                    CommandParameter="https://t.me/Runia_MC"
+                                    Margin="5,0">
+                                <Image Source="avares://Runia/assets/Icons/telegramm.png" Width="26" Height="26" Stretch="Uniform"/>
+                            </Button>
+                            
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="1" Text="Новости и обновления" Classes="HeaderText" 
+                   FontSize="20" Margin="10,0,0,15"/>
+
+        <ScrollViewer Grid.Row="2"
+                      x:Name="NewsScrollViewer"
+                      Classes="GooglePageScroll"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled"
+                      PointerWheelChanged="NewsScrollViewer_PointerWheelChanged">
+
+            <ItemsControl ItemsSource="{Binding NewsItems}" VerticalAlignment="Top">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="NewsCardStyle" Width="320" Height="360" Margin="8" Padding="0" CornerRadius="16" ClipToBounds="True" VerticalAlignment="Top">
+                            <Grid RowDefinitions="180,*">
+                                <Border Grid.Row="0" CornerRadius="16,16,0,0" ClipToBounds="True">
+                                    <Image Source="{Binding DisplayImageUrl, Converter={StaticResource ImageSourceConverter}}" Stretch="UniformToFill" />
+                                </Border>
+                                <Border Grid.Row="1" Padding="18,15">
+                                    <Grid RowDefinitions="Auto,*,Auto">
+                                        <TextBlock Grid.Row="0" Text="{Binding Title}" FontSize="18" FontWeight="Bold" MaxHeight="50" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Row="1" Text="{Binding Description}" Classes="HintText" Margin="0,8,0,0" TextWrapping="Wrap" MaxHeight="60" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Row="2" Text="{Binding ShortDate}" Classes="HintText" FontSize="11" Opacity="0.6" VerticalAlignment="Bottom" />
+                                    </Grid>
+                                </Border>
+                                <Button Grid.RowSpan="2" Background="Transparent" BorderThickness="0" Padding="0"
+                                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                        Command="{Binding $parent[ItemsControl].DataContext.ViewNewsDetailsCommand}"
+                                        CommandParameter="{Binding}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

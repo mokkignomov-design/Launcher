@@ -1,0 +1,99 @@
+<UserControl x:Class="Runia.Ui.PagesMain.SideBarPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" x:Name="Root"
+             Width="240"
+             HorizontalAlignment="Left">
+
+    
+
+    <Border x:Name="SidebarBorder" 
+            Background="{DynamicResource SidebarBackgroundBrush}" 
+            CornerRadius="20" 
+            Width="70"
+            HorizontalAlignment="Left"
+            Margin="10,15,0,15"
+            ClipToBounds="True"
+            BorderBrush="#1AFFFFFF"
+            BorderThickness="1">
+        <Border.Transitions>
+            <Transitions>
+                <DoubleTransition Property="Width" Duration="0:0:0.22" />
+            </Transitions>
+        </Border.Transitions>
+
+        <Grid x:Name="SidebarPanel">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <StackPanel x:Name="LogoCenterPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock x:Name="RTextBlock" Text="R" FontSize="36" FontWeight="Bold" FontFamily="avares://Runia/assets/Fonts/#Gabriela" 
+                               Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="UniaTextBlock" Text="unia" FontSize="36" FontWeight="Bold" FontFamily="avares://Runia/assets/Fonts/#Gabriela" 
+                               VerticalAlignment="Center" Opacity="0" Width="0"
+                               Foreground="{DynamicResource PrimaryBrush}">
+                        <TextBlock.Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+                                <DoubleTransition Property="Width" Duration="0:0:0.22" />
+                            </Transitions>
+                        </TextBlock.Transitions>
+                    </TextBlock>
+                        </StackPanel>
+            </Grid>
+
+            <RadioButton x:Name="ProfileRadio" Grid.Row="1" Classes="NavRadioStyle" GroupName="SidebarGroup" Margin="0,0,0,20" IsChecked="{Binding IsProfileSelected, Mode=TwoWay}" Command="{Binding GoProfileCommand}">
+                <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
+                    <TextBlock Text="&#xE77B;" Classes="NavIconStyle"/>
+                    <TextBlock x:Name="ProfileLabel" Grid.Column="1" Text="Личный кабинет" Classes="NavTextStyle" Opacity="0"/>
+                </Grid>
+            </RadioButton>
+
+            <StackPanel Grid.Row="2" VerticalAlignment="Center">
+                <RadioButton x:Name="HomeRadio" Classes="NavRadioStyle" GroupName="SidebarGroup" IsChecked="{Binding IsHomeSelected, Mode=TwoWay}" Command="{Binding GoHomeCommand}">
+                    <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
+                        <TextBlock Text="&#xE80F;" Classes="NavIconStyle"/>
+                        <TextBlock x:Name="HomeLabel" Grid.Column="1" Text="Новости" Classes="NavTextStyle" Opacity="0"/>
+                    </Grid>
+                </RadioButton>
+
+                <RadioButton x:Name="ServersRadio" Classes="NavRadioStyle"
+                             GroupName="SidebarGroup"
+                             IsChecked="{Binding IsServersSelected, Mode=TwoWay}"
+                                       Command="{Binding GoServersCommand}">
+                             <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
+                        <TextBlock Text="&#xE7F4;" Classes="NavIconStyle"/>
+                        <TextBlock x:Name="ServersLabel" Grid.Column="1" Text="Серверы" Classes="NavTextStyle" Opacity="0"/>
+                    </Grid>
+                </RadioButton>
+
+                <RadioButton x:Name="SettingsRadio" Classes="NavRadioStyle"
+                             GroupName="SidebarGroup"
+                             IsChecked="{Binding IsSettingsSelected, Mode=TwoWay}"
+                                       Command="{Binding GoSettingsCommand}">
+                             <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
+                        <TextBlock Text="&#xE713;" Classes="NavIconStyle"/>
+                        <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="Настройки" Classes="NavTextStyle" Opacity="0"/>
+                    </Grid>
+                </RadioButton>
+            </StackPanel>
+
+            <Button x:Name="LogoutRadio" Grid.Row="3" Classes="NavActionStyle" Command="{Binding LogoutCommand}">
+                <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
+                    <TextBlock Text="&#xE8AC;" Classes="NavIconStyle"/>
+                    <TextBlock x:Name="LogoutLabel" Grid.Column="1" Text="Выйти из аккаунта" Classes="NavTextStyle" Opacity="0"/>
+                </Grid>
+            </Button>
+        </Grid>
+    </Border>
+
+    
+</UserControl>

@@ -1,0 +1,181 @@
+<UserControl x:Class="Runia.Ui.PagesMain.SettingsPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:vm="using:Runia.ViewModels.Main"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+    <Grid Margin="24,4,24,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Настройки" FontSize="28" FontWeight="Bold" 
+                Foreground="{DynamicResource TextBrush}" Margin="0,0,0,25" Grid.Row="0"/>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <Grid ColumnSpacing="0" MinWidth="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="0"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="*" MinWidth="0"/>
+                </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Интерфейс" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <Border Classes="ModernCard" Margin="0,0,0,20">
+                    <StackPanel>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{Binding ThemeModeText}" Classes="HeaderText"/>
+                                <TextBlock Text="{Binding ThemeHintText}" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsDarkMode, Mode=TwoWay}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
+                        </Grid>
+                        <Grid Margin="0,15,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Рендер скина" Classes="HeaderText"/>
+                                <TextBlock Text="{Binding SkinRenderHint}" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding SkinRenderModes}"
+                                      SelectedItem="{Binding SkinRenderMode, Mode=TwoWay}"
+                                      MinWidth="150"
+                                      VerticalAlignment="Center"
+                                      Classes="PremiumComboBoxStyle"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,15,0,0">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Полноэкранный режим" Classes="HeaderText"/>
+                                <TextBlock Text="Запуск игры во весь экран" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsFullscreen}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Система" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <Border Classes="ModernCard">
+                    <StackPanel>
+                        <TextBlock Text="JVM-аргументы" Classes="HeaderText" Margin="0,0,0,8"/>
+                        <TextBox Text="{Binding JvmArgs}" 
+                                 Tag="Аргументы запуска (напр. -Xmx...)"
+                                 Height="60" TextWrapping="Wrap" Classes="ModernTextBox" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Путь к файлам" Classes="HeaderText" Margin="0,0,0,8"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Text="{Binding GamePath}" Tag="Путь не выбран..." IsReadOnly="True" Classes="ModernTextBox"/>
+
+                            <Button Command="{Binding BrowsePathCommand}" 
+                                    Content="Обзор" 
+                                    Grid.Column="1" 
+                                    Margin="8,0,0,0" 
+                                    Classes="PrimaryButtonStyle" 
+                                    Height="35" Width="80"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Обновления" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <Border Classes="ModernCard" Margin="0,0,0,20">
+                    <StackPanel>
+                      
+
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Автообновление" Classes="HeaderText"/>
+                                <TextBlock Text="Проверять обновления при запуске" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoUpdate}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Проверить обновления" Classes="HeaderText"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <TextBlock Text="Версия: " Classes="HintText"/>
+                                    <TextBlock Text=" " Foreground="{DynamicResource GrayBrush}"/>
+                                    <TextBlock Text="{Binding LatestVersion}" Foreground="{DynamicResource PrimaryBrush}" FontWeight="Bold" Margin="0,1,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Button Grid.Column="1"
+                                    Command="{Binding CheckForUpdatesCommand}" 
+                                    Content="Проверить"
+                                    IsEnabled="{Binding IsCheckingUpdates, Converter={StaticResource BoolToInvertBoolConverter}}"
+                                    Classes="PrimaryButtonStyle" 
+                                    Height="35" Width="105" Padding="10,0" Margin="10,0,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Ресурсы" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <Border Classes="ModernCard" Margin="0,0,0,20" MinWidth="0" MinHeight="190" Padding="24,22,24,28" ClipToBounds="False">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,15">
+                            <StackPanel>
+                                <TextBlock Text="Выделяемая память" Classes="HeaderText"/>
+                                <TextBlock Text="{Binding ElementName=MemorySlider, Path=Value, StringFormat={}Выделено: {0} ГБ}" Classes="HintText"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,8,0,4" MinHeight="30" ClipToBounds="False">
+                            <Slider x:Name="MemorySlider"
+                                    Minimum="2"
+                                    Maximum="16"
+                                    TickFrequency="1"
+                                    IsSnapToTickEnabled="True"
+                                    MinHeight="20"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Margin="24,8,24,8"
+                                    Classes="ModernSliderStyle"
+                                    Value="{Binding RamAmount, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Поведение" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <Border Classes="ModernCard" Margin="0,0,0,20">
+                    <StackPanel>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Консоль Forge" Classes="HeaderText"/>
+                                <TextBlock Text="Показывать логи при запуске" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowConsole}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Авто-закрытие" Classes="HeaderText"/>
+                                <TextBlock Text="Закрывать лаунчер после старта" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoClose}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

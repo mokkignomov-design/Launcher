@@ -8,8 +8,10 @@ using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
-using System.Windows;
-using Ookii.Dialogs.Wpf;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Platform.Storage;
 
 namespace Runia.ViewModels.Main
 {
@@ -23,7 +25,12 @@ namespace Runia.ViewModels.Main
         private const string GitHubApiUrl = "https://api.github.com/repos/mokkignomov-design/Launcher/releases/latest";
 
         [ObservableProperty] private bool isDarkMode = Runia.Properties.Settings.Default.LastTheme == "Dark";
+        [ObservableProperty] private string skinRenderMode = SkinRenderSettings.CurrentLabel;
         [ObservableProperty] private bool showConsole = Runia.Properties.Settings.Default.ShowConsole;
+        public string[] SkinRenderModes { get; } = [SkinRenderSettings.PerformanceLabel, SkinRenderSettings.DetailedLabel];
+        public string SkinRenderHint => SkinRenderSettings.Current == SkinRenderQuality.Performance
+            ? "Снижает нагрузку на процессор"
+            : "Более чёткая модель, выше нагрузка на процессор";
         [ObservableProperty] private bool isFullscreen = Runia.Properties.Settings.Default.IsFullscreen;
         [ObservableProperty] private bool autoClose = Runia.Properties.Settings.Default.AutoCloseLauncher;
         [ObservableProperty] private int ramAmount = Runia.Properties.Settings.Default.RamAmount;
@@ -41,27 +48,15 @@ namespace Runia.ViewModels.Main
 
         partial void OnIsDarkModeChanged(bool value)
         {
-            Runia.Properties.Settings.Default.LastTheme = value ? "Dark" : "Light";
-            Save();
-
-            try
-            {
-                System.Windows.Application.Current.Dispatcher.Invoke(() =>
-                {
-                    var dicts = System.Windows.Application.Current.Resources.MergedDictionaries;
-
-                    var olds = dicts.Where(d => d.Source != null && (d.Source.OriginalString.Contains("DarkTheme.xaml") || d.Source.OriginalString.Contains("LightTheme.xaml"))).ToList();
-                    foreach (var o in olds) dicts.Remove(o);
-
-                    var theme = value ? "DarkTheme.xaml" : "LightTheme.xaml";
-                    var uri = new Uri($"/Runia;component/assets/Themes/{theme}", UriKind.Relative);
-                    var newDict = new System.Windows.ResourceDictionary { Source = uri };
-                    dicts.Add(newDict);
-                });
-            }
-            catch { }
+            ThemeManager.ApplyTheme(value ? "Dark" : "Light");
             OnPropertyChanged(nameof(ThemeModeText));
             OnPropertyChanged(nameof(ThemeHintText));
+        }
+
+        partial void OnSkinRenderModeChanged(string value)
+        {
+            SkinRenderSettings.Set(SkinRenderSettings.ParseLabel(value));
+            OnPropertyChanged(nameof(SkinRenderHint));
         }
 
         partial void OnShowConsoleChanged(bool value) { Runia.Properties.Settings.Default.ShowConsole = value; Save(); }
@@ -79,20 +74,22 @@ namespace Runia.ViewModels.Main
         public string ThemeHintText => IsDarkMode ? "Используется тёмная тема" : "Используется светлая тема";
 
         [RelayCommand]
-        private void BrowsePath()
+        private async Task BrowsePath()
         {
-            var dialog = new VistaFolderBrowserDialog
+            var owner = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow
+                ?? throw new InvalidOperationException("The launcher window is not available.");
+            var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
             {
-                Description = "Выберите папку для файлов игры",
-                UseDescriptionForTitle = true
-            };
+                Title = "Выберите папку для файлов игры",
+                AllowMultiple = false
+            });
 
-            if (dialog.ShowDialog() == true)
-            {
-                GamePath = dialog.SelectedPath;
-                Runia.Properties.Settings.Default.GameRootPath = GamePath;
-                Save();
-            }
+            if (folders.Count == 0)
+                return;
+
+            GamePath = folders[0].Path.LocalPath;
+            Runia.Properties.Settings.Default.GameRootPath = GamePath;
+            Save();
         }
 
         /// <summary>
@@ -138,11 +135,11 @@ namespace Runia.ViewModels.Main
         /// Запускает апдейтер для обновления лаунчера
         /// </summary>
         [RelayCommand]
-        private void UpdateLauncher()
+        private async Task UpdateLauncher()
         {
             if (!File.Exists(UpdaterPath))
             {
-                MessageBox.Show("Updater.exe не найден!", "Ошибка обновления", MessageBoxButton.OK, MessageBoxImage.Error);
+                _dialog.ShowError("Updater.exe не найден!", "Ошибка обновления");
                 return;
             }
 
@@ -158,15 +155,12 @@ namespace Runia.ViewModels.Main
 
                 Process.Start(processInfo);
 
-                // Даём время на запуск апдейтера
-                Task.Delay(1000).ContinueWith(_ =>
-                {
-                    System.Windows.Application.Current.Shutdown();
-                });
+                await Task.Delay(1000);
+                (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при запуске обновления: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                _dialog.ShowError($"Ошибка при запуске обновления: {ex.Message}", "Ошибка");
             }
         }
 

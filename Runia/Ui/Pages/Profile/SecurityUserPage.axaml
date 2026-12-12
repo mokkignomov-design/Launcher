@@ -1,0 +1,294 @@
+<UserControl x:Class="Runia.Ui.Pages.Profile.SecurityUserPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" d:DesignWidth="1000">
+
+    
+
+    <Grid Margin="10">
+      
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+
+                <TextBlock Text="ДАННЫЕ АККАУНТА" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <Border Classes="ModernCard" Margin="0,0,0,20">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Основная почта" Classes="HeaderText"/>
+                                <TextBlock Text="{Binding PrimaryEmail}" Classes="HintText"/>
+                            </StackPanel>
+                            <Button Grid.Column="1"
+                                    Content="ИЗМЕНИТЬ"
+                                    Command="{Binding StartEmailChangeCommand}"
+                                    Classes="GhostButtonStyle"
+                                    Height="32"
+                                    Padding="12,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="10"/>
+                        </Grid>
+                        <TextBlock Text="{Binding AccountError}"
+                                   Classes="HintText"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{Binding EmailChangeError}"
+                           Foreground="#FFE57373"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,8">
+                    
+                </TextBlock>
+                <TextBlock Text="{Binding EmailChangeMessage}"
+                           Foreground="{DynamicResource PrimaryBrush}"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,8">
+                    
+                </TextBlock>
+
+                <Border Classes="ModernCard"
+                        Margin="0,0,0,20"
+                        IsVisible="{Binding IsEmailChangeFormOpen}">
+                    <StackPanel>
+                        <TextBlock Text="СМЕНА ОСНОВНОЙ ПОЧТЫ"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource GrayBrush}"
+                                   Margin="0,0,0,12"/>
+
+                        <StackPanel IsVisible="{Binding IsEmailChangeDetailsStep}">
+                            <TextBlock Text="Новый адрес" Classes="HeaderText" Margin="0,0,0,6"/>
+                            <TextBox Text="{Binding NewEmail}"
+                                     Classes="ModernTextBox"
+                                     Height="42"
+                                     Padding="12,0"
+                                     CaretBrush="{DynamicResource PrimaryBrush}"/>
+                            <TextBlock Text="Для подтверждения потребуется текущий пароль."
+                                       Classes="HintText"
+                                       Margin="0,8,0,12"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="Текущий пароль" Classes="HeaderText" Margin="0,0,0,6"/>
+                            <TextBox PasswordChar="●" Classes="PasswordBoxStyle"
+                                         Height="42"
+                                         Padding="12,0"
+                                         CaretBrush="{DynamicResource PrimaryBrush}" Text="{Binding CurrentPassword, Mode=TwoWay}"/>
+                            <Button Content="ОТПРАВИТЬ КОД"
+                                    Command="{Binding RequestEmailChangeCodeCommand}"
+                                    Classes="PrimaryButtonStyle"
+                                    Height="40"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,12,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel IsVisible="{Binding IsEmailChangeConfirmationStep}">
+                            <TextBlock Text="Код подтверждения"
+                                       Classes="HeaderText"
+                                       Margin="0,0,0,6"/>
+                            <TextBox Text="{Binding EmailChangeCode}"
+                                     Classes="ModernTextBox"
+                                     Height="42"
+                                     Padding="12,0"
+                                     MaxLength="6"
+                                     CaretBrush="{DynamicResource PrimaryBrush}"/>
+                            <Button Content="ПОДТВЕРДИТЬ НОВУЮ ПОЧТУ"
+                                    Command="{Binding ConfirmEmailChangeCommand}"
+                                    Classes="PrimaryButtonStyle"
+                                    Height="40"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,12,0,0"/>
+                            <Button Content="ИЗМЕНИТЬ АДРЕС"
+                                    Command="{Binding BackToEmailChangeDetailsCommand}"
+                                    Classes="GhostButtonStyle"
+                                    Height="34"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,6,0,0"/>
+                        </StackPanel>
+
+                        <Button Content="ОТМЕНА"
+                                Command="{Binding CancelEmailChangeCommand}"
+                                Classes="GhostButtonStyle"
+                                Height="34"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,6,0,0"/>
+
+                        <ProgressBar IsIndeterminate="True" Height="2" Margin="0,10,0,0" Foreground="{DynamicResource PrimaryBrush}"
+                                     IsVisible="{Binding IsEmailChangeBusy}" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="СБРОС ПАРОЛЯ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <Border Classes="ModernCard">
+                    <StackPanel>
+                        <TextBlock Text="Сброс проходит в три шага: почта, код из письма и новый пароль."
+                                   FontSize="12"
+                                   Foreground="{DynamicResource GrayBrush}"
+                                   Margin="5,0,0,14"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBlock Text="{Binding PasswordResetError}"
+                                   Foreground="#FFE57373"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,10">
+                            
+                        </TextBlock>
+                        <TextBlock Text="{Binding PasswordResetMessage}"
+                                   Foreground="{DynamicResource PrimaryBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,10">
+                            
+                        </TextBlock>
+
+                        <StackPanel IsVisible="{Binding IsPasswordResetEmailStep}">
+                            <TextBlock Text="ШАГ 1 ИЗ 3" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="На какую почту отправить код?" Classes="HeaderText" Margin="0,0,0,10"/>
+                            <TextBox Text="{Binding ResetEmail}"
+                                     Classes="ModernTextBox"
+                                     Height="42"
+                                     Padding="12,0"
+                                     CaretBrush="{DynamicResource PrimaryBrush}"/>
+                            <Button Content="ПОЛУЧИТЬ КОД"
+                                    Command="{Binding RequestResetCodeCommand}"
+                                    Classes="PrimaryButtonStyle"
+                                    Height="40"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,12,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel IsVisible="{Binding IsPasswordResetCodeStep}">
+                            <TextBlock Text="ШАГ 2 ИЗ 3" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{Binding ResetEmail, StringFormat='Введите код из письма, отправленного на {0}.'}"
+                                       Classes="HintText"
+                                       Margin="0,0,0,12"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="Код подтверждения" Classes="HeaderText" Margin="0,0,0,6"/>
+                            <TextBox Text="{Binding ResetCode}"
+                                     Classes="ModernTextBox"
+                                     Height="42"
+                                     Padding="12,0"
+                                     MaxLength="32"
+                                     CaretBrush="{DynamicResource PrimaryBrush}"/>
+                            <TextBlock Text="Сервер проверит код при завершении сброса пароля."
+                                       Classes="HintText"
+                                       Margin="0,8,0,0"
+                                       TextWrapping="Wrap"/>
+                            <Button Content="ДАЛЕЕ"
+                                    Command="{Binding ContinueToNewPasswordCommand}"
+                                    Classes="PrimaryButtonStyle"
+                                    Height="40"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,12,0,0"/>
+                            <Button Content="ИЗМЕНИТЬ ПОЧТУ"
+                                    Command="{Binding BackToResetEmailCommand}"
+                                    Classes="GhostButtonStyle"
+                                    Height="34"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,6,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel IsVisible="{Binding IsPasswordResetPasswordStep}">
+                            <TextBlock Text="ШАГ 3 ИЗ 3" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="Придумайте новый пароль и повторите его для проверки."
+                                       Classes="HintText"
+                                       Margin="0,0,0,12"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="Новый пароль" Classes="HeaderText" Margin="0,0,0,6"/>
+                            <TextBox PasswordChar="●" Classes="PasswordBoxStyle"
+                                         Height="42"
+                                         Padding="12,0"
+                                         CaretBrush="{DynamicResource PrimaryBrush}" Text="{Binding NewPassword, Mode=TwoWay}"/>
+                            <TextBlock Text="Повторите новый пароль" Classes="HeaderText" Margin="0,12,0,6"/>
+                            <TextBox PasswordChar="●" Classes="PasswordBoxStyle"
+                                         Height="42"
+                                         Padding="12,0"
+                                         CaretBrush="{DynamicResource PrimaryBrush}" Text="{Binding ConfirmPassword, Mode=TwoWay}"/>
+                            <Button Content="СБРОСИТЬ ПАРОЛЬ"
+                                    Command="{Binding ChangePasswordCommand}"
+                                    Classes="PrimaryButtonStyle"
+                                    Height="40"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,12,0,0"/>
+                            <Button Content="НАЗАД К ВВОДУ КОДА"
+                                    Command="{Binding BackToResetCodeCommand}"
+                                    Classes="GhostButtonStyle"
+                                    Height="34"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,6,0,0"/>
+                        </StackPanel>
+
+                        <ProgressBar IsIndeterminate="True" Height="2" Margin="0,10,0,0" Foreground="{DynamicResource PrimaryBrush}"
+                                     IsVisible="{Binding IsPasswordResetBusy}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+
+                <TextBlock Text="АКТИВНЫЕ СЕССИИ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <Border Classes="ModernCard" Margin="0,0,0,20">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,15">
+                            <StackPanel>
+                                <TextBlock Text="Управление доступом" Classes="HeaderText"/>
+                                <TextBlock Text="{Binding ActiveSessions, StringFormat='Всего активных устройств: {0}'}"
+                                           Classes="HintText"
+                                           IsVisible="{Binding IsSessionCountAvailable}"/>
+                            </StackPanel>
+                            <Button Content="ВЫЙТИ СО ВСЕХ" 
+                                        Command="{Binding LogoutAllDevicesCommand}"
+                                        Classes="PrimaryButtonStyle" 
+                                        Height="30" Padding="15,0" HorizontalAlignment="Right" FontSize="10"/>
+                        </Grid>
+
+                        <ProgressBar IsIndeterminate="True"
+                                     Height="2"
+                                     Margin="0,0,0,8"
+                                     Foreground="{DynamicResource PrimaryBrush}"
+                                     IsVisible="{Binding IsLoadingSessions}"/>
+                        <TextBlock Text="{Binding SessionsError}"
+                                   Classes="HintText"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,6"/>
+
+                        <ItemsControl ItemsSource="{Binding Sessions}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource InputBackgroundBrush}" CornerRadius="8" Padding="12" Margin="0,4">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding DeviceName}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Location}" Classes="HintText" />
+                                                <TextBlock Text="{Binding LastActive}" Classes="HintText" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Content="Выйти" Classes="GhostButtonStyle" VerticalAlignment="Center"
+                                                    Command="{Binding $parent[ItemsControl].DataContext.LogoutDeviceCommand}"
+                                                    CommandParameter="{Binding SessionId}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+
+</UserControl>

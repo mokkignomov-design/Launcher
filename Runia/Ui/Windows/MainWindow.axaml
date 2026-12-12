@@ -1,0 +1,79 @@
+<Window x:Class="Runia.Ui.Windows.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="using:Runia.Ui.Pages.Controls"
+
+        
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        UseLayoutRounding="True"
+        Title="Runia Launcher"
+        Height="700"
+        Width="1200"
+        MinHeight="620"
+        MinWidth="1000"
+        Background="Transparent">
+
+    <Border CornerRadius="30"
+            ClipToBounds="True"
+            Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid>
+            <Image x:Name="BackgroundImage" Stretch="UniformToFill">
+                <Image.Effect>
+                    <BlurEffect Radius="30"/>
+                </Image.Effect>
+            </Image>
+
+            <Grid RowDefinitions="34,*" Margin="84,4,14,14">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                    <Border Grid.Column="0"
+                            Background="Transparent"
+                            PointerPressed="Window_PointerPressed"/>
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Spacing="8">
+                        <Button Width="36" Height="36"
+                                Background="Transparent"
+                                FontSize="16"
+                                Cursor="Hand"
+                                BorderThickness="0"
+                                Command="{Binding MinimizeCommand}">
+                            <TextBlock Text="—" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Button>
+                        <Button Width="36" Height="36"
+                                Background="Transparent"
+                                FontSize="16"
+                                Cursor="Hand"
+                                BorderThickness="0"
+                                Command="{Binding CloseCommand}">
+                            <TextBlock Text="✕" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <ContentControl x:Name="MainContentHost"
+                                Grid.Row="1"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Content="{Binding}"/>
+            </Grid>
+
+            <ContentControl x:Name="SidebarHost"
+                            Width="240"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Stretch"
+                            Margin="8,5,0,5"
+                            ZIndex="10"
+                            IsHitTestVisible="True"/>
+
+            <controls:NotificationOverlay HorizontalAlignment="Center"
+                                          VerticalAlignment="Top"
+                                          Margin="0,20,0,0"
+                                          ZIndex="20"/>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,30 @@
+<Window x:Class="Runia.Ui.Windows.MessageWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Message" Width="350" Background="Transparent"
+        WindowStartupLocation="CenterOwner" SizeToContent="Height">
+
+    <Border Background="{DynamicResource InputPanelBackgroundBrush}" 
+            BorderBrush="{DynamicResource PrimaryBrush}" 
+            BorderThickness="1" CornerRadius="12">
+        <StackPanel Margin="20">
+            <TextBlock x:Name="TitleTxt" 
+                       FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryBrush}" 
+                       Margin="0,0,0,10" 
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock x:Name="MessageTxt" 
+                       FontSize="14" 
+                       Foreground="{DynamicResource TextBrush}" 
+                       TextWrapping="Wrap" 
+                       TextAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <Button Content="Понятно" 
+                    Classes="PrimaryButtonStyle" 
+                    Width="120" Height="35"
+                    Click="CloseClick"/>
+        </StackPanel>
+    </Border>
+</Window>
