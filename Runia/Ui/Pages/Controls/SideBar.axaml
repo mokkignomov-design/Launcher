@@ -1,9 +1,7 @@
 <UserControl x:Class="Runia.Ui.PagesMain.SideBarPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             mc:Ignorable="d" x:Name="Root"
+             x:Name="Root"
              Width="240"
              HorizontalAlignment="Left">
 
@@ -88,7 +86,13 @@
 
             <Button x:Name="LogoutRadio" Grid.Row="3" Classes="NavActionStyle" Command="{Binding LogoutCommand}">
                 <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
-                    <TextBlock Text="&#xE8AC;" Classes="NavIconStyle"/>
+                    <Path Width="20" Height="20" Stretch="Uniform"
+                          Stroke="{DynamicResource SidebarIconBrush}"
+                          StrokeThickness="1.6"
+                          StrokeLineCap="Round"
+                          Data="M 10,2 L 18,4 L 18,16 L 10,18 Z M 10,2 L 10,18 M 8,10 L 2,10 M 5,7 L 2,10 L 5,13"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"/>
                     <TextBlock x:Name="LogoutLabel" Grid.Column="1" Text="Выйти из аккаунта" Classes="NavTextStyle" Opacity="0"/>
                 </Grid>
             </Button>

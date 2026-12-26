@@ -24,13 +24,32 @@ namespace Runia.ViewModels.Main
         private static readonly string UpdaterPath = Path.Combine(AppContext.BaseDirectory, "Updater.exe");
         private const string GitHubApiUrl = "https://api.github.com/repos/mokkignomov-design/Launcher/releases/latest";
 
-        [ObservableProperty] private bool isDarkMode = Runia.Properties.Settings.Default.LastTheme == "Dark";
+        [ObservableProperty] private bool isDarkMode = ThemeManager.IsDarkTheme(Runia.Properties.Settings.Default.LastTheme);
+        private string _selectedThemePalette = ThemeManager.GetPaletteName(Runia.Properties.Settings.Default.LastTheme);
+        public string SelectedThemePalette
+        {
+            get => _selectedThemePalette;
+            set
+            {
+                if (SetProperty(ref _selectedThemePalette, value))
+                {
+                    ApplySelectedTheme();
+                    OnPropertyChanged(nameof(ThemeHintText));
+                }
+            }
+        }
         [ObservableProperty] private string skinRenderMode = SkinRenderSettings.CurrentLabel;
+        [ObservableProperty] private bool enableSkinFxaa = SkinRenderSettings.EnableFxaa;
+        [ObservableProperty] private bool enableSkinSsaa = SkinRenderSettings.EnableSsaa;
         [ObservableProperty] private bool showConsole = Runia.Properties.Settings.Default.ShowConsole;
-        public string[] SkinRenderModes { get; } = [SkinRenderSettings.PerformanceLabel, SkinRenderSettings.DetailedLabel];
-        public string SkinRenderHint => SkinRenderSettings.Current == SkinRenderQuality.Performance
-            ? "Снижает нагрузку на процессор"
-            : "Более чёткая модель, выше нагрузка на процессор";
+        public string[] SkinRenderModes { get; } = [SkinRenderSettings.PerformanceLabel, SkinRenderSettings.DetailedLabel, SkinRenderSettings.GpuLabel];
+        public string[] ThemePalettes { get; } = ThemeManager.PaletteNames;
+        public static string SkinRenderHint => SkinRenderSettings.Current switch
+        {
+            SkinRenderQuality.Performance => "Снижает нагрузку на процессор",
+            SkinRenderQuality.Gpu => "Аппаратный OpenGL-рендеринг с CPU fallback",
+            _ => "Более чёткая модель, выше нагрузка на процессор"
+        };
         [ObservableProperty] private bool isFullscreen = Runia.Properties.Settings.Default.IsFullscreen;
         [ObservableProperty] private bool autoClose = Runia.Properties.Settings.Default.AutoCloseLauncher;
         [ObservableProperty] private int ramAmount = Runia.Properties.Settings.Default.RamAmount;
@@ -48,10 +67,13 @@ namespace Runia.ViewModels.Main
 
         partial void OnIsDarkModeChanged(bool value)
         {
-            ThemeManager.ApplyTheme(value ? "Dark" : "Light");
+            ApplySelectedTheme();
             OnPropertyChanged(nameof(ThemeModeText));
             OnPropertyChanged(nameof(ThemeHintText));
         }
+
+        partial void OnEnableSkinFxaaChanged(bool value) => SkinRenderSettings.SetFxaa(value);
+        partial void OnEnableSkinSsaaChanged(bool value) => SkinRenderSettings.SetSsaa(value);
 
         partial void OnSkinRenderModeChanged(string value)
         {
@@ -71,7 +93,10 @@ namespace Runia.ViewModels.Main
         }
 
         public string ThemeModeText => IsDarkMode ? "Тёмная тема" : "Светлая тема";
-        public string ThemeHintText => IsDarkMode ? "Используется тёмная тема" : "Используется светлая тема";
+        public string ThemeHintText => $"Палитра: {SelectedThemePalette}";
+
+        private void ApplySelectedTheme() =>
+            ThemeManager.ApplyTheme(ThemeManager.GetThemeName(SelectedThemePalette, IsDarkMode));
 
         [RelayCommand]
         private async Task BrowsePath()

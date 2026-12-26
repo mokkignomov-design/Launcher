@@ -3,19 +3,17 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="using:Runia.Ui.PagesUser"
-             xmlns:vm="using:Runia.ViewModels.Auth"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="450"
              Background="Transparent">
 
-    <StackPanel Margin="20" VerticalAlignment="Center">
+    <StackPanel Margin="20,12" VerticalAlignment="Center">
         <TextBlock Text="Регистрация" 
-                   FontSize="40"
+                   FontSize="32"
                    FontFamily="avares://Runia/assets/Fonts/#Gabriela"
                    Foreground="{DynamicResource PrimaryBrush}"
                    HorizontalAlignment="Center" 
-                   Margin="0,0,0,25"/>
+                   Margin="0,0,0,18"/>
 
         <Border Margin="0,0,0,10" CornerRadius="8"
                 Background="{DynamicResource InputPanelBackgroundBrush}"
@@ -26,15 +24,15 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="👤" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
+                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
                            Foreground="{DynamicResource PlaceholderBrush}"/>
 
                 <Grid Grid.Column="1">
-                    <TextBox x:Name="UsernameText" 
+                    <TextBox x:Name="UsernameText"
+                             Classes="LoginInput"
                              Background="Transparent"
-                             Foreground="{DynamicResource TextBrush}"
                              BorderThickness="0"
-                             Padding="0,10,10,10" 
+                             Padding="0,12,10,12"
                              VerticalContentAlignment="Center"
                              Watermark="Имя пользователя"
                              Text="{Binding Username}"/>
@@ -51,17 +49,17 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="✉" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
+                <TextBlock Text="&#xE715;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
                            Foreground="{DynamicResource PlaceholderBrush}"/>
 
                 <Grid Grid.Column="1">
-                    <TextBox x:Name="EmailText" 
+                    <TextBox x:Name="EmailText"
+                             Classes="LoginInput"
                              Background="Transparent"
-                             Foreground="{DynamicResource TextBrush}"
                              BorderThickness="0"
-                             Padding="0,10,10,10" 
+                             Padding="0,12,10,12"
                              VerticalContentAlignment="Center"
-                             Watermark="Email"
+                             Watermark="Почта"
                              Text="{Binding Email}"/>
                 </Grid>
             </Grid>
@@ -78,15 +76,15 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <TextBlock Text="🔒" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
+                    <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="12,0,8,0"
                                Foreground="{DynamicResource PlaceholderBrush}"/>
 
                     <Grid Grid.Column="1">
-                        <TextBox PasswordChar="●" x:Name="PassBox" 
+                        <TextBox PasswordChar="●" x:Name="PassBox"
+                                 Classes="LoginInput"
                                      Background="Transparent"
-                                     Foreground="{DynamicResource TextBrush}"
                                      BorderThickness="0"
-                                     Padding="0,10,10,10"
+                                 Padding="0,12,10,12"
                                      VerticalContentAlignment="Center"
                                      Watermark="Придумайте пароль"
                                      Text="{Binding Password, Mode=TwoWay}"/>
@@ -102,14 +100,14 @@
         <Button Content="Зарегистрироваться"
                 Classes="PrimaryButtonStyle"
                 Command="{Binding RegisterCommand}"
-                Height="39" 
-                Width="276"/>
+                Height="40"
+                HorizontalAlignment="Stretch"/>
 
         <Button HorizontalAlignment="Center" 
                 Margin="0,15,0,0"
                 Classes="TransparentButtonStyle"
                 Command="{Binding BackToLoginCommand}">
-            <TextBlock Text="Вернуться ко входу" Foreground="{DynamicResource SecondaryBrush}"/>
+                <TextBlock Text="Вернуться ко входу" Foreground="{DynamicResource SecondaryBrush}" FontSize="12"/>
         </Button>
     </StackPanel>
 </UserControl>

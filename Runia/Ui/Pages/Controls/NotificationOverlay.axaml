@@ -7,8 +7,7 @@
 
     
 
-    <!-- Показываем, только когда IsLaunching = true -->
-    <Grid IsVisible="{Binding IsLaunching}">
+    <Grid x:Name="LoadingVisualRoot" IsVisible="{Binding IsLaunching}">
         <Border Background="#EE1A1A1A" 
                 CornerRadius="20" 
                 Padding="20,12" 
@@ -43,13 +42,18 @@
                                TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
 
-                <!-- Крутилка (замени на свою, если есть стиль CircularProgressStyle) -->
                 <Grid Width="24" Height="24" VerticalAlignment="Center">
                     <Ellipse Stroke="#33FFFFFF" StrokeThickness="2"/>
-                    <ProgressBar Classes="GoogleProgressStyle" 
-                                 IsIndeterminate="True" 
-                                 Background="Transparent"
-                                 BorderThickness="0"/>
+                    <Path x:Name="SpinnerArc"
+                          Data="M 12,2 A 10,10 0 0 1 22,12"
+                          Stroke="{DynamicResource PrimaryBrush}"
+                          StrokeThickness="2.5"
+                          StrokeLineCap="Round"
+                          RenderTransformOrigin="50%,50%">
+                        <Path.RenderTransform>
+                            <RotateTransform/>
+                        </Path.RenderTransform>
+                    </Path>
                 </Grid>
             </StackPanel>
         </Border>

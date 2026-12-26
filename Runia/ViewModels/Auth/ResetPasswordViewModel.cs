@@ -40,21 +40,21 @@ namespace Runia.ViewModels.Auth
         {
             Debug.WriteLine("[ConfirmResetCommand] Called");
             
-            if (string.IsNullOrWhiteSpace(code))
+            if (string.IsNullOrWhiteSpace(Code))
             {
                 Debug.WriteLine("[ConfirmResetCommand] Code is empty");
                 _dialog.ShowError("Введите код подтверждения", "Ошибка");
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(newPassword) || string.IsNullOrWhiteSpace(confirmPassword))
+            if (string.IsNullOrWhiteSpace(NewPassword) || string.IsNullOrWhiteSpace(ConfirmPassword))
             {
                 Debug.WriteLine("[ConfirmResetCommand] Password fields are empty");
                 _dialog.ShowError("Введите пароль и подтверждение", "Ошибка");
                 return;
             }
 
-            if (newPassword != confirmPassword)
+            if (NewPassword != ConfirmPassword)
             {
                 Debug.WriteLine("[ConfirmResetCommand] Passwords don't match");
                 _dialog.ShowError("Пароли не совпадают", "Ошибка");

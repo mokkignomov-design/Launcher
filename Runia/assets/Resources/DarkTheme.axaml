@@ -3,8 +3,10 @@
     <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#141414" />
     <SolidColorBrush x:Key="BackgroundBrush" Color="#1A1A1A" />
     <SolidColorBrush x:Key="PrimaryBrush" Color="#E4BCD6" />
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#C796B5" />
     <SolidColorBrush x:Key="SecondaryBrush" Color="#E4BCD6" />
     <SolidColorBrush x:Key="LoginButtonBrush" Color="#B85F93" />
+    <SolidColorBrush x:Key="LoginButtonHoverBrush" Color="#954B77" />
     <SolidColorBrush x:Key="LoginBannerTextBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="LoginCloseBackgroundBrush" Color="#66000000" />
     <LinearGradientBrush x:Key="LoginBannerOverlayBrush" StartPoint="0%,0%" EndPoint="100%,0%">
@@ -35,4 +37,5 @@
     <SolidColorBrush x:Key="InputBorderBrush" Color="#3A3A4D" />
     <SolidColorBrush x:Key="ServerBackGround" Color="#1A1A1A" />
     <SolidColorBrush x:Key="ButtonBorderBrush" Color="#333333" />
+    <SolidColorBrush x:Key="PrimaryButtonForegroundBrush" Color="#201820" />
 </ResourceDictionary>

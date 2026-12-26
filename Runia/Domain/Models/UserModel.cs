@@ -13,6 +13,9 @@ namespace Runia.Domain.Models
         [JsonPropertyName("primaryEmail")]
         public string? PrimaryEmail { get; set; }
 
+        [JsonPropertyName("originalEmail")]
+        public string? OriginalEmail { get; set; }
+
         [JsonPropertyName("balance")]
         public decimal Balance { get; set; }
 

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:models="using:Runia.Domain.Models"
              UseLayoutRounding="True"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
@@ -40,13 +41,15 @@
                                     Command="{Binding OpenUrlCommand}"
                                     CommandParameter="https://discord.gg/vvcC7hDUTH"
                                     Margin="5,0">
-                                <Image Source="avares://Runia/assets/Icons/discord.png" Width="26" Height="26" Stretch="Uniform"/>
+                                <Image Source="avares://Runia/assets/Icons/discord.png" Width="28" Height="28" Stretch="Uniform"
+                                       RenderOptions.BitmapInterpolationMode="HighQuality" />
                             </Button>
                             <Button Classes="SocialButtonStyle"
                                     Command="{Binding OpenUrlCommand}"
                                     CommandParameter="https://t.me/Runia_MC"
                                     Margin="5,0">
-                                <Image Source="avares://Runia/assets/Icons/telegramm.png" Width="26" Height="26" Stretch="Uniform"/>
+                                <Image Source="avares://Runia/assets/Icons/telegramm.png" Width="28" Height="28" Stretch="Uniform"
+                                       RenderOptions.BitmapInterpolationMode="HighQuality" />
                             </Button>
                             
                         </StackPanel>
@@ -72,7 +75,7 @@
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
-                    <DataTemplate>
+                    <DataTemplate x:DataType="models:NewsItem">
                         <Border Classes="NewsCardStyle" Width="320" Height="360" Margin="8" Padding="0" CornerRadius="16" ClipToBounds="True" VerticalAlignment="Top">
                             <Grid RowDefinitions="180,*">
                                 <Border Grid.Row="0" CornerRadius="16,16,0,0" ClipToBounds="True">

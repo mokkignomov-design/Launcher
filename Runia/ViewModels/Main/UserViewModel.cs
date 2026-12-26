@@ -55,6 +55,7 @@ namespace Runia.ViewModels.Main
         // --- Данные пользователя ---
         [ObservableProperty] private string username = string.Empty;
         [ObservableProperty] private string primaryEmail = string.Empty;
+        [ObservableProperty] private string originalEmail = string.Empty;
         [ObservableProperty] private string rank = string.Empty;
         [ObservableProperty] private string regDate = string.Empty;
         [ObservableProperty] private string balance = string.Empty;
@@ -96,7 +97,11 @@ namespace Runia.ViewModels.Main
                 {
                     Username = profileResult.Data.Username;
                     profileSkinUrl = profileResult.Data.SkinUrl;
-                    PrimaryEmail = profileResult.Data.PrimaryEmail ?? "Не указана";
+                    PrimaryEmail = string.IsNullOrWhiteSpace(profileResult.Data.PrimaryEmail)
+                        ? "Не указана"
+                        : profileResult.Data.PrimaryEmail;
+                    if (!string.IsNullOrWhiteSpace(profileResult.Data.OriginalEmail))
+                        OriginalEmail = profileResult.Data.OriginalEmail;
                     Rank = profileResult.Data.Rank;
                     var donation = profileResult.Data.Stats?.DonationBalance ?? profileResult.Data.Balance;
                     Balance = donation.ToString("F2");

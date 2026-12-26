@@ -45,6 +45,7 @@ namespace Runia
                 desktop.Exit += (_, _) => StopHost();
             }
 
+            VelopackApp.Build().Run();
             _ = StartAsync();
         }
 

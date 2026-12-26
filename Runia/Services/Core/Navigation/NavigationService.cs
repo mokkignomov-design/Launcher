@@ -23,12 +23,11 @@ namespace Runia.Services.Core.Navigation
             if (ReferenceEquals(_host, host))
                 return;
 
+            if (_host is ContentControl previousHost)
+                previousHost.Content = null;
+
             _host = host;
-            _currentViewModel = null;
-            if (host == null)
-            {
-                ClearCache();
-            }
+            ClearCache();
         }
 
         public void ClearCache()

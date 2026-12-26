@@ -1,0 +1,47 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Runia/assets/Resources/LightTheme.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#FFF7FA" />
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="#FDA4AF" />
+    <SolidColorBrush x:Key="TextBrush" Color="#2D1F26" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#FB7185" />
+    <SolidColorBrush x:Key="HighlightBrush" Color="#FDEBF2" />
+    <SolidColorBrush x:Key="GrayBrush" Color="#8F707E" />
+    <SolidColorBrush x:Key="DarkGrayBrush" Color="#705661" />
+    <SolidColorBrush x:Key="DarkerGrayBrush" Color="#59434D" />
+    <SolidColorBrush x:Key="PlaceholderBrush" Color="#8F707E" />
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SidebarIconBrush" Color="#705661" />
+    <SolidColorBrush x:Key="SidebarHighlightBrush" Color="#FDEBF2" />
+    <SolidColorBrush x:Key="LoadingPanelBackgroundBrush" Color="#BBFFFFFF" />
+    <SolidColorBrush x:Key="ServerCardBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="NavPanelBackgroundBrush" Color="#DDFDEBF2" />
+    <SolidColorBrush x:Key="InputPanelBackgroundBrush" Color="#FFF7FA" />
+    <SolidColorBrush x:Key="InputPanelBorderBrush" Color="#F5DCE6" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#59434D" />
+    <SolidColorBrush x:Key="ServerBackGround" Color="#FFF7FA" />
+    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#F5DCE6" />
+    <SolidColorBrush x:Key="LoginBannerTextBrush" Color="#2D1F26" />
+    <SolidColorBrush x:Key="LoginCloseBackgroundBrush" Color="#55FFFFFF" />
+    <SolidColorBrush x:Key="LoginButtonBrush" Color="#FB7185" />
+    <SolidColorBrush x:Key="LoginButtonHoverBrush" Color="#E11D48" />
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#E11D48" />
+    <LinearGradientBrush x:Key="PrimaryBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#FB7185" Offset="0" />
+        <GradientStop Color="#F43F5E" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LoginBannerOverlayBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#22FFF7FA" Offset="0" />
+        <GradientStop Color="#11FFF7FA" Offset="0.48" />
+        <GradientStop Color="#00FFF7FA" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LoginBannerBottomBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#00FFFFFF" Offset="0" />
+        <GradientStop Color="#DDFFF7FA" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="PrimaryButtonForegroundBrush" Color="#2D1F26" />
+</ResourceDictionary>

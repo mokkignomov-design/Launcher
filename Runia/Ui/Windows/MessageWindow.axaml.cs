@@ -10,7 +10,7 @@ namespace Runia.Ui.Windows
         {
             InitializeComponent();
             MessageTxt.Text = message;
-            TitleTxt.Text = title.ToUpperInvariant();
+            TitleTxt.Text = title;
         }
 
         private void CloseClick(object? sender, RoutedEventArgs e) => Dispatcher.UIThread.Post(Close);

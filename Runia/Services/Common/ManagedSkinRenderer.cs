@@ -5,8 +5,11 @@ namespace Runia.Services.Common;
 
 internal sealed class ManagedSkinRenderer
 {
-    private const double CameraDistance = 50;
+    private const double CameraDistance = 60;
     private const double FieldOfViewDegrees = 45;
+    private const double NearPlaneDistance = 25;
+    private const double FarPlaneDistance = 100;
+    private const double CameraTargetY = -2;
     private const float DepthTieTolerance = 0.0000001f;
     private readonly List<Triangle> _triangles = [];
     private byte[]? _texture;
@@ -135,7 +138,26 @@ internal sealed class ManagedSkinRenderer
 
     private void AddTriangle(Vertex a, Vertex b, Vertex c, bool overlay)
     {
-        _triangles.Add(new Triangle(a, b, c, overlay));
+        _triangles.Add(new Triangle(a, b, c, overlay, overlay || HasTransparentTexel(a, b, c)));
+    }
+
+    private bool HasTransparentTexel(Vertex a, Vertex b, Vertex c)
+    {
+        var minX = Math.Clamp((int)Math.Floor(Math.Min(a.Texture.X, Math.Min(b.Texture.X, c.Texture.X)) * _textureWidth), 0, _textureWidth - 1);
+        var maxX = Math.Clamp((int)Math.Ceiling(Math.Max(a.Texture.X, Math.Max(b.Texture.X, c.Texture.X)) * _textureWidth) - 1, 0, _textureWidth - 1);
+        var minY = Math.Clamp((int)Math.Floor(Math.Min(a.Texture.Y, Math.Min(b.Texture.Y, c.Texture.Y)) * _textureHeight), 0, _textureHeight - 1);
+        var maxY = Math.Clamp((int)Math.Ceiling(Math.Max(a.Texture.Y, Math.Max(b.Texture.Y, c.Texture.Y)) * _textureHeight) - 1, 0, _textureHeight - 1);
+
+        for (var y = minY; y <= maxY; y++)
+        {
+            for (var x = minX; x <= maxX; x++)
+            {
+                if (_texture![(y * _textureWidth + x) * 4 + 3] < 255)
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     private bool IsSlimSkin(byte[] texture, int width)
@@ -155,7 +177,7 @@ internal sealed class ManagedSkinRenderer
         var y = vertex.Position.Y * cosX - zAfterY * sinX;
         var z = vertex.Position.Y * sinX + zAfterY * cosX;
         var depth = CameraDistance - z;
-        if (depth <= 25 || depth >= 100)
+        if (depth <= NearPlaneDistance || depth >= FarPlaneDistance)
         {
             result = default;
             return false;
@@ -164,7 +186,7 @@ internal sealed class ManagedSkinRenderer
         var inverseDepth = 1 / depth;
         result = new ScreenVertex(
             width * 0.5 + x * focalLength * inverseDepth,
-            height * 0.5 - y * focalLength * inverseDepth,
+            height * 0.5 - (y - CameraTargetY) * focalLength * inverseDepth,
             inverseDepth,
             vertex.Texture.X * inverseDepth,
             vertex.Texture.Y * inverseDepth);
@@ -175,6 +197,8 @@ internal sealed class ManagedSkinRenderer
     {
         var area = Edge(a.X, a.Y, b.X, b.Y, c.X, c.Y);
         if (Math.Abs(area) < 1e-8)
+            return;
+        if (!triangle.HasTransparency && area >= 0)
             return;
 
         var minX = Math.Max(0, (int)Math.Floor(Math.Min(a.X, Math.Min(b.X, c.X))));
@@ -286,5 +310,5 @@ internal sealed class ManagedSkinRenderer
     private readonly record struct Point3(double X, double Y, double Z);
     private readonly record struct Vertex(Point3 Position, Point2 Texture);
     private readonly record struct ScreenVertex(double X, double Y, double InverseDepth, double UOverDepth, double VOverDepth);
-    private readonly record struct Triangle(Vertex A, Vertex B, Vertex C, bool Overlay);
+    private readonly record struct Triangle(Vertex A, Vertex B, Vertex C, bool Overlay, bool HasTransparency);
 }

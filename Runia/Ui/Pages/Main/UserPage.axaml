@@ -55,58 +55,48 @@
                                      Foreground="{DynamicResource PrimaryBrush}"
                                      IsVisible="{Binding IsLoadingProfile}"/>
 
-                        <UniformGrid Columns="2" Rows="1" Margin="0,0,0,25">
-                            <StackPanel Margin="0,0,10,0">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,0,0,20">
+                            <StackPanel Grid.Column="0">
                                 <TextBlock Text="Ваши Данные" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                                 <Border Classes="ModernCard" MinHeight="160">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Никнейм" Classes="HintText" Margin="0,0,0,2"/>
                                         <TextBlock Text="{Binding Username}" Classes="HeaderText" Margin="0,0,0,12"/>
-
                                         <TextBlock Text="Основная почта" Classes="HintText" Margin="0,0,0,2"/>
-                                        <TextBlock Text="{Binding PrimaryEmail}"
-                                                   Classes="HeaderText"
-                                                   TextWrapping="Wrap"
-                                                   Margin="0,0,0,12"/>
-
+                                        <TextBlock Text="{Binding PrimaryEmail}" Classes="HeaderText" TextWrapping="Wrap" Margin="0,0,0,12"/>
                                         <TextBlock Text="Дата регистрации" Classes="HintText" Margin="0,0,0,2"/>
                                         <TextBlock Text="{Binding RegDate}" Classes="HeaderText"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
-
-                            <StackPanel Margin="10,0,0,0">
+                            <StackPanel Grid.Column="1" VerticalAlignment="Top">
                                 <TextBlock Text="Баланс" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
-                                <Border Classes="ModernCard" MinHeight="160">
-                                    <StackPanel VerticalAlignment="Center">
+                                <Border Classes="ModernCard" VerticalAlignment="Top">
+                                    <StackPanel VerticalAlignment="Top">
                                         <TextBlock Text="Текущий баланс" Classes="HeaderText" FontSize="14"/>
                                         <TextBlock Text="Доступно для покупок" Classes="HintText"/>
-                                        <TextBlock Text="{Binding Balance, StringFormat='{}{0} ₽'}"
-                                                   Foreground="{DynamicResource PrimaryBrush}"
-                                                   FontSize="20"
-                                                   FontWeight="Bold"
-                                                   Margin="0,12,0,0"/>
+                                        <TextBlock Text="{Binding Balance, StringFormat='{}{0} ₽'}" Foreground="{DynamicResource PrimaryBrush}" FontSize="20" FontWeight="Bold" Margin="0,12,0,0"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
-                        </UniformGrid>
+                        </Grid>
 
                         <TextBlock Text="Игровая Статистика" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
-                        <Border Classes="ModernCard">
-                            <UniformGrid Columns="2" Rows="2">
-                                <StackPanel Margin="10">
+                        <Border Classes="ModernCard" Padding="10,8">
+                            <UniformGrid Columns="4" Rows="1">
+                                <StackPanel Margin="6,4">
                                     <TextBlock Text="Время в игре" Classes="HintText"/>
                                     <TextBlock Text="{Binding PlayedHours, StringFormat='{}{0} ч.'}" Classes="HeaderText" FontSize="16"/>
                                 </StackPanel>
-                                <StackPanel Margin="10">
+                                <StackPanel Margin="6,4">
                                     <TextBlock Text="Роль" Classes="HintText"/>
-                                    <TextBlock Text="{Binding Role}" Classes="HeaderText" FontSize="16"/>
+                                    <TextBlock Text="{Binding Role}" Classes="HeaderText" FontSize="16" TextWrapping="Wrap"/>
                                 </StackPanel>
-                                <StackPanel Margin="10">
+                                <StackPanel Margin="6,4">
                                     <TextBlock Text="Убийств" Classes="HintText"/>
                                     <TextBlock Text="{Binding Kills}" Classes="HeaderText" FontSize="16"/>
                                 </StackPanel>
-                                <StackPanel Margin="10">
+                                <StackPanel Margin="6,4">
                                     <TextBlock Text="Смертей" Classes="HintText"/>
                                     <TextBlock Text="{Binding Deaths}" Classes="HeaderText" FontSize="16"/>
                                 </StackPanel>

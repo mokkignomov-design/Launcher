@@ -3,16 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="using:Runia.Ui.PagesUser"
-             xmlns:vm="using:Runia.ViewModels.Auth"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="450">
     <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
         <StackPanel Width="300">
             <TextBlock Text="Подтверждение почты"
                        TextAlignment="Center"         
-                       FontSize="20"
-                       FontFamily="avares://Runia/assets/Fonts/#Haipapikuseru Hypereffort"
+                       FontSize="26"
+                       FontFamily="avares://Runia/assets/Fonts/#Gabriela"
                        Foreground="{DynamicResource PrimaryBrush}"
                        Margin="0,0,0,10"/>
 
@@ -33,7 +31,7 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="✉" Foreground="{DynamicResource PlaceholderBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="&#xE715;" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource PlaceholderBrush}" VerticalAlignment="Center"/>
                     <TextBlock Grid.Column="1" Text="{Binding Email}" 
                                Foreground="{DynamicResource TextBrush}" 
                                Margin="10,0,0,0" VerticalAlignment="Center" Opacity="0.7"/>
@@ -45,7 +43,8 @@
                     BorderBrush="{DynamicResource InputPanelBorderBrush}" 
                     BorderThickness="1">
                 <Grid>
-                    <TextBox x:Name="CodeText" 
+                    <TextBox x:Name="CodeText"
+                             Classes="LoginInput"
                              Background="Transparent"
                              Foreground="{DynamicResource PrimaryBrush}"
                              BorderThickness="0"
@@ -62,7 +61,7 @@
             <Button Content="Подтвердить"
                     Classes="PrimaryButtonStyle"
                     Command="{Binding ConfirmCommand}"
-                    Height="42" />
+                    Height="40" />
 
             <Grid Margin="0,20,0,0">
                 <Button Classes="TransparentButtonStyle" 

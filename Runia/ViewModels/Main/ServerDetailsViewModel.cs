@@ -107,8 +107,10 @@ namespace Runia.ViewModels.Main
 
         private void OnSelectedServerPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (ReferenceEquals(sender, _selectedServer) && e.PropertyName == nameof(Runia.Domain.Models.ServerPack.DisplayImageUrl))
-                ImageUrl = _selectedServer.DisplayImageUrl;
+            if (_selectedServer is { } selectedServer &&
+                ReferenceEquals(sender, selectedServer) &&
+                e.PropertyName == nameof(Runia.Domain.Models.ServerPack.DisplayImageUrl))
+                ImageUrl = selectedServer.DisplayImageUrl;
         }
 
         private void LoadDetailsForServer(Runia.Domain.Models.ServerPack si)

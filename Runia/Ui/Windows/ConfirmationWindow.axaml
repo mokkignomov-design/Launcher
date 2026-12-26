@@ -21,8 +21,8 @@
                        TextWrapping="Wrap"
                        Foreground="{DynamicResource TextBrush}" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                <Button Content="Отмена" MinWidth="100" Click="CancelClick" />
-                <Button Content="Продолжить" MinWidth="120" Click="ConfirmClick" />
+                <Button Content="Отмена" MinWidth="100" Classes="GhostButtonStyle" Click="CancelClick" />
+                <Button Content="Продолжить" MinWidth="120" Classes="PrimaryButtonStyle" Click="ConfirmClick" />
             </StackPanel>
         </StackPanel>
     </Border>

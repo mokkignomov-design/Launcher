@@ -39,14 +39,14 @@ namespace Runia.ViewModels.Auth
         {
             Debug.WriteLine("[ResetPasswordCommand] Called");
 
-            if (string.IsNullOrWhiteSpace(email))
+            if (string.IsNullOrWhiteSpace(Email))
             {
                 Debug.WriteLine("[ResetPasswordCommand] Email is empty");
                 _dialog.ShowError("Введите email", "Ошибка");
                 return;
             }
 
-            if (!email.Contains('@') || !email.Contains('.'))
+            if (!Email.Contains('@') || !Email.Contains('.'))
             {
                 Debug.WriteLine("[ResetPasswordCommand] Email validation failed - invalid format");
                 _dialog.ShowError("Неверный формат почты. Email должен содержать '@' и '.'", "Ошибка");
@@ -56,8 +56,8 @@ namespace Runia.ViewModels.Auth
             IsLoading = true;
             try
             {
-                Debug.WriteLine($"[ResetPasswordCommand] Sending reset code to {email}");
-                var result = await _auth.RequestPasswordResetAsync(email);
+                Debug.WriteLine($"[ResetPasswordCommand] Sending reset code to {Email}");
+                var result = await _auth.RequestPasswordResetAsync(Email);
                 if (result == AuthResult.Success)
                 {
                     _dialog.ShowMessage("Проверочный код отправлен на вашу почту", "Успех");

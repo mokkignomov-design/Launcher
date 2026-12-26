@@ -54,10 +54,9 @@ namespace Runia.ViewModels.Main
 
         private async Task InitDataAsync()
         {
-            // Ensure the generated NewsItems property (backing field newsItems) is initialized
-            newsItems ??= [];
+            NewsItems ??= [];
 
-            if (newsItems.Count > 0)
+            if (NewsItems.Count > 0)
             {
                 Debug.WriteLine("[HomeViewModel] InitDataAsync skipped: NewsItems already populated");
                 return;
@@ -79,17 +78,17 @@ namespace Runia.ViewModels.Main
                     return;
                 }
 
-                newsItems.Clear();
+                NewsItems.Clear();
                 foreach (var item in result.Data.Items)
                 {
                     if (item == null) continue;
-                    newsItems.Add(item);
+                    NewsItems.Add(item);
                 }
 
-                Debug.WriteLine($"[HomeViewModel] Successfully loaded {newsItems.Count} news items");
+                Debug.WriteLine($"[HomeViewModel] Successfully loaded {NewsItems.Count} news items");
 
                 // Start background downloads for images. Each item will receive LocalImagePath when available.
-                foreach (var item in newsItems)
+                foreach (var item in NewsItems)
                 {
                     if (item != null)
                     {

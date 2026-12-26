@@ -7,6 +7,7 @@ using Runia.Services.Core.Infrastructure.Network.Clients;
 using System.Globalization;
 using System.Text.Json;
 using System.Diagnostics;
+using System.Net;
 
 namespace Runia.ViewModels.Main
 {
@@ -39,6 +40,7 @@ namespace Runia.ViewModels.Main
         }
 
         [ObservableProperty] private string primaryEmail = string.Empty;
+        [ObservableProperty] private string originalEmail = string.Empty;
         [ObservableProperty] private string accountError = string.Empty;
         [ObservableProperty] private bool isEmailChangeFormOpen;
         [ObservableProperty] private int emailChangeStep = 1;
@@ -72,11 +74,23 @@ namespace Runia.ViewModels.Main
         public bool IsPasswordResetPasswordStep => PasswordResetStep == 3;
         public bool IsEmailChangeDetailsStep => EmailChangeStep == 1;
         public bool IsEmailChangeConfirmationStep => EmailChangeStep == 2;
+        public string OriginalEmailDisplay => string.IsNullOrWhiteSpace(OriginalEmail) ? "Не указана" : OriginalEmail;
+        public bool HasAccountError => !string.IsNullOrWhiteSpace(AccountError);
+        public bool HasEmailChangeError => !string.IsNullOrWhiteSpace(EmailChangeError);
+        public bool HasEmailChangeMessage => !string.IsNullOrWhiteSpace(EmailChangeMessage);
+        public bool HasPasswordResetError => !string.IsNullOrWhiteSpace(PasswordResetError);
+        public bool HasPasswordResetMessage => !string.IsNullOrWhiteSpace(PasswordResetMessage);
 
         partial void OnIsRequestingEmailChangeChanged(bool value) => OnPropertyChanged(nameof(IsEmailChangeBusy));
         partial void OnIsConfirmingEmailChangeChanged(bool value) => OnPropertyChanged(nameof(IsEmailChangeBusy));
         partial void OnIsRequestingResetCodeChanged(bool value) => OnPropertyChanged(nameof(IsPasswordResetBusy));
         partial void OnIsChangingPasswordChanged(bool value) => OnPropertyChanged(nameof(IsPasswordResetBusy));
+        partial void OnAccountErrorChanged(string value) => OnPropertyChanged(nameof(HasAccountError));
+        partial void OnOriginalEmailChanged(string value) => OnPropertyChanged(nameof(OriginalEmailDisplay));
+        partial void OnEmailChangeErrorChanged(string value) => OnPropertyChanged(nameof(HasEmailChangeError));
+        partial void OnEmailChangeMessageChanged(string value) => OnPropertyChanged(nameof(HasEmailChangeMessage));
+        partial void OnPasswordResetErrorChanged(string value) => OnPropertyChanged(nameof(HasPasswordResetError));
+        partial void OnPasswordResetMessageChanged(string value) => OnPropertyChanged(nameof(HasPasswordResetMessage));
 
         partial void OnPasswordResetStepChanged(int value)
         {
@@ -108,7 +122,14 @@ namespace Runia.ViewModels.Main
                     return;
                 }
 
-                PrimaryEmail = result.Data.PrimaryEmail ?? "Не указана";
+                PrimaryEmail = string.IsNullOrWhiteSpace(result.Data.PrimaryEmail)
+                    ? "Не указана"
+                    : result.Data.PrimaryEmail;
+                OriginalEmail = !string.IsNullOrWhiteSpace(result.Data.OriginalEmail)
+                    ? result.Data.OriginalEmail
+                    : _profileViewModel.OriginalEmail;
+
+                _profileViewModel.OriginalEmail = OriginalEmail;
                 _profileViewModel.PrimaryEmail = PrimaryEmail;
             }
             catch (Exception ex)
@@ -204,6 +225,7 @@ namespace Runia.ViewModels.Main
             }
 
             IsConfirmingEmailChange = true;
+            var requestedEmail = NewEmail.Trim();
             try
             {
                 var result = await _authClient.ConfirmEmailChangeAsync(code);
@@ -222,16 +244,23 @@ namespace Runia.ViewModels.Main
 
                 if (profileResult.IsSuccess && profileResult.Data is not null)
                 {
-                    PrimaryEmail = profileResult.Data.PrimaryEmail ?? "Не указана";
-                    _profileViewModel.PrimaryEmail = PrimaryEmail;
+                    PrimaryEmail = string.IsNullOrWhiteSpace(profileResult.Data.PrimaryEmail)
+                        ? requestedEmail
+                        : profileResult.Data.PrimaryEmail;
+                    if (!string.IsNullOrWhiteSpace(profileResult.Data.OriginalEmail))
+                        OriginalEmail = profileResult.Data.OriginalEmail;
                     AccountError = string.Empty;
                     EmailChangeMessage = "Основная почта подтверждена и обновлена.";
                 }
                 else
                 {
+                    PrimaryEmail = requestedEmail;
                     EmailChangeMessage = "Почта подтверждена, но не удалось обновить её маску в профиле. Обновите страницу позже.";
                     _logger.LogWarning("Email change was confirmed, but the current profile could not be refreshed: {Error}", profileResult.ErrorMessage);
                 }
+
+                _profileViewModel.PrimaryEmail = PrimaryEmail;
+                _profileViewModel.OriginalEmail = OriginalEmail;
 
                 NewEmail = string.Empty;
                 await LoadSessionsAsync();
@@ -288,9 +317,12 @@ namespace Runia.ViewModels.Main
                     loadedSessions.Add(new SessionInfo
                     {
                         SessionId = sessionId,
-                        DeviceName = ReadString(item, "deviceName", "device", "userAgent") ?? "Устройство",
-                        Location = ReadString(item, "location", "ipAddress", "ip") ?? "—",
-                        LastActive = FormatLastActive(ReadString(item, "lastActive", "lastUsedAt", "createdAt"))
+                        DeviceName = FormatDeviceName(item),
+                        Location = GetReadableLocation(item),
+                        LastActive = FormatLastActive(
+                            ReadString(item, "lastActive", "lastUsedAt"),
+                            ReadString(item, "createdAt")),
+                        IsCurrent = ReadBoolean(item, "isCurrent")
                     });
                 }
 
@@ -433,6 +465,7 @@ namespace Runia.ViewModels.Main
                 ResetCode = string.Empty;
                 NewPassword = string.Empty;
                 ConfirmPassword = string.Empty;
+                ResetEmail = string.Empty;
                 PasswordResetStep = 1;
                 PasswordResetMessage = "Пароль успешно изменён.";
             }
@@ -493,7 +526,7 @@ namespace Runia.ViewModels.Main
                     return;
                 }
 
-                Sessions = Sessions.Where(session => session.SessionId != sessionId).ToList();
+                Sessions = [.. Sessions.Where(session => session.SessionId != sessionId)];
                 ActiveSessions = Sessions.Count;
             }
             catch (Exception ex)
@@ -618,6 +651,24 @@ namespace Runia.ViewModels.Main
             return null;
         }
 
+        private static bool ReadBoolean(JsonElement item, string name)
+        {
+            var value = ReadProperty(item, name);
+            if (value is null)
+            {
+                return false;
+            }
+
+            if (value.Value.ValueKind == JsonValueKind.True)
+            {
+                return true;
+            }
+
+            return value.Value.ValueKind == JsonValueKind.String
+                && bool.TryParse(value.Value.GetString(), out var parsed)
+                && parsed;
+        }
+
         private static JsonElement? ReadProperty(JsonElement item, string name)
         {
             foreach (var property in item.EnumerateObject())
@@ -631,14 +682,74 @@ namespace Runia.ViewModels.Main
             return null;
         }
 
-        private static string FormatLastActive(string? value)
+        private static string FormatDeviceName(JsonElement item)
         {
-            if (DateTimeOffset.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var timestamp))
+            var name = ReadString(item, "deviceName", "device");
+            if (!string.IsNullOrWhiteSpace(name) && !LooksLikeUserAgent(name)
+                && !IPAddress.TryParse(name, out _))
             {
-                return timestamp.ToLocalTime().ToString("dd.MM.yyyy HH:mm");
+                return name.Trim();
             }
 
-            return value ?? "—";
+            var deviceInfo = ReadString(item, "deviceInfo", "userAgent") ?? name;
+            if (string.IsNullOrWhiteSpace(deviceInfo) || IPAddress.TryParse(deviceInfo, out _))
+            {
+                return "Устройство";
+            }
+
+            string? platform = deviceInfo.Contains("Android", StringComparison.OrdinalIgnoreCase) ? "Android"
+                : deviceInfo.Contains("iPhone", StringComparison.OrdinalIgnoreCase) ? "iPhone"
+                : deviceInfo.Contains("iPad", StringComparison.OrdinalIgnoreCase) ? "iPad"
+                : deviceInfo.Contains("Windows", StringComparison.OrdinalIgnoreCase) ? "Windows"
+                : deviceInfo.Contains("Mac OS", StringComparison.OrdinalIgnoreCase) ? "Mac"
+                : deviceInfo.Contains("Linux", StringComparison.OrdinalIgnoreCase) ? "Linux"
+                : null;
+
+            string? browser = deviceInfo.Contains("Edg/", StringComparison.OrdinalIgnoreCase)
+                || deviceInfo.Contains("Edge/", StringComparison.OrdinalIgnoreCase) ? "Microsoft Edge"
+                : deviceInfo.Contains("OPR/", StringComparison.OrdinalIgnoreCase) ? "Opera"
+                : deviceInfo.Contains("Firefox/", StringComparison.OrdinalIgnoreCase) ? "Firefox"
+                : deviceInfo.Contains("Chrome/", StringComparison.OrdinalIgnoreCase) ? "Chrome"
+                : deviceInfo.Contains("Safari/", StringComparison.OrdinalIgnoreCase) ? "Safari"
+                : null;
+
+            if (platform is not null || browser is not null)
+            {
+                return string.Join(" · ", new[] { platform, browser }.Where(value => value is not null));
+            }
+
+            return LooksLikeUserAgent(deviceInfo) || deviceInfo.Length > 48
+                ? "Устройство не распознано"
+                : deviceInfo.Trim();
+        }
+
+        private static string GetReadableLocation(JsonElement item)
+        {
+            var location = ReadString(item, "location");
+            return location is not null && !IPAddress.TryParse(location, out _)
+                ? location
+                : string.Empty;
+        }
+
+        private static bool LooksLikeUserAgent(string value) =>
+            value.Contains("Mozilla/", StringComparison.OrdinalIgnoreCase)
+            || value.Contains("AppleWebKit/", StringComparison.OrdinalIgnoreCase)
+            || value.Contains("Windows NT", StringComparison.OrdinalIgnoreCase)
+            || value.Contains("Gecko/", StringComparison.OrdinalIgnoreCase);
+
+        private static string FormatLastActive(string? lastActive, string? createdAt)
+        {
+            if (DateTimeOffset.TryParse(lastActive, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var lastActiveAt))
+            {
+                return $"Последняя активность: {lastActiveAt.ToLocalTime():dd.MM.yyyy HH:mm}";
+            }
+
+            if (DateTimeOffset.TryParse(createdAt, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var createdAtTime))
+            {
+                return $"Вход выполнен: {createdAtTime.ToLocalTime():dd.MM.yyyy HH:mm}";
+            }
+
+            return "Активность не указана";
         }
     }
 
@@ -648,5 +759,7 @@ namespace Runia.ViewModels.Main
         public string DeviceName { get; set; } = string.Empty;
         public string Location { get; set; } = string.Empty;
         public string LastActive { get; set; } = string.Empty;
+        public bool IsCurrent { get; set; }
+        public bool HasLocation => !string.IsNullOrWhiteSpace(Location);
     }
 }

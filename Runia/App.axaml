@@ -30,6 +30,14 @@
                 <ColorPaletteResources x:Key="Dark" Accent="#E4BCD6" />
             </FluentTheme.Palettes>
         </FluentTheme>
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
         <Style Selector="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
             <Setter Property="FontFamily" Value="Segoe UI, Arial" />
@@ -44,15 +52,26 @@
         </Style>
         <Style Selector="Button.PrimaryButtonStyle">
             <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-            <Setter Property="Foreground" Value="#201820" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonForegroundBrush}" />
             <Setter Property="Padding" Value="15,8" />
         </Style>
-        <Style Selector="Button.LoginPrimaryButton">
+        <Style Selector="Button.LoginPrimaryButton:pressed, Button.LoginPrimaryButton:focus">
             <Setter Property="Background" Value="{DynamicResource LoginButtonBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Button.PrimaryButtonStyle:pressed, Button.PrimaryButtonStyle:focus">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Button.PrimaryButtonStyle:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.PrimaryButtonStyle:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource PrimaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonForegroundBrush}" />
+        </Style>
+        <Style Selector="Button.LoginPrimaryButton:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.LoginPrimaryButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource LoginButtonHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LoginButtonHoverBrush}" />
             <Setter Property="Foreground" Value="White" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="CornerRadius" Value="7" />
-            <Setter Property="Padding" Value="15,8" />
         </Style>
         <Style Selector="Button.GhostButtonStyle">
             <Setter Property="Background" Value="Transparent" />
@@ -66,11 +85,18 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
         </Style>
+        <Style Selector="Button.TransparentButtonStyle:pressed, Button.TextButtonStyle:pressed">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
         <Style Selector="Button.SocialButtonStyle">
             <Setter Property="Width" Value="48" />
             <Setter Property="Height" Value="48" />
             <Setter Property="Padding" Value="8" />
             <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style Selector="Button.WindowCloseButton">
             <Setter Property="Width" Value="36" />
@@ -111,6 +137,37 @@
         </Style>
         <Style Selector="ComboBox.PremiumComboBoxStyle">
             <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="MinHeight" Value="38" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="ComboBox.PremiumComboBoxStyle:pointerover /template/ Border#Background, ComboBox.PremiumComboBoxStyle:focus-visible /template/ Border#HighlightBackground">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        </Style>
+        <Style Selector="ComboBox.PremiumComboBoxStyle /template/ Border#PopupBorder">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        </Style>
+        <Style Selector="ComboBoxItem">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Margin" Value="3,1" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+        <Style Selector="ComboBoxItem:pointerover, ComboBoxItem:selected">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        </Style>
+        <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
         </Style>
         <Style Selector="ProgressBar.GoogleProgressStyle">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
@@ -125,6 +182,14 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="10,8" />
         </Style>
+        <Style Selector="TextBox.ModernTextBox:pointerover, TextBox.ModernTextBox:focus, TextBox.PasswordBoxStyle:pointerover, TextBox.PasswordBoxStyle:focus">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        </Style>
+        <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        </Style>
         <Style Selector="TextBox.LoginInput">
             <Setter Property="Background" Value="#1AFFFFFF" />
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
@@ -132,6 +197,10 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="10,12" />
             <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style Selector="TextBox.LoginInput:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#1AFFFFFF" />
+            <Setter Property="BorderBrush" Value="#35FFFFFF" />
         </Style>
         <Style Selector="Button.CircleBackButtonStyle">
             <Setter Property="Background" Value="Transparent" />
@@ -185,6 +254,18 @@
         </Style>
         <Style Selector="Slider.ModernSliderStyle">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+        </Style>
+        <Style Selector="Slider.ModernSliderStyle:pointerover /template/ Grid#SliderContainer">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Slider.ModernSliderStyle:pointerover /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Background" Value="{DynamicResource InputBorderBrush}" />
+        </Style>
+        <Style Selector="Slider.ModernSliderStyle:pointerover /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        </Style>
+        <Style Selector="Slider.ModernSliderStyle:pointerover /template/ Thumb">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         </Style>
         <Style Selector="ToggleSwitch.iOSToggleStyle">
             <Setter Property="OnContent" Value="" />

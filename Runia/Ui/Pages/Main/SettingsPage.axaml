@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:vm="using:Runia.ViewModels.Main"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
     <Grid Margin="24,4,24,24">
@@ -36,6 +35,18 @@
                             </StackPanel>
                             <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsDarkMode, Mode=TwoWay}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
                         </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,5">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Цветовая палитра" Classes="HeaderText"/>
+                                <TextBlock Text="Выберите цветовое оформление лаунчера" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding ThemePalettes}"
+                                      SelectedItem="{Binding SelectedThemePalette, Mode=TwoWay}"
+                                      Width="170"
+                                      VerticalAlignment="Center"
+                                      Classes="PremiumComboBoxStyle"/>
+                        </Grid>
                         <Grid Margin="0,15,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -48,9 +59,23 @@
                             <ComboBox Grid.Column="1"
                                       ItemsSource="{Binding SkinRenderModes}"
                                       SelectedItem="{Binding SkinRenderMode, Mode=TwoWay}"
-                                      MinWidth="150"
+                                      MinWidth="170"
                                       VerticalAlignment="Center"
                                       Classes="PremiumComboBoxStyle"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,15,0,0">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="SSAA 2x (GPU)" Classes="HeaderText"/>
+                                <TextBlock Text="Увеличить точность GPU-сцены перед выводом" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding EnableSkinSsaa, Mode=TwoWay}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,15,0,0">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="FXAA (GPU)" Classes="HeaderText"/>
+                                <TextBlock Text="Сглаживание краёв; по умолчанию выключено" Classes="HintText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding EnableSkinFxaa, Mode=TwoWay}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,15,0,0">
                             <StackPanel Grid.Column="0">
@@ -113,8 +138,11 @@
                                 <TextBlock Text="Проверить обновления" Classes="HeaderText"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                                     <TextBlock Text="Версия: " Classes="HintText"/>
-                                    <TextBlock Text=" " Foreground="{DynamicResource GrayBrush}"/>
-                                    <TextBlock Text="{Binding LatestVersion}" Foreground="{DynamicResource PrimaryBrush}" FontWeight="Bold" Margin="0,1,0,0"/>
+                                    <TextBlock Text="{Binding LatestVersion}"
+                                               Foreground="{DynamicResource PrimaryBrush}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
                                 </StackPanel>
                             </StackPanel>
 
@@ -123,31 +151,33 @@
                                     Content="Проверить"
                                     IsEnabled="{Binding IsCheckingUpdates, Converter={StaticResource BoolToInvertBoolConverter}}"
                                     Classes="PrimaryButtonStyle" 
-                                    Height="35" Width="105" Padding="10,0" Margin="10,0,0,0"/>
+                                    Height="35" Width="105" Padding="10,0" Margin="10,0,0,0"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center" />
                         </Grid>
                     </StackPanel>
                 </Border>
 
                 <TextBlock Text="Ресурсы" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
-                <Border Classes="ModernCard" Margin="0,0,0,20" MinWidth="0" MinHeight="190" Padding="24,22,24,28" ClipToBounds="False">
+                <Border Classes="ModernCard" Margin="0,0,0,20" MinWidth="0" Padding="18,6" ClipToBounds="False">
                     <StackPanel>
-                        <Grid Margin="0,0,0,15">
+                        <Grid Margin="0,0,0,4">
                             <StackPanel>
                                 <TextBlock Text="Выделяемая память" Classes="HeaderText"/>
                                 <TextBlock Text="{Binding ElementName=MemorySlider, Path=Value, StringFormat={}Выделено: {0} ГБ}" Classes="HintText"/>
                             </StackPanel>
                         </Grid>
 
-                        <Grid Margin="0,8,0,4" MinHeight="30" ClipToBounds="False">
+                        <Grid Margin="0,0,0,0" MinHeight="22" ClipToBounds="False">
                             <Slider x:Name="MemorySlider"
                                     Minimum="2"
                                     Maximum="16"
                                     TickFrequency="1"
                                     IsSnapToTickEnabled="True"
-                                    MinHeight="20"
+                                    MinHeight="18"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Center"
-                                    Margin="24,8,24,8"
+                                    Margin="20,0"
                                     Classes="ModernSliderStyle"
                                     Value="{Binding RamAmount, Mode=TwoWay}" />
                         </Grid>

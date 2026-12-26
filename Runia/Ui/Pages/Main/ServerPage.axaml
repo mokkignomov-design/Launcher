@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:models="using:Runia.Domain.Models"
              UseLayoutRounding="True"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
@@ -21,20 +22,13 @@
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate x:DataType="models:ServerPack">
                             <Border Classes="ServerCardStyle"
                                     Width="340"
-                                    MinHeight="350"
+                                    MinHeight="370"
                                     Margin="8"
                                     ClipToBounds="True">
                                 <Grid RowDefinitions="160,*">
-                                    <Button Grid.RowSpan="2"
-                                            Background="Transparent"
-                                            BorderThickness="0"
-                                            Padding="0"
-                                            ZIndex="0"
-                                            Command="{Binding $parent[ItemsControl].DataContext.SelectServerCommand}"
-                                            CommandParameter="{Binding}" />
                                     <Border Grid.Row="0" CornerRadius="12" ClipToBounds="True" IsHitTestVisible="False">
                                         <Image Source="{Binding DisplayImageUrl, Converter={StaticResource ImageSourceConverter}}"
                                                Stretch="UniformToFill" />
@@ -55,13 +49,25 @@
                                                    Classes="HintText"
                                                    Margin="0,8,0,0" />
                                     </StackPanel>
+                                    <Button Grid.RowSpan="2"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="0"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            AutomationProperties.Name="{Binding Title}"
+                                            ZIndex="0"
+                                            Command="{Binding $parent[ItemsControl].DataContext.SelectServerCommand}"
+                                            CommandParameter="{Binding}" />
                                     <Button Grid.Row="1"
                                             Content="Играть"
                                             Classes="PrimaryButtonStyle"
-                                            HorizontalAlignment="Stretch"
+                                            HorizontalAlignment="Left"
+                                            HorizontalContentAlignment="Center"
                                             VerticalAlignment="Bottom"
-                                            Height="40"
-                                            Margin="0,0,0,0"
+                                            Height="36"
+                                            Width="108"
+                                            Margin="0"
                                             ZIndex="1"
                                             Command="{Binding $parent[ItemsControl].DataContext.JoinServerCommand}"
                                             CommandParameter="{Binding}" />
