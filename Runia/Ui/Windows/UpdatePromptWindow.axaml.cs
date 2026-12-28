@@ -5,9 +5,13 @@ namespace Runia.Ui.Windows
 {
     public partial class UpdatePromptWindow : Window
     {
-        public UpdatePromptWindow(string version)
+        public UpdatePromptWindow()
         {
             InitializeComponent();
+        }
+
+        public UpdatePromptWindow(string version) : this()
+        {
             VersionText.Text = $"Версия {version}";
         }
 

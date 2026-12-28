@@ -33,6 +33,8 @@ namespace Runia.Services.Core.Navigation
         public void ClearCache()
         {
             Debug.WriteLine("[NavigationService] Clearing view cache");
+            foreach (var view in _viewCache.Values)
+                view.DataContext = null;
             _viewCache.Clear();
             _currentViewModel = null;
         }

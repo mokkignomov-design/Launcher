@@ -5,9 +5,13 @@ namespace Runia.Ui.PagesMain
 {
     public partial class SettingsPage : UserControl
     {
-        public SettingsPage(SettingsViewModel viewModel)
+        public SettingsPage()
         {
             InitializeComponent();
+        }
+
+        public SettingsPage(SettingsViewModel viewModel) : this()
+        {
             DataContext = viewModel;
         }
     }

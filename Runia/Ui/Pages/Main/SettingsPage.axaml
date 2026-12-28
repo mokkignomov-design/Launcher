@@ -14,10 +14,11 @@
         <TextBlock Text="Настройки" FontSize="28" FontWeight="Bold" 
                 Foreground="{DynamicResource TextBrush}" Margin="0,0,0,25" Grid.Row="0"/>
 
-        <ScrollViewer Grid.Row="1"
+        <ScrollViewer x:Name="SettingsScroll" Grid.Row="1"
+                      Margin="0,0,8,0"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled">
-            <Grid ColumnSpacing="0" MinWidth="0">
+            <Grid ColumnSpacing="0" MinWidth="0" Margin="0,0,12,24">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" MinWidth="0"/>
                     <ColumnDefinition Width="24"/>
@@ -102,7 +103,7 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <TextBox Text="{Binding GamePath}" Tag="Путь не выбран..." IsReadOnly="True" Classes="ModernTextBox"/>
+                            <TextBox x:Name="GamePathInput" Text="{Binding GamePath}" Tag="Путь не выбран..." IsReadOnly="True" Classes="ModernTextBox"/>
 
                             <Button Command="{Binding BrowsePathCommand}" 
                                     Content="Обзор" 

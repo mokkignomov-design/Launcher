@@ -4,12 +4,12 @@
 	<TargetFramework>net8.0</TargetFramework>
 	<Nullable>enable</Nullable>
 	<ImplicitUsings>enable</ImplicitUsings>
-	<Version>1.0.7</Version>
+	<Version>1.0.5</Version>
 	<Authors>Mokkignomov</Authors>
 	<Company>Runia</Company>
 	<Product>Runia Launcher</Product>
-	<ApplicationIcon>assets\Icons\icon2.ico</ApplicationIcon>
 	<AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+	<ApplicationIcon>assets\Icons\icon2.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,7 +17,10 @@
 	<AvaloniaResource Include="assets\Icons\*.png" />
 	<AvaloniaResource Include="assets\Images\*.png" />
 	<Content Include="assets\Icons\Icon.ico" CopyToOutputDirectory="PreserveNewest" />
-	<Content Include="assets\Icons\icon2.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	<None Update="assets\Icons\material-icons-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	<Content Include="assets\Icons\icon2.ico">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</Content>
 	<None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
@@ -26,6 +29,8 @@
 	<PackageReference Include="Avalonia.Desktop" Version="11.3.8" />
 	<PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.8" />
 	<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
+	<PackageReference Include="System.Text.Json" Version="10.0.16" />
+	<PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
 	<PackageReference Include="CmlLib.Core" Version="4.0.6" />
 	<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 	<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.9" />

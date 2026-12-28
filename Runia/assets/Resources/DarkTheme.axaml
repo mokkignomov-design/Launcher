@@ -28,13 +28,16 @@
     <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#1F1F1F" />
     <SolidColorBrush x:Key="SidebarIconBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="SidebarHighlightBrush" Color="#E4BCD6" />
+    <SolidColorBrush x:Key="SidebarSelectedForegroundBrush" Color="#201820" />
     <SolidColorBrush x:Key="LoadingPanelBackgroundBrush" Color="#33FFFFFF" />
     <SolidColorBrush x:Key="ServerCardBackgroundBrush" Color="#1F1F1F" />
     <SolidColorBrush x:Key="NavPanelBackgroundBrush" Color="#33FFFFFF" />
     <SolidColorBrush x:Key="InputPanelBackgroundBrush" Color="#0F0F1A" />
     <SolidColorBrush x:Key="InputPanelBorderBrush" Color="#3A3A4D" />
-    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#252530" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#1A1A1A" />
     <SolidColorBrush x:Key="InputBorderBrush" Color="#3A3A4D" />
+    <SolidColorBrush x:Key="ComboBoxItemHoverBrush" Color="#333333" />
+    <SolidColorBrush x:Key="ComboBoxItemSelectedBrush" Color="#444444" />
     <SolidColorBrush x:Key="ServerBackGround" Color="#1A1A1A" />
     <SolidColorBrush x:Key="ButtonBorderBrush" Color="#333333" />
     <SolidColorBrush x:Key="PrimaryButtonForegroundBrush" Color="#201820" />

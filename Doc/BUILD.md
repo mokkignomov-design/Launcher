@@ -1,5 +1,7 @@
 # Руководство по сборке и релизу Runia Launcher
 
+> Документ частично устарел: текущий `Runia.csproj` находится в корне проекта и нацелен на .NET 8. Для локальной сборки из этой папки используйте `dotnet build .\Runia.csproj`. Описанные ниже пути, команды публикации и процесс релиза нужно сверять с текущей конфигурацией.
+
 ## Содержание
 1. [Установка зависимостей](#установка-зависимостей)
 2. [Локальная сборка](#локальная-сборка)
@@ -14,20 +16,19 @@
 ## Установка зависимостей
 
 ### Требования
-- **.NET 9 SDK** ([скачать](https://dotnet.microsoft.com/download/dotnet/9.0))
+- **.NET 8 SDK** ([скачать](https://dotnet.microsoft.com/download/dotnet/8.0))
 - **Visual Studio 2022+** или **VS Code** + .NET CLI
 - **Git** для управления версиями
 
 ### Проверка установки
 ```powershell
-dotnet --version   # должен быть 9.0.x
+dotnet --list-sdks # убедитесь, что установлен SDK для .NET 8
 git --version
 ```
 
 ### Восстановление NuGet пакетов
 ```powershell
-cd C:\Users\Uran\source\repos\Runia
-dotnet restore
+dotnet restore .\Runia.csproj
 ```
 
 ---
@@ -36,13 +37,13 @@ dotnet restore
 
 ### Debug сборка (для разработки)
 ```powershell
-dotnet build --configuration Debug
+dotnet build .\Runia.csproj --configuration Debug
 # или через Visual Studio: Ctrl+Shift+B
 ```
 
 ### Release сборка (для продакшена)
 ```powershell
-dotnet build --configuration Release
+dotnet build .\Runia.csproj --configuration Release
 ```
 
 ### Публикование автозапускаемого .exe

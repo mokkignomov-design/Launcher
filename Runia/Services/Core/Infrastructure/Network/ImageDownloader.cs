@@ -15,11 +15,12 @@ namespace Runia.Services.Core.Infrastructure.Network
         Task<string?> GetLocalPathAsync(string url, CancellationToken ct = default);
     }
 
-    public sealed class ImageDownloader(IHttpClientFactory httpFactory, ILogger<ImageDownloader> logger) : IImageDownloader
+    public sealed class ImageDownloader(IHttpClientFactory httpFactory, ILogger<ImageDownloader> logger, string? cacheDirectory = null) : IImageDownloader
     {
+        private const long MaximumImageSizeBytes = 20 * 1024 * 1024;
         private readonly IHttpClientFactory _httpFactory = httpFactory ?? throw new ArgumentNullException(nameof(httpFactory));
         private readonly ILogger<ImageDownloader> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        private readonly string _cacheDir = Path.Combine(
+        private readonly string _cacheDir = cacheDirectory ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "Runia", "Cache", "Images");
 
@@ -33,6 +34,7 @@ namespace Runia.Services.Core.Infrastructure.Network
 
             if (File.Exists(localPath)) return localPath;
 
+            var temporaryPath = Path.Combine(_cacheDir, $"{Guid.NewGuid():N}.tmp");
             try
             {
                 using var client = _httpFactory.CreateClient("ImageClient");
@@ -56,14 +58,64 @@ namespace Runia.Services.Core.Infrastructure.Network
                     return null;
                 }
 
-                var data = await response.Content.ReadAsByteArrayAsync(ct);
-                await File.WriteAllBytesAsync(localPath, data, ct);
+                if (response.Content.Headers.ContentLength is > MaximumImageSizeBytes)
+                {
+                    _logger.LogWarning("Image response exceeds the {MaximumBytes}-byte cache limit: {Url}", MaximumImageSizeBytes, url);
+                    return null;
+                }
+
+                await using (var input = await response.Content.ReadAsStreamAsync(ct))
+                await using (var output = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, FileOptions.Asynchronous | FileOptions.SequentialScan))
+                {
+                    var buffer = new byte[81920];
+                    long totalBytes = 0;
+                    int bytesRead;
+                    while ((bytesRead = await input.ReadAsync(buffer.AsMemory(), ct)) > 0)
+                    {
+                        totalBytes += bytesRead;
+                        if (totalBytes > MaximumImageSizeBytes)
+                        {
+                            _logger.LogWarning("Image stream exceeds the {MaximumBytes}-byte cache limit: {Url}", MaximumImageSizeBytes, url);
+                            return null;
+                        }
+
+                        await output.WriteAsync(buffer.AsMemory(0, bytesRead), ct);
+                    }
+                }
+
+                try
+                {
+                    File.Move(temporaryPath, localPath);
+                }
+                catch (IOException) when (File.Exists(localPath))
+                {
+                    // Another request finished caching the same URL first.
+                }
                 return localPath;
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception ex)
             {
                 _logger.LogWarning(ex, "Failed to download image: {Url}", url);
                 return null;
+            }
+            finally
+            {
+                try
+                {
+                    File.Delete(temporaryPath);
+                }
+                catch (IOException ex)
+                {
+                    _logger.LogWarning(ex, "Failed to remove temporary image file {Path}", temporaryPath);
+                }
+                catch (UnauthorizedAccessException ex)
+                {
+                    _logger.LogWarning(ex, "Failed to remove temporary image file {Path}", temporaryPath);
+                }
             }
         }
 

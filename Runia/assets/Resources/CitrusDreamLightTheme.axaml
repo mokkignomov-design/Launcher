@@ -16,6 +16,7 @@
     <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="SidebarIconBrush" Color="#6F6258" />
     <SolidColorBrush x:Key="SidebarHighlightBrush" Color="#FFF0DE" />
+    <SolidColorBrush x:Key="SidebarSelectedForegroundBrush" Color="#9A3412" />
     <SolidColorBrush x:Key="LoadingPanelBackgroundBrush" Color="#BBFFFFFF" />
     <SolidColorBrush x:Key="ServerCardBackgroundBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="NavPanelBackgroundBrush" Color="#DDFFF0DE" />

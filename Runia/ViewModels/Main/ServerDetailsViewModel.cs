@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Avalonia.Utilities;
 using Microsoft.Extensions.Logging;
 using Runia.Services.Core.Navigation;
 using Runia.Services.Core.Launcher;
@@ -11,7 +12,7 @@ using System.Text.Json;
 
 namespace Runia.ViewModels.Main
 {
-    public partial class ServerDetailsViewModel(LauncherService launcher, IDialogService dialog, INavigationService nav, ILogger<ServerDetailsViewModel> logger) : ObservableObject
+    public partial class ServerDetailsViewModel(LauncherService launcher, IDialogService dialog, INavigationService nav, ILogger<ServerDetailsViewModel> logger) : ObservableObject, IWeakEventSubscriber<PropertyChangedEventArgs>
     {
         private readonly LauncherService _launcher = launcher;
         private readonly IDialogService _dialog = dialog;
@@ -60,9 +61,9 @@ namespace Runia.ViewModels.Main
             if (si == null) return;
 
             if (_selectedServer is not null)
-                _selectedServer.PropertyChanged -= OnSelectedServerPropertyChanged;
+                WeakEvents.ThreadSafePropertyChanged.Unsubscribe(_selectedServer, this);
             _selectedServer = si;
-            _selectedServer.PropertyChanged += OnSelectedServerPropertyChanged;
+            WeakEvents.ThreadSafePropertyChanged.Subscribe(_selectedServer, this);
 
             ServerName = si.Title;
             ServerDescription = si.ShortDesc;
@@ -105,7 +106,7 @@ namespace Runia.ViewModels.Main
         [ObservableProperty]
         private ObservableCollection<string> mods = [];
 
-        private void OnSelectedServerPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        void IWeakEventSubscriber<PropertyChangedEventArgs>.OnEvent(object? sender, WeakEvent ev, PropertyChangedEventArgs e)
         {
             if (_selectedServer is { } selectedServer &&
                 ReferenceEquals(sender, selectedServer) &&

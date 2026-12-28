@@ -41,11 +41,6 @@ public sealed class SkinViewer : UserControl
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
         Foreground = Brushes.Gray
     };
-    private readonly TextBlock _status = new()
-    {
-        FontSize = 10,
-        Foreground = Brushes.White
-    };
     private readonly DispatcherTimer _timer = new();
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private WriteableBitmap? _frame;
@@ -108,17 +103,6 @@ public sealed class SkinViewer : UserControl
         root.Children.Add(_gpuView);
         root.Children.Add(_placeholder);
 
-        var statusBadge = new Border
-        {
-            Background = new SolidColorBrush(Color.FromArgb(190, 25, 25, 25)),
-            CornerRadius = new CornerRadius(8),
-            Padding = new Thickness(8, 4),
-            Margin = new Thickness(10),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
-            Child = _status
-        };
-        root.Children.Add(statusBadge);
         Content = root;
 
         UpdateRenderProfile();
@@ -179,7 +163,6 @@ public sealed class SkinViewer : UserControl
             _hasSkin = false;
             _image.Source = null;
             _placeholder.IsVisible = true;
-            _status.Text = string.Empty;
             RenderFrame();
             return;
         }
@@ -191,7 +174,6 @@ public sealed class SkinViewer : UserControl
             _image.Source = null;
             _placeholder.Text = "Поддерживаются скины 64×64 или кратного размера";
             _placeholder.IsVisible = true;
-            _status.Text = string.Empty;
             return;
         }
 
@@ -260,7 +242,6 @@ public sealed class SkinViewer : UserControl
         if (!_hasSkin || Bounds.Width <= 0 || Bounds.Height <= 0)
             return;
 
-        var gpuInitializing = false;
         if (SkinRenderSettings.Current == SkinRenderQuality.Gpu)
         {
             if (_gpuView.IsGpuReady || _gpuView.IsGpuInitializing)
@@ -276,12 +257,10 @@ public sealed class SkinViewer : UserControl
                 {
                     _gpuView.SetRotation(_angleX, _angleY);
                     _image.IsVisible = false;
-                    _status.Text = "Аппаратный (OpenGL)";
                     return;
                 }
 
-                gpuInitializing = _gpuView.IsGpuInitializing;
-                if (gpuInitializing)
+                if (_gpuView.IsGpuInitializing)
                     _gpuView.SetRotation(_angleX, _angleY);
                 _image.IsVisible = true;
             }
@@ -308,7 +287,6 @@ public sealed class SkinViewer : UserControl
             _image.Source = _frame;
         }
 
-        var renderStart = Stopwatch.GetTimestamp();
         _renderer.Render(_framePixels, width, height, _angleX, _angleY);
         using (var framebuffer = _frame.Lock())
         {
@@ -323,20 +301,6 @@ public sealed class SkinViewer : UserControl
                     Marshal.Copy(_framePixels, y * rowBytes, IntPtr.Add(framebuffer.Address, y * framebuffer.RowBytes), rowBytes);
             }
         }
-        var renderTime = Stopwatch.GetElapsedTime(renderStart);
-        var modeLabel = SkinRenderSettings.Current switch
-        {
-            SkinRenderQuality.Performance => "Быстрый",
-            SkinRenderQuality.Gpu => "CPU fallback",
-            _ => "Детальный"
-        };
-        if (SkinRenderSettings.Current == SkinRenderQuality.Gpu)
-            modeLabel = _gpuView.HasGpuFailure
-                ? $"CPU fallback · {_gpuView.LastError}"
-                : gpuInitializing && _gpuView.LastError == "OpenGL-контекст пересоздаётся"
-                    ? "GPU · перезапуск контекста"
-                    : "GPU · инициализация";
-        _status.Text = $"{modeLabel} · {renderTime.TotalMilliseconds:0.0} мс";
         _image.InvalidateVisual();
     }
 

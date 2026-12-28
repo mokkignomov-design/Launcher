@@ -6,9 +6,13 @@ namespace Runia.Ui.Windows
 {
     public partial class MessageWindow : Window
     {
-        public MessageWindow(string message, string title)
+        public MessageWindow()
         {
             InitializeComponent();
+        }
+
+        public MessageWindow(string message, string title) : this()
+        {
             MessageTxt.Text = message;
             TitleTxt.Text = title;
         }

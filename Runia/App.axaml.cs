@@ -63,7 +63,8 @@ namespace Runia
                     services.AddSingleton<ITokenStore>(sp =>
                     {
                         var cfg = sp.GetRequiredService<IAppConfig>();
-                        return new SecureTokenStore(cfg.GameRootPath);
+                        var logger = sp.GetRequiredService<ILogger<SecureTokenStore>>();
+                        return new SecureTokenStore(cfg.GameRootPath, logger);
                     });
 
                     services.AddTransient<JwtHandler>();

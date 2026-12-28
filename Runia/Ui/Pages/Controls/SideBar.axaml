@@ -50,7 +50,9 @@
 
             <RadioButton x:Name="ProfileRadio" Grid.Row="1" Classes="NavRadioStyle" GroupName="SidebarGroup" Margin="0,0,0,20" IsChecked="{Binding IsProfileSelected, Mode=TwoWay}" Command="{Binding GoProfileCommand}">
                 <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
-                    <TextBlock Text="&#xE77B;" Classes="NavIconStyle"/>
+                    <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
+                        <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-profile.png" Stretch="Uniform" /></Border.OpacityMask>
+                    </Border>
                     <TextBlock x:Name="ProfileLabel" Grid.Column="1" Text="Личный кабинет" Classes="NavTextStyle" Opacity="0"/>
                 </Grid>
             </RadioButton>
@@ -58,7 +60,9 @@
             <StackPanel Grid.Row="2" VerticalAlignment="Center">
                 <RadioButton x:Name="HomeRadio" Classes="NavRadioStyle" GroupName="SidebarGroup" IsChecked="{Binding IsHomeSelected, Mode=TwoWay}" Command="{Binding GoHomeCommand}">
                     <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
-                        <TextBlock Text="&#xE80F;" Classes="NavIconStyle"/>
+                        <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
+                            <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-news.png" Stretch="Uniform" /></Border.OpacityMask>
+                        </Border>
                         <TextBlock x:Name="HomeLabel" Grid.Column="1" Text="Новости" Classes="NavTextStyle" Opacity="0"/>
                     </Grid>
                 </RadioButton>
@@ -68,7 +72,9 @@
                              IsChecked="{Binding IsServersSelected, Mode=TwoWay}"
                                        Command="{Binding GoServersCommand}">
                              <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
-                        <TextBlock Text="&#xE7F4;" Classes="NavIconStyle"/>
+                        <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
+                            <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-servers.png" Stretch="Uniform" /></Border.OpacityMask>
+                        </Border>
                         <TextBlock x:Name="ServersLabel" Grid.Column="1" Text="Серверы" Classes="NavTextStyle" Opacity="0"/>
                     </Grid>
                 </RadioButton>
@@ -78,7 +84,9 @@
                              IsChecked="{Binding IsSettingsSelected, Mode=TwoWay}"
                                        Command="{Binding GoSettingsCommand}">
                              <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
-                        <TextBlock Text="&#xE713;" Classes="NavIconStyle"/>
+                        <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
+                            <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-settings.png" Stretch="Uniform" /></Border.OpacityMask>
+                        </Border>
                         <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="Настройки" Classes="NavTextStyle" Opacity="0"/>
                     </Grid>
                 </RadioButton>
@@ -86,13 +94,9 @@
 
             <Button x:Name="LogoutRadio" Grid.Row="3" Classes="NavActionStyle" Command="{Binding LogoutCommand}">
                 <Grid Width="210" ColumnDefinitions="52,*" HorizontalAlignment="Left">
-                    <Path Width="20" Height="20" Stretch="Uniform"
-                          Stroke="{DynamicResource SidebarIconBrush}"
-                          StrokeThickness="1.6"
-                          StrokeLineCap="Round"
-                          Data="M 10,2 L 18,4 L 18,16 L 10,18 Z M 10,2 L 10,18 M 8,10 L 2,10 M 5,7 L 2,10 L 5,13"
-                          HorizontalAlignment="Center"
-                          VerticalAlignment="Center"/>
+                    <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}">
+                        <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-logout.png" Stretch="Uniform" /></Border.OpacityMask>
+                    </Border>
                     <TextBlock x:Name="LogoutLabel" Grid.Column="1" Text="Выйти из аккаунта" Classes="NavTextStyle" Opacity="0"/>
                 </Grid>
             </Button>

@@ -58,7 +58,7 @@ namespace Runia.ViewModels.Main
 
         // Версия и обновления
         [ObservableProperty] private string currentVersion = GetVersion();
-        [ObservableProperty] private string latestVersion = "Проверка...";
+        [ObservableProperty] private string latestVersion = "Не проверено";
         [ObservableProperty] private bool isCheckingUpdates = false;
         [ObservableProperty] private bool updateAvailable = false;
         [ObservableProperty] private bool autoUpdate = Runia.Properties.Settings.Default.AutoUpdate;
@@ -124,6 +124,7 @@ namespace Runia.ViewModels.Main
         private async Task CheckForUpdates()
         {
             IsCheckingUpdates = true;
+            LatestVersion = "Проверка...";
             try
             {
                 using var httpClient = new HttpClient();

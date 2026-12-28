@@ -5,9 +5,13 @@ namespace Runia.Ui.Windows;
 
 public partial class ConfirmationWindow : Window
 {
-    public ConfirmationWindow(string message, string title)
+    public ConfirmationWindow()
     {
         InitializeComponent();
+    }
+
+    public ConfirmationWindow(string message, string title) : this()
+    {
         TitleText.Text = title;
         MessageText.Text = message;
     }

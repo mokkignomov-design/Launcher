@@ -56,16 +56,19 @@ public class NewsClient(BaseApiService apiService, ILocalDataService? localData 
                     {
                         var paginatedCached = new PaginatedNews
                         {
-                            Items = cached,
+                            Items = cached.Take(pageSize).ToList(),
                             TotalCount = cached.Count,
                             PageNumber = 1,
-                            PageSize = cached.Count
+                            PageSize = pageSize
                         };
                         System.Diagnostics.Debug.WriteLine($"[NewsClient] API error when fetching news: {result.Error}. Falling back to cached {cached.Count} items.");
                         return ApiResult<PaginatedNews>.Success(paginatedCached);
                     }
                 }
-                catch { /* Ошибка кэша не критична */ }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"[NewsClient] Failed to read cached news: {ex}");
+                }
             }
             return ApiResult<PaginatedNews>.Failure(
                 result.ErrorMessage ?? "Ошибка загрузки новостей"
@@ -74,13 +77,16 @@ public class NewsClient(BaseApiService apiService, ILocalDataService? localData 
         var response = result.Data;
         var items = response?.News ?? [];
 
-        if (_localData != null && items != null)
+        if (_localData != null && page == 1)
         {
             try
             {
                 await _localData.SaveJsonAsync(NewsFileName, items);
             }
-            catch { /* Ошибка кэша не критична */ }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[NewsClient] Failed to cache news: {ex}");
+            }
         }
 
       

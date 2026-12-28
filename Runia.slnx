@@ -1,0 +1,4 @@
+<Solution>
+	<Project Path="Runia.Tests/Runia.Tests.csproj" />
+  <Project Path="Runia/Runia.csproj" />
+</Solution>

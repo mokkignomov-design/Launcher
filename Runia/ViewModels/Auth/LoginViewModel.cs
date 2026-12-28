@@ -71,7 +71,7 @@ namespace Runia.ViewModels.Auth
                 if (result == AuthResult.Success)
                 {
                     Debug.WriteLine("[LoginCommand] Login successful!");
-                    _auth.SaveTokens(RememberMe);
+                    await _auth.SaveTokensAsync(RememberMe);
                 
                     _dialog.ShowMainWindow();
                 }
