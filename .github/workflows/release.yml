@@ -22,8 +22,8 @@ jobs:
 
       - name: Restore and build
         run: |
-          dotnet restore
-          dotnet build --configuration Release --no-restore
+          dotnet restore Runia.slnx
+          dotnet build Runia.slnx --configuration Release --no-restore
 
       - name: Publish Runia
         run: dotnet publish Runia/Runia.csproj -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true -p:IncludeNativeLibrariesForSelfExtract=true --output artifacts/app
