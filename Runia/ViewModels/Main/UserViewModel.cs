@@ -10,6 +10,7 @@ using Runia.Services.Common;
 using Runia.Services.Core.Infrastructure.Configuration;
 using Runia.Services.Core.Infrastructure.Network.Clients;
 using Runia.Services.Core.Navigation;
+using Runia.Localization;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -98,7 +99,7 @@ namespace Runia.ViewModels.Main
                     Username = profileResult.Data.Username;
                     profileSkinUrl = profileResult.Data.SkinUrl;
                     PrimaryEmail = string.IsNullOrWhiteSpace(profileResult.Data.PrimaryEmail)
-                        ? "Не указана"
+                        ? LocalizationService.Instance.GetString("Security_UnknownEmail")
                         : profileResult.Data.PrimaryEmail;
                     if (!string.IsNullOrWhiteSpace(profileResult.Data.OriginalEmail))
                         OriginalEmail = profileResult.Data.OriginalEmail;
@@ -119,7 +120,7 @@ namespace Runia.ViewModels.Main
                 }
                 else
                 {
-                    ProfileLoadError = profileResult.ErrorMessage ?? "Не удалось загрузить профиль.";
+                    ProfileLoadError = profileResult.ErrorMessage ?? LocalizationService.Instance.GetString("User_ProfileLoadError");
                     _logger.LogWarning("[UserViewModel] Failed to load profile: {Error}", profileResult.ErrorMessage);
                 }
 
@@ -127,7 +128,7 @@ namespace Runia.ViewModels.Main
             }
             catch (Exception ex)
             {
-                ProfileLoadError = "Не удалось загрузить профиль.";
+                ProfileLoadError = LocalizationService.Instance.GetString("User_ProfileLoadError");
                 _logger.LogError(ex, "[UserViewModel] Failed to initialize");
             }
             finally
@@ -190,7 +191,7 @@ namespace Runia.ViewModels.Main
                 ?? throw new InvalidOperationException("The launcher window is not available.");
             var selectedFiles = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
             {
-                Title = "Выберите файл скина (64x64)",
+                Title = LocalizationService.Instance.GetString("User_SkinFilePickerTitle"),
                 AllowMultiple = false,
                 FileTypeFilter = [new FilePickerFileType("Minecraft Skin") { Patterns = ["*.png"] }]
             });
@@ -209,23 +210,27 @@ namespace Runia.ViewModels.Main
                     SkinPath = filePath;
                     UpdateSkin(filePath);
                     await _skinService.SetLastSelectedSkinAsync(Username, filePath);
-                    _dialog.ShowMessage("Скин успешно обновлен!", "Успех");
+                    _dialog.ShowMessage(
+                        LocalizationService.Instance.GetString("User_SkinUpdated"),
+                        LocalizationService.Instance.GetString("Common_Success"));
                 }
                 else
                 {
                     var errorMessage = uploadResult.StatusCode switch
                     {
-                        404 => "API вернул 404: маршрут загрузки скинов не найден. Проверьте версию и маршрутизацию API.",
-                        int statusCode => $"API отклонил загрузку (HTTP {statusCode}). Проверьте требования сервера к скину.",
-                        _ => "Не удалось связаться с API. Проверьте подключение и настройки прокси."
+                        404 => LocalizationService.Instance.GetString("User_SkinUploadApiNotFound"),
+                        int statusCode => LocalizationService.Instance.Format("User_SkinUploadHttpError", statusCode),
+                        _ => LocalizationService.Instance.GetString("User_SkinUploadConnectionError")
                     };
-                    _dialog.ShowError(errorMessage, "Ошибка загрузки скина");
+                    _dialog.ShowError(errorMessage, LocalizationService.Instance.GetString("User_SkinUploadErrorTitle"));
                 }
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Skin upload command failed");
-                _dialog.ShowError("Не удалось загрузить скин: " + ex.Message, "Ошибка");
+                _dialog.ShowError(
+                    LocalizationService.Instance.Format("User_SkinUploadFailedFormat", ex.Message),
+                    LocalizationService.Instance.GetString("Common_Error"));
             }
             finally
             {

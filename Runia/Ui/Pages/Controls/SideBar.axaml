@@ -1,6 +1,7 @@
 <UserControl x:Class="Runia.Ui.PagesMain.SideBarPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:Runia.Localization"
              x:Name="Root"
              Width="240"
              HorizontalAlignment="Left">
@@ -53,7 +54,7 @@
                     <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
                         <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-profile.png" Stretch="Uniform" /></Border.OpacityMask>
                     </Border>
-                    <TextBlock x:Name="ProfileLabel" Grid.Column="1" Text="Личный кабинет" Classes="NavTextStyle" Opacity="0"/>
+                    <TextBlock x:Name="ProfileLabel" Grid.Column="1" Text="{loc:Loc Key=Nav_Profile}" Classes="NavTextStyle" Opacity="0"/>
                 </Grid>
             </RadioButton>
 
@@ -63,7 +64,7 @@
                         <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
                             <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-news.png" Stretch="Uniform" /></Border.OpacityMask>
                         </Border>
-                        <TextBlock x:Name="HomeLabel" Grid.Column="1" Text="Новости" Classes="NavTextStyle" Opacity="0"/>
+                        <TextBlock x:Name="HomeLabel" Grid.Column="1" Text="{loc:Loc Key=Nav_Home}" Classes="NavTextStyle" Opacity="0"/>
                     </Grid>
                 </RadioButton>
 
@@ -75,7 +76,7 @@
                         <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
                             <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-servers.png" Stretch="Uniform" /></Border.OpacityMask>
                         </Border>
-                        <TextBlock x:Name="ServersLabel" Grid.Column="1" Text="Серверы" Classes="NavTextStyle" Opacity="0"/>
+                        <TextBlock x:Name="ServersLabel" Grid.Column="1" Text="{loc:Loc Key=Nav_Servers}" Classes="NavTextStyle" Opacity="0"/>
                     </Grid>
                 </RadioButton>
 
@@ -87,7 +88,7 @@
                         <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
                             <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-settings.png" Stretch="Uniform" /></Border.OpacityMask>
                         </Border>
-                        <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="Настройки" Classes="NavTextStyle" Opacity="0"/>
+                        <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="{loc:Loc Key=Nav_Settings}" Classes="NavTextStyle" Opacity="0"/>
                     </Grid>
                 </RadioButton>
             </StackPanel>
@@ -97,7 +98,7 @@
                     <Border Classes="NavIconStyle" Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}">
                         <Border.OpacityMask><ImageBrush Source="avares://Runia/assets/Icons/nav-logout.png" Stretch="Uniform" /></Border.OpacityMask>
                     </Border>
-                    <TextBlock x:Name="LogoutLabel" Grid.Column="1" Text="Выйти из аккаунта" Classes="NavTextStyle" Opacity="0"/>
+                    <TextBlock x:Name="LogoutLabel" Grid.Column="1" Text="{loc:Loc Key=Nav_Logout}" Classes="NavTextStyle" Opacity="0"/>
                 </Grid>
             </Button>
         </Grid>

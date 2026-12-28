@@ -1,6 +1,7 @@
 <UserControl x:Class="Runia.Ui.PagesUser.RegisterPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:Runia.Localization"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d" 
@@ -8,7 +9,7 @@
              Background="Transparent">
 
     <StackPanel Margin="20,12" VerticalAlignment="Center">
-        <TextBlock Text="Регистрация" 
+        <TextBlock Text="{loc:Loc Key=Register_Title}"
                    FontSize="32"
                    FontFamily="avares://Runia/assets/Fonts/#Gabriela"
                    Foreground="{DynamicResource PrimaryBrush}"
@@ -34,7 +35,7 @@
                              BorderThickness="0"
                              Padding="0,12,10,12"
                              VerticalContentAlignment="Center"
-                             Watermark="Имя пользователя"
+                              Watermark="{loc:Loc Key=Auth_UsernamePlaceholder}"
                              Text="{Binding Username}"/>
                 </Grid>
             </Grid>
@@ -59,7 +60,7 @@
                              BorderThickness="0"
                              Padding="0,12,10,12"
                              VerticalContentAlignment="Center"
-                             Watermark="Почта"
+                              Watermark="{loc:Loc Key=Register_EmailPlaceholder}"
                              Text="{Binding Email}"/>
                 </Grid>
             </Grid>
@@ -86,7 +87,7 @@
                                      BorderThickness="0"
                                  Padding="0,12,10,12"
                                      VerticalContentAlignment="Center"
-                                     Watermark="Придумайте пароль"
+                                      Watermark="{loc:Loc Key=Register_PasswordPlaceholder}"
                                      Text="{Binding Password, Mode=TwoWay}"/>
                     </Grid>
                 </Grid>
@@ -97,7 +98,7 @@
             </TextBlock>
         </StackPanel>
 
-        <Button Content="Зарегистрироваться"
+        <Button Content="{loc:Loc Key=Register_Submit}"
                 Classes="PrimaryButtonStyle"
                 Command="{Binding RegisterCommand}"
                 Height="40"
@@ -107,7 +108,7 @@
                 Margin="0,15,0,0"
                 Classes="TransparentButtonStyle"
                 Command="{Binding BackToLoginCommand}">
-                <TextBlock Text="Вернуться ко входу" Foreground="{DynamicResource SecondaryBrush}" FontSize="12"/>
+                <TextBlock Text="{loc:Loc Key=Auth_BackToLogin}" Foreground="{DynamicResource SecondaryBrush}" FontSize="12"/>
         </Button>
     </StackPanel>
 </UserControl>

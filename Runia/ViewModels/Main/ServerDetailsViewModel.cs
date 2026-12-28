@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Runia.Services.Core.Navigation;
 using Runia.Services.Core.Launcher;
 using Runia.Services.Common;
+using Runia.Localization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
@@ -25,7 +26,7 @@ namespace Runia.ViewModels.Main
         {
             if (string.IsNullOrWhiteSpace(ServerName))
             {
-                _dialog.ShowError("Сервер не выбран");
+                _dialog.ShowError(LocalizationService.Instance.GetString("ServerDetails_NoServerSelected"));
                 return;
             }
 
@@ -40,7 +41,7 @@ namespace Runia.ViewModels.Main
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Ошибка запуска {ServerName}", ServerName);
-                _dialog.ShowError($"Ошибка: {ex.Message}");
+                _dialog.ShowError(LocalizationService.Instance.Format("ServerDetails_LaunchError", ex.Message));
             }
         }
 
@@ -162,7 +163,7 @@ namespace Runia.ViewModels.Main
         private bool isLaunching;
 
         [ObservableProperty]
-        private string progress = "ИГРАТЬ";
+        private string progress = LocalizationService.Instance.GetString("Notification_Play");
 
 
 

@@ -1,20 +1,21 @@
 <UserControl x:Class="Runia.Ui.PagesUser.ConfirmEmailPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:Runia.Localization"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="450">
     <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
         <StackPanel Width="300">
-            <TextBlock Text="Подтверждение почты"
+            <TextBlock Text="{loc:Loc Key=ConfirmEmail_Title}"
                        TextAlignment="Center"         
                        FontSize="26"
                        FontFamily="avares://Runia/assets/Fonts/#Gabriela"
                        Foreground="{DynamicResource PrimaryBrush}"
                        Margin="0,0,0,10"/>
 
-            <TextBlock Text="Мы отправили 6-значный код на почту" 
+            <TextBlock Text="{loc:Loc Key=ConfirmEmail_Description}"
                        Foreground="{DynamicResource TextBrush}"
                        TextWrapping="Wrap" 
                        TextAlignment="Center" 
@@ -58,7 +59,7 @@
                 </Grid>
             </Border>
 
-            <Button Content="Подтвердить"
+            <Button Content="{loc:Loc Key=Common_Confirm}"
                     Classes="PrimaryButtonStyle"
                     Command="{Binding ConfirmCommand}"
                     Height="40" />
@@ -67,12 +68,12 @@
                 <Button Classes="TransparentButtonStyle" 
                         Command="{Binding ResendCommand}"
                         HorizontalAlignment="Left">
-                    <TextBlock Text="Переотправить" Foreground="{DynamicResource SecondaryBrush}" FontSize="11"/>
+                    <TextBlock Text="{loc:Loc Key=ConfirmEmail_Resend}" Foreground="{DynamicResource SecondaryBrush}" FontSize="11"/>
                 </Button>
                 <Button Classes="TransparentButtonStyle" 
                         Command="{Binding BackToLoginCommand}"
                         HorizontalAlignment="Right">
-                    <TextBlock Text="Ко входу" Foreground="{DynamicResource SecondaryBrush}" FontSize="11"/>
+                    <TextBlock Text="{loc:Loc Key=Common_Login}" Foreground="{DynamicResource SecondaryBrush}" FontSize="11"/>
                 </Button>
             </Grid>
 

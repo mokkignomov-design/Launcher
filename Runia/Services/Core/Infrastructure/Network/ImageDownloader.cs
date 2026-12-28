@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using System;
+using System.Buffers;
 using System.IO;
 using System.Net.Http;
 using System.Threading;
@@ -10,33 +11,50 @@ namespace Runia.Services.Core.Infrastructure.Network
     public interface IImageDownloader
     {
         /// <summary>
-        /// Returns local path to cached image or null if failed.
+        /// Returns the local cached image path or null when the download cannot be used.
+        /// Caller-requested cancellation is propagated.
         /// </summary>
         Task<string?> GetLocalPathAsync(string url, CancellationToken ct = default);
     }
 
-    public sealed class ImageDownloader(IHttpClientFactory httpFactory, ILogger<ImageDownloader> logger, string? cacheDirectory = null) : IImageDownloader
+    public sealed class ImageDownloader : IImageDownloader
     {
         private const long MaximumImageSizeBytes = 20 * 1024 * 1024;
-        private readonly IHttpClientFactory _httpFactory = httpFactory ?? throw new ArgumentNullException(nameof(httpFactory));
-        private readonly ILogger<ImageDownloader> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        private readonly string _cacheDir = cacheDirectory ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "Runia", "Cache", "Images");
+        private const int CopyBufferSize = 81920;
+
+        private readonly IHttpClientFactory _httpFactory;
+        private readonly ILogger<ImageDownloader> _logger;
+        private readonly string _cacheDir;
+
+        public ImageDownloader(IHttpClientFactory httpFactory, ILogger<ImageDownloader> logger)
+            : this(httpFactory, logger, Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "Runia", "Cache", "Images"))
+        {
+        }
+
+        public ImageDownloader(IHttpClientFactory httpFactory, ILogger<ImageDownloader> logger, string cacheDir)
+        {
+            _httpFactory = httpFactory ?? throw new ArgumentNullException(nameof(httpFactory));
+            _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+            ArgumentException.ThrowIfNullOrWhiteSpace(cacheDir);
+            _cacheDir = cacheDir;
+        }
 
         public async Task<string?> GetLocalPathAsync(string url, CancellationToken ct = default)
         {
-            if (string.IsNullOrWhiteSpace(url)) return null;
+            if (string.IsNullOrWhiteSpace(url))
+                return null;
 
-            Directory.CreateDirectory(_cacheDir);
             var fileName = $"{GetMd5Hash(url)}{GetExtension(url)}";
             var localPath = Path.Combine(_cacheDir, fileName);
+            if (File.Exists(localPath))
+                return localPath;
 
-            if (File.Exists(localPath)) return localPath;
-
-            var temporaryPath = Path.Combine(_cacheDir, $"{Guid.NewGuid():N}.tmp");
+            string? temporaryPath = null;
             try
             {
+                Directory.CreateDirectory(_cacheDir);
                 using var client = _httpFactory.CreateClient("ImageClient");
                 using var request = new HttpRequestMessage(HttpMethod.Get, url);
                 request.Headers.UserAgent.ParseAdd("Runia-Launcher/1.0");
@@ -49,6 +67,12 @@ namespace Runia.Services.Core.Infrastructure.Network
                     return null;
                 }
 
+                if (response.Content.Headers.ContentLength > MaximumImageSizeBytes)
+                {
+                    _logger.LogWarning("Image response exceeds the {MaximumBytes}-byte limit for {Url}", MaximumImageSizeBytes, url);
+                    return null;
+                }
+
                 var mediaType = response.Content.Headers.ContentType?.MediaType;
                 if (mediaType is not null &&
                     !mediaType.StartsWith("image/", StringComparison.OrdinalIgnoreCase) &&
@@ -58,64 +82,100 @@ namespace Runia.Services.Core.Infrastructure.Network
                     return null;
                 }
 
-                if (response.Content.Headers.ContentLength is > MaximumImageSizeBytes)
-                {
-                    _logger.LogWarning("Image response exceeds the {MaximumBytes}-byte cache limit: {Url}", MaximumImageSizeBytes, url);
-                    return null;
-                }
-
+                temporaryPath = Path.Combine(_cacheDir, $"{fileName}.{Guid.NewGuid():N}.tmp");
+                await using (var output = new FileStream(
+                    temporaryPath,
+                    FileMode.CreateNew,
+                    FileAccess.Write,
+                    FileShare.None,
+                    CopyBufferSize,
+                    FileOptions.Asynchronous | FileOptions.SequentialScan))
                 await using (var input = await response.Content.ReadAsStreamAsync(ct))
-                await using (var output = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, FileOptions.Asynchronous | FileOptions.SequentialScan))
                 {
-                    var buffer = new byte[81920];
-                    long totalBytes = 0;
-                    int bytesRead;
-                    while ((bytesRead = await input.ReadAsync(buffer.AsMemory(), ct)) > 0)
+                    var buffer = ArrayPool<byte>.Shared.Rent(CopyBufferSize);
+                    try
                     {
-                        totalBytes += bytesRead;
-                        if (totalBytes > MaximumImageSizeBytes)
+                        long totalBytes = 0;
+                        int bytesRead;
+                        while ((bytesRead = await input.ReadAsync(buffer.AsMemory(0, buffer.Length), ct)) > 0)
                         {
-                            _logger.LogWarning("Image stream exceeds the {MaximumBytes}-byte cache limit: {Url}", MaximumImageSizeBytes, url);
-                            return null;
+                            totalBytes += bytesRead;
+                            if (totalBytes > MaximumImageSizeBytes)
+                            {
+                                _logger.LogWarning("Image stream exceeds the {MaximumBytes}-byte limit for {Url}", MaximumImageSizeBytes, url);
+                                return null;
+                            }
+
+                            await output.WriteAsync(buffer.AsMemory(0, bytesRead), ct);
                         }
 
-                        await output.WriteAsync(buffer.AsMemory(0, bytesRead), ct);
+                        await output.FlushAsync(ct);
+                    }
+                    finally
+                    {
+                        ArrayPool<byte>.Shared.Return(buffer);
                     }
                 }
 
+                ct.ThrowIfCancellationRequested();
                 try
                 {
                     File.Move(temporaryPath, localPath);
+                    temporaryPath = null;
                 }
                 catch (IOException) when (File.Exists(localPath))
                 {
-                    // Another request finished caching the same URL first.
+                    return localPath;
                 }
+
                 return localPath;
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (HttpRequestException ex)
             {
                 _logger.LogWarning(ex, "Failed to download image: {Url}", url);
                 return null;
             }
+            catch (OperationCanceledException ex)
+            {
+                _logger.LogWarning(ex, "Image request timed out: {Url}", url);
+                return null;
+            }
+            catch (IOException ex)
+            {
+                _logger.LogWarning(ex, "Failed to cache downloaded image: {Url}", url);
+                return null;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                _logger.LogWarning(ex, "No permission to cache downloaded image: {Url}", url);
+                return null;
+            }
             finally
             {
-                try
-                {
-                    File.Delete(temporaryPath);
-                }
-                catch (IOException ex)
-                {
-                    _logger.LogWarning(ex, "Failed to remove temporary image file {Path}", temporaryPath);
-                }
-                catch (UnauthorizedAccessException ex)
-                {
-                    _logger.LogWarning(ex, "Failed to remove temporary image file {Path}", temporaryPath);
-                }
+                DeleteTemporaryFile(temporaryPath);
+            }
+        }
+
+        private void DeleteTemporaryFile(string? path)
+        {
+            if (path is null)
+                return;
+
+            try
+            {
+                File.Delete(path);
+            }
+            catch (IOException ex)
+            {
+                _logger.LogWarning(ex, "Failed to remove temporary image file {Path}", path);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                _logger.LogWarning(ex, "No permission to remove temporary image file {Path}", path);
             }
         }
 

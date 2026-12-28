@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Runia.Services.Auth;
 using Runia.Services.Common;
 using Runia.Services.Core.Navigation;
+using Runia.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Avalonia.Controls;
@@ -81,7 +82,7 @@ namespace Runia.ViewModels.Windows
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to initialize the login window content.");
-                hostControl.Content = new TextBlock { Text = "Не удалось загрузить форму входа. Перезапустите лаунчер." };
+                hostControl.Content = new TextBlock { Text = LocalizationService.Instance.GetString("Login_FormLoadError") };
                 return;
             }
 

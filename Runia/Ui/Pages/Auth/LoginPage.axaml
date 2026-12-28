@@ -1,6 +1,7 @@
 <UserControl x:Class="Runia.Ui.PagesUser.LoginPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:Runia.Localization"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
@@ -31,7 +32,7 @@
                          Background="Transparent"
                          BorderThickness="0"
                          CaretBrush="{DynamicResource PrimaryBrush}"
-                         Watermark="Имя пользователя"
+                          Watermark="{loc:Loc Key=Auth_UsernamePlaceholder}"
                          Text="{Binding Username}" />
             </Grid>
         </Border>
@@ -55,26 +56,26 @@
                          Background="Transparent"
                          BorderThickness="0"
                          CaretBrush="{DynamicResource PrimaryBrush}"
-                         Watermark="Пароль"
+                          Watermark="{loc:Loc Key=Auth_PasswordPlaceholder}"
                          Text="{Binding Password, Mode=TwoWay}" />
             </Grid>
         </Border>
 
         <Grid Margin="0,14,0,0">
-            <CheckBox Content="Запомнить меня"
+            <CheckBox Content="{loc:Loc Key=Login_RememberMe}"
                       Foreground="{DynamicResource TextBrush}"
                       IsChecked="{Binding RememberMe, Mode=TwoWay}"
                       Classes="CheckBoxStyle" />
             <Button HorizontalAlignment="Right"
                     Classes="TransparentButtonStyle"
                     Command="{Binding ForgotPasswordCommand}">
-                <TextBlock Text="Забыли пароль?"
+                <TextBlock Text="{loc:Loc Key=Login_ForgotPassword}"
                            Foreground="{DynamicResource SecondaryBrush}"
                            FontSize="12" />
             </Button>
         </Grid>
 
-        <Button Content="Войти в аккаунт"
+        <Button Content="{loc:Loc Key=Login_Submit}"
                 Classes="LoginPrimaryButton"
                 Command="{Binding LoginCommand}"
                 HorizontalAlignment="Stretch"
@@ -90,14 +91,14 @@
                     HorizontalAlignment="Center"
                     Margin="0,13,0,0"
                     Spacing="4">
-            <TextBlock Text="Нет аккаунта?"
+            <TextBlock Text="{loc:Loc Key=Login_NoAccount}"
                        Foreground="{DynamicResource GrayBrush}"
                        VerticalAlignment="Center"
                        FontSize="12" />
             <Button Classes="TransparentButtonStyle"
                     Command="{Binding RegisterCommand}"
                     Padding="4,2">
-                <TextBlock Text="Создать аккаунт"
+                <TextBlock Text="{loc:Loc Key=Login_CreateAccount}"
                            Foreground="{DynamicResource SecondaryBrush}"
                            TextDecorations="Underline"
                            FontSize="12" />

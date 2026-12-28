@@ -1,6 +1,7 @@
 <UserControl x:Class="Runia.Ui.PagesMain.SettingsPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:Runia.Localization"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
@@ -11,14 +12,15 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Настройки" FontSize="28" FontWeight="Bold" 
+        <TextBlock Text="{loc:Loc Key=Settings_Title}" FontSize="28" FontWeight="Bold"
                 Foreground="{DynamicResource TextBrush}" Margin="0,0,0,25" Grid.Row="0"/>
 
         <ScrollViewer x:Name="SettingsScroll" Grid.Row="1"
                       Margin="0,0,8,0"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled">
-            <Grid ColumnSpacing="0" MinWidth="0" Margin="0,0,12,24">
+            <Border Padding="0,0,0,32">
+                <Grid ColumnSpacing="0" MinWidth="0" Margin="0,0,12,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" MinWidth="0"/>
                     <ColumnDefinition Width="24"/>
@@ -26,9 +28,24 @@
                 </Grid.ColumnDefinitions>
 
             <StackPanel Grid.Column="0">
-                <TextBlock Text="Интерфейс" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <TextBlock Text="{loc:Loc Key=Settings_Interface}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                 <Border Classes="ModernCard" Margin="0,0,0,20">
                     <StackPanel>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
+                            <TextBlock Text="{loc:Loc Key=Settings_Language}" Classes="HeaderText"/>
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding Languages}"
+                                      SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                      Width="170"
+                                      VerticalAlignment="Center"
+                                      Classes="PremiumComboBoxStyle">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="loc:LanguageOption">
+                                        <TextBlock Text="{Binding DisplayName}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="{Binding ThemeModeText}" Classes="HeaderText"/>
@@ -38,8 +55,8 @@
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,5">
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Цветовая палитра" Classes="HeaderText"/>
-                                <TextBlock Text="Выберите цветовое оформление лаунчера" Classes="HintText" TextWrapping="Wrap"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_PaletteTitle}" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_PaletteDescription}" Classes="HintText" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ComboBox Grid.Column="1"
                                       ItemsSource="{Binding ThemePalettes}"
@@ -54,59 +71,59 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Рендер скина" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_RenderTitle}" Classes="HeaderText"/>
                                 <TextBlock Text="{Binding SkinRenderHint}" Classes="HintText" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ComboBox Grid.Column="1"
                                       ItemsSource="{Binding SkinRenderModes}"
-                                      SelectedItem="{Binding SkinRenderMode, Mode=TwoWay}"
+                                      SelectedItem="{Binding SelectedSkinRenderMode, Mode=TwoWay}"
                                       MinWidth="170"
                                       VerticalAlignment="Center"
                                       Classes="PremiumComboBoxStyle"/>
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,15,0,0">
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="SSAA 2x (GPU)" Classes="HeaderText"/>
-                                <TextBlock Text="Увеличить точность GPU-сцены перед выводом" Classes="HintText" TextWrapping="Wrap"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_SsaaTitle}" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_SsaaDescription}" Classes="HintText" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ToggleSwitch Grid.Column="1" IsChecked="{Binding EnableSkinSsaa, Mode=TwoWay}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,15,0,0">
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="FXAA (GPU)" Classes="HeaderText"/>
-                                <TextBlock Text="Сглаживание краёв; по умолчанию выключено" Classes="HintText" TextWrapping="Wrap"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_FxaaTitle}" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_FxaaDescription}" Classes="HintText" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ToggleSwitch Grid.Column="1" IsChecked="{Binding EnableSkinFxaa, Mode=TwoWay}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,15,0,0">
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Полноэкранный режим" Classes="HeaderText"/>
-                                <TextBlock Text="Запуск игры во весь экран" Classes="HintText" TextWrapping="Wrap"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_FullscreenTitle}" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_FullscreenDescription}" Classes="HintText" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsFullscreen}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
                         </Grid>
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Система" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <TextBlock Text="{loc:Loc Key=Settings_System}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                 <Border Classes="ModernCard">
                     <StackPanel>
-                        <TextBlock Text="JVM-аргументы" Classes="HeaderText" Margin="0,0,0,8"/>
+                        <TextBlock Text="{loc:Loc Key=Settings_JvmArguments}" Classes="HeaderText" Margin="0,0,0,8"/>
                         <TextBox Text="{Binding JvmArgs}" 
-                                 Tag="Аргументы запуска (напр. -Xmx...)"
+                                 Tag="{loc:Loc Key=Settings_JvmPlaceholder}"
                                  Height="60" TextWrapping="Wrap" Classes="ModernTextBox" Margin="0,0,0,15"/>
 
-                        <TextBlock Text="Путь к файлам" Classes="HeaderText" Margin="0,0,0,8"/>
+                        <TextBlock Text="{loc:Loc Key=Settings_GamePath}" Classes="HeaderText" Margin="0,0,0,8"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <TextBox x:Name="GamePathInput" Text="{Binding GamePath}" Tag="Путь не выбран..." IsReadOnly="True" Classes="ModernTextBox"/>
+                            <TextBox x:Name="GamePathInput" Text="{Binding GamePath}" Tag="{loc:Loc Key=Settings_GamePathEmpty}" IsReadOnly="True" Classes="ModernTextBox"/>
 
-                            <Button Command="{Binding BrowsePathCommand}" 
-                                    Content="Обзор" 
+                            <Button Command="{Binding BrowsePathCommand}"
+                                    Content="{loc:Loc Key=Common_Browse}"
                                     Grid.Column="1" 
                                     Margin="8,0,0,0" 
                                     Classes="PrimaryButtonStyle" 
@@ -117,15 +134,15 @@
             </StackPanel>
 
             <StackPanel Grid.Column="2">
-                <TextBlock Text="Обновления" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <TextBlock Text="{loc:Loc Key=Settings_Updates}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                 <Border Classes="ModernCard" Margin="0,0,0,20">
                     <StackPanel>
                       
 
                         <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Автообновление" Classes="HeaderText"/>
-                                <TextBlock Text="Проверять обновления при запуске" Classes="HintText" TextWrapping="Wrap"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_AutoUpdate}" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_AutoUpdateDescription}" Classes="HintText" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoUpdate}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
                         </Grid>
@@ -136,9 +153,9 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Проверить обновления" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_CheckUpdatesTitle}" Classes="HeaderText"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                    <TextBlock Text="Версия: " Classes="HintText"/>
+                                    <TextBlock Text="{loc:Loc Key=Settings_VersionPrefix}" Classes="HintText"/>
                                     <TextBlock Text="{Binding LatestVersion}"
                                                Foreground="{DynamicResource PrimaryBrush}"
                                                FontSize="12"
@@ -149,7 +166,7 @@
 
                             <Button Grid.Column="1"
                                     Command="{Binding CheckForUpdatesCommand}" 
-                                    Content="Проверить"
+                                    Content="{loc:Loc Key=Settings_Check}"
                                     IsEnabled="{Binding IsCheckingUpdates, Converter={StaticResource BoolToInvertBoolConverter}}"
                                     Classes="PrimaryButtonStyle" 
                                     Height="35" Width="105" Padding="10,0" Margin="10,0,0,0"
@@ -159,13 +176,13 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Ресурсы" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <TextBlock Text="{loc:Loc Key=Settings_Resources}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                 <Border Classes="ModernCard" Margin="0,0,0,20" MinWidth="0" Padding="18,6" ClipToBounds="False">
                     <StackPanel>
                         <Grid Margin="0,0,0,4">
                             <StackPanel>
-                                <TextBlock Text="Выделяемая память" Classes="HeaderText"/>
-                                <TextBlock Text="{Binding ElementName=MemorySlider, Path=Value, StringFormat={}Выделено: {0} ГБ}" Classes="HintText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_Memory}" Classes="HeaderText"/>
+                                <TextBlock Text="{Binding MemoryAllocatedText}" Classes="HintText"/>
                             </StackPanel>
                         </Grid>
 
@@ -185,20 +202,20 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Поведение" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <TextBlock Text="{loc:Loc Key=Settings_Behavior}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                 <Border Classes="ModernCard" Margin="0,0,0,20">
                     <StackPanel>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Консоль Forge" Classes="HeaderText"/>
-                                <TextBlock Text="Показывать логи при запуске" Classes="HintText" TextWrapping="Wrap"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_ForgeConsole}" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_ForgeConsoleDescription}" Classes="HintText" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowConsole}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Авто-закрытие" Classes="HeaderText"/>
-                                <TextBlock Text="Закрывать лаунчер после старта" Classes="HintText" TextWrapping="Wrap"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_AutoClose}" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Settings_AutoCloseDescription}" Classes="HintText" TextWrapping="Wrap"/>
                             </StackPanel>
                             <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoClose}" HorizontalAlignment="Right" Margin="12,0,0,0" Classes="iOSToggleStyle"/>
                         </Grid>
@@ -206,7 +223,8 @@
                 </Border>
 
             </StackPanel>
-            </Grid>
+                </Grid>
+            </Border>
         </ScrollViewer>
     </Grid>
 </UserControl>

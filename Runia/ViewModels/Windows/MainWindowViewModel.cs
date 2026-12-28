@@ -3,6 +3,7 @@ using Runia.Services.Auth;
 using Runia.Services.Common;
 using Runia.Services.Core.Navigation;
 using Runia.Services.Core.Launcher; // Добавлена ссылка на сервис запуска
+using Runia.Localization;
 using CommunityToolkit.Mvvm.Input;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -23,13 +24,13 @@ namespace Runia.ViewModels.Windows
         private readonly AuthService _auth;
         private readonly LauncherService _launcher; // Сервис для запуска игры
 
-        [ObservableProperty] private string _userName = "Гость";
-        [ObservableProperty] private string _userRank = "Игрок";
+        [ObservableProperty] private string _userName = LocalizationService.Instance.GetString("Common_Guest");
+        [ObservableProperty] private string _userRank = LocalizationService.Instance.GetString("Common_Player");
         [ObservableProperty] private string _balance = "0";
 
         // --- СВОЙСТВА ДЛЯ УПРАВЛЕНИЯ ОВЕРЛЕЕМ ЗАГРУЗКИ ---
         [ObservableProperty] private bool isLaunching;
-        [ObservableProperty] private string currentStatus = "Подготовка...";
+        [ObservableProperty] private string currentStatus = LocalizationService.Instance.GetString("Launcher_Preparing");
         [ObservableProperty] private string currentFileName = "";
 
         // --- СВОЙСТВА ДЛЯ УПРАВЛЕНИЯ ОТМЕНОЙ И ДЕБАУНСОМ ---
@@ -53,8 +54,8 @@ namespace Runia.ViewModels.Windows
             if (IsLaunching) return;
 
             IsLaunching = true;
-            CurrentStatus = $"ЗАПУСК {serverName.ToUpper()}";
-            CurrentFileName = "Инициализация...";
+            CurrentStatus = LocalizationService.Instance.Format("Launcher_StartingServer", serverName.ToUpper());
+            CurrentFileName = LocalizationService.Instance.GetString("Launcher_Initializing");
             _lastReportedPercent = -1;
 
             // Создаём новый CancellationTokenSource для этого запуска
@@ -86,7 +87,7 @@ namespace Runia.ViewModels.Windows
                                     if (Math.Abs(clampedPercent - _lastReportedPercent) >= 5 || clampedPercent == 100)
                                     {
                                         _lastReportedPercent = clampedPercent;
-                                        CurrentFileName = $"Прогресс: {clampedPercent}%";
+                                        CurrentFileName = LocalizationService.Instance.Format("Launcher_ProgressFormat", clampedPercent);
                                     }
                                 }
                                 else
@@ -107,15 +108,15 @@ namespace Runia.ViewModels.Windows
                     await _launcher.LaunchPackAsync(serverName, progressHandler, cancellationToken);
                 }, cancellationToken);
 
-                CurrentStatus = "ИГРА ЗАПУЩЕНА";
-                CurrentFileName = "Приятной игры!";
+                CurrentStatus = LocalizationService.Instance.GetString("Launcher_Started");
+                CurrentFileName = LocalizationService.Instance.GetString("Launcher_Welcome");
                 await Task.Delay(2000, cancellationToken); // Небольшая задержка, чтобы юзер успел порадоваться
             }
             catch (OperationCanceledException)
             {
                 Debug.WriteLine("[MainWindowViewModel] Launch cancelled by user");
-                CurrentStatus = "ОТМЕНЕНО";
-                CurrentFileName = "Загрузка отменена пользователем";
+                CurrentStatus = LocalizationService.Instance.GetString("Launcher_Canceled");
+                CurrentFileName = LocalizationService.Instance.GetString("Launcher_CanceledByUser");
             }
             catch (Exception ex)
             {
@@ -167,8 +168,8 @@ namespace Runia.ViewModels.Windows
                 try
                 {
                     _launchCancellationTokenSource.Cancel();
-                    CurrentStatus = "ОТМЕНА...";
-                    CurrentFileName = "Ожидание завершения процесса";
+                    CurrentStatus = LocalizationService.Instance.GetString("Launcher_Canceling");
+                    CurrentFileName = LocalizationService.Instance.GetString("Launcher_WaitingForProcess");
                 }
                 catch (Exception ex)
                 {

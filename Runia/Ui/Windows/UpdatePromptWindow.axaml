@@ -1,6 +1,7 @@
 <Window x:Class="Runia.Ui.Windows.UpdatePromptWindow"
         xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:Runia.Localization"
         Width="420"
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
@@ -12,7 +13,7 @@
             BorderBrush="{DynamicResource AccentBrush}"
             BorderThickness="1">
         <StackPanel>
-            <TextBlock Text="ДОСТУПНО ОБНОВЛЕНИЕ"
+            <TextBlock Text="{loc:Loc Key=Update_Available}"
                        FontSize="11"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource AccentBrush}" />
@@ -25,14 +26,14 @@
                        FontSize="13"
                        TextWrapping="Wrap"
                        Foreground="{DynamicResource GrayBrush}"
-                       Text="Установить обновление сейчас? Лаунчер скачает его и перезапустится." />
+                        Text="{loc:Loc Key=Update_InstallPrompt}" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Позже"
+                <Button Content="{loc:Loc Key=Update_Later}"
                         MinWidth="100"
                         Margin="0,0,10,0"
                         Classes="GhostButtonStyle"
                         IsCancel="True" />
-                <Button Content="Обновить"
+                <Button Content="{loc:Loc Key=Update_Install}"
                         MinWidth="120"
                         Classes="PrimaryButtonStyle"
                         IsDefault="True"

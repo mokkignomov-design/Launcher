@@ -1,6 +1,7 @@
 <Window x:Class="Runia.Ui.Windows.ConfirmationWindow"
         xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:Runia.Localization"
         Width="420"
         SizeToContent="Height"
         CanResize="False"
@@ -21,8 +22,8 @@
                        TextWrapping="Wrap"
                        Foreground="{DynamicResource TextBrush}" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                <Button Content="Отмена" MinWidth="100" Classes="GhostButtonStyle" Click="CancelClick" />
-                <Button Content="Продолжить" MinWidth="120" Classes="PrimaryButtonStyle" Click="ConfirmClick" />
+                <Button Content="{loc:Loc Key=Common_Cancel}" MinWidth="100" Classes="GhostButtonStyle" Click="CancelClick" />
+                <Button Content="{loc:Loc Key=Common_Continue}" MinWidth="120" Classes="PrimaryButtonStyle" Click="ConfirmClick" />
             </StackPanel>
         </StackPanel>
     </Border>

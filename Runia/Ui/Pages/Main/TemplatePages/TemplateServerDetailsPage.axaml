@@ -1,6 +1,7 @@
 <UserControl x:Class="Runia.Ui.PagesMain.ServerDetailsPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:Runia.Localization"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
@@ -49,16 +50,15 @@
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
                         <Ellipse Width="10" Height="10" Fill="#4CAF50" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                        <TextBlock Text="ОНЛАЙН" Foreground="#4CAF50" FontWeight="Bold" FontSize="16"/>
-                        <TextBlock Text="{Binding PlayerCount, StringFormat=': {0} игроков'}"
-                                   Foreground="#4CAF50"
-                                   FontWeight="Bold" 
-                                   FontSize="16"/>
+                        <TextBlock Text="{loc:Loc Key=ServerDetails_Online}" Foreground="#4CAF50" FontWeight="Bold" FontSize="16"/>
+                        <TextBlock Text=":" Foreground="#4CAF50" FontWeight="Bold" FontSize="16"/>
+                        <TextBlock Text="{Binding PlayerCount}" Foreground="#4CAF50" FontWeight="Bold" FontSize="16"/>
+                        <TextBlock Text="{loc:Loc Key=ServerDetails_PlayerUnit}" Foreground="#4CAF50" FontWeight="Bold" FontSize="16"/>
                     </StackPanel>
 
                     <Separator Background="#33FFFFFF" Margin="0,0,0,25"/>
 
-                    <TextBlock Text="ОПИСАНИЕ"
+                    <TextBlock Text="{loc:Loc Key=ServerDetails_Description}"
                                FontSize="14"
                                FontWeight="Bold"
                                Foreground="{DynamicResource GrayBrush}"
@@ -84,7 +84,7 @@
                                Margin="0,0,0,20"/>
 
                     <!-- Список модов, генерируется из коллекции Mods -->
-                    <TextBlock Text="МОДЫ"
+                    <TextBlock Text="{loc:Loc Key=ServerDetails_Mods}"
                                FontSize="14"
                                FontWeight="Bold"
                                Foreground="{DynamicResource GrayBrush}"
@@ -105,7 +105,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <Button Content="{Binding Progress, FallbackValue='ИГРАТЬ'}" 
+                    <Button Content="{Binding Progress, FallbackValue={loc:Loc Key=Notification_Play}}"
                             Classes="PrimaryButtonStyle" 
                             Height="65" Width="250" 
                             FontSize="20" FontWeight="Bold"

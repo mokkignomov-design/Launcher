@@ -12,9 +12,15 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Platform.Storage;
+using Runia.Localization;
 
 namespace Runia.ViewModels.Main
 {
+    public sealed record SkinRenderModeOption(SkinRenderQuality Quality, string DisplayName)
+    {
+        public override string ToString() => DisplayName;
+    }
+
     /// <summary>
     /// SettingsViewModel управляет настройками приложения и проверкой обновлений.
     /// </summary>
@@ -22,7 +28,9 @@ namespace Runia.ViewModels.Main
     {
         private readonly IDialogService _dialog = dialog;
         private static readonly string UpdaterPath = Path.Combine(AppContext.BaseDirectory, "Updater.exe");
+        private static readonly string[] s_latestVersionStatusKeys = ["Settings_NotChecked", "Settings_Checking", "Settings_CheckError"];
         private const string GitHubApiUrl = "https://api.github.com/repos/mokkignomov-design/Launcher/releases/latest";
+        private SkinRenderModeOption[] _skinRenderModes = CreateSkinRenderModes();
 
         [ObservableProperty] private bool isDarkMode = ThemeManager.IsDarkTheme(Runia.Properties.Settings.Default.LastTheme);
         private string _selectedThemePalette = ThemeManager.GetPaletteName(Runia.Properties.Settings.Default.LastTheme);
@@ -38,17 +46,16 @@ namespace Runia.ViewModels.Main
                 }
             }
         }
-        [ObservableProperty] private string skinRenderMode = SkinRenderSettings.CurrentLabel;
         [ObservableProperty] private bool enableSkinFxaa = SkinRenderSettings.EnableFxaa;
         [ObservableProperty] private bool enableSkinSsaa = SkinRenderSettings.EnableSsaa;
         [ObservableProperty] private bool showConsole = Runia.Properties.Settings.Default.ShowConsole;
-        public string[] SkinRenderModes { get; } = [SkinRenderSettings.PerformanceLabel, SkinRenderSettings.DetailedLabel, SkinRenderSettings.GpuLabel];
+        public SkinRenderModeOption[] SkinRenderModes => _skinRenderModes;
         public string[] ThemePalettes { get; } = ThemeManager.PaletteNames;
         public static string SkinRenderHint => SkinRenderSettings.Current switch
         {
-            SkinRenderQuality.Performance => "Снижает нагрузку на процессор",
-            SkinRenderQuality.Gpu => "Аппаратный OpenGL-рендеринг с CPU fallback",
-            _ => "Более чёткая модель, выше нагрузка на процессор"
+            SkinRenderQuality.Performance => LocalizationService.Instance.GetString("Settings_RenderHintPerformance"),
+            SkinRenderQuality.Gpu => LocalizationService.Instance.GetString("Settings_RenderHintGpu"),
+            _ => LocalizationService.Instance.GetString("Settings_RenderHintDetailed")
         };
         [ObservableProperty] private bool isFullscreen = Runia.Properties.Settings.Default.IsFullscreen;
         [ObservableProperty] private bool autoClose = Runia.Properties.Settings.Default.AutoCloseLauncher;
@@ -58,12 +65,53 @@ namespace Runia.ViewModels.Main
 
         // Версия и обновления
         [ObservableProperty] private string currentVersion = GetVersion();
-        [ObservableProperty] private string latestVersion = "Не проверено";
+        [ObservableProperty] private string latestVersion = LocalizationService.Instance.GetString("Settings_NotChecked");
         [ObservableProperty] private bool isCheckingUpdates = false;
         [ObservableProperty] private bool updateAvailable = false;
         [ObservableProperty] private bool autoUpdate = Runia.Properties.Settings.Default.AutoUpdate;
 
         public SettingsViewModel() : this(null!) { }
+
+        public IReadOnlyList<LanguageOption> Languages { get; } = LocalizationService.Languages;
+        public LanguageOption SelectedLanguage
+        {
+            get => LocalizationService.Instance.CurrentLanguage;
+            set
+            {
+                ArgumentNullException.ThrowIfNull(value);
+                if (LocalizationService.Instance.CurrentLanguage == value)
+                    return;
+
+                var latestVersionStatusKey = GetLatestVersionStatusKey();
+                LocalizationService.Instance.SetLanguage(value.CultureName);
+                _skinRenderModes = CreateSkinRenderModes();
+                OnPropertyChanged(nameof(SkinRenderModes));
+                OnPropertyChanged(nameof(SelectedSkinRenderMode));
+                if (latestVersionStatusKey is not null)
+                    LatestVersion = LocalizationService.Instance.GetString(latestVersionStatusKey);
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(ThemeModeText));
+                OnPropertyChanged(nameof(ThemeHintText));
+                OnPropertyChanged(nameof(SkinRenderHint));
+                OnPropertyChanged(nameof(MemoryAllocatedText));
+            }
+        }
+
+        public SkinRenderModeOption? SelectedSkinRenderMode
+        {
+            get => SkinRenderModes.Single(option => option.Quality == SkinRenderSettings.Current);
+            set
+            {
+                if (value is null || SkinRenderSettings.Current == value.Quality)
+                    return;
+
+                SkinRenderSettings.Set(value.Quality);
+                OnPropertyChanged(nameof(SelectedSkinRenderMode));
+                OnPropertyChanged(nameof(SkinRenderHint));
+            }
+        }
+
+        public string MemoryAllocatedText => LocalizationService.Instance.Format("Settings_MemoryAllocated", RamAmount);
 
         partial void OnIsDarkModeChanged(bool value)
         {
@@ -74,17 +122,15 @@ namespace Runia.ViewModels.Main
 
         partial void OnEnableSkinFxaaChanged(bool value) => SkinRenderSettings.SetFxaa(value);
         partial void OnEnableSkinSsaaChanged(bool value) => SkinRenderSettings.SetSsaa(value);
-
-        partial void OnSkinRenderModeChanged(string value)
-        {
-            SkinRenderSettings.Set(SkinRenderSettings.ParseLabel(value));
-            OnPropertyChanged(nameof(SkinRenderHint));
-        }
-
         partial void OnShowConsoleChanged(bool value) { Runia.Properties.Settings.Default.ShowConsole = value; Save(); }
         partial void OnIsFullscreenChanged(bool value) { Runia.Properties.Settings.Default.IsFullscreen = value; Save(); }
         partial void OnAutoCloseChanged(bool value) { Runia.Properties.Settings.Default.AutoCloseLauncher = value; Save(); }
-        partial void OnRamAmountChanged(int value) { Runia.Properties.Settings.Default.RamAmount = value; Save(); }
+        partial void OnRamAmountChanged(int value)
+        {
+            Runia.Properties.Settings.Default.RamAmount = value;
+            Save();
+            OnPropertyChanged(nameof(MemoryAllocatedText));
+        }
         partial void OnJvmArgsChanged(string value) { Runia.Properties.Settings.Default.JvmArguments = value; Save(); }
         partial void OnAutoUpdateChanged(bool value)
         {
@@ -92,8 +138,26 @@ namespace Runia.ViewModels.Main
             Save();
         }
 
-        public string ThemeModeText => IsDarkMode ? "Тёмная тема" : "Светлая тема";
-        public string ThemeHintText => $"Палитра: {SelectedThemePalette}";
+        public string ThemeModeText => LocalizationService.Instance.GetString(IsDarkMode ? "Settings_ThemeDark" : "Settings_ThemeLight");
+        public string ThemeHintText => LocalizationService.Instance.Format("Settings_PaletteHint", SelectedThemePalette);
+
+        private static SkinRenderModeOption[] CreateSkinRenderModes() =>
+        [
+            new(SkinRenderQuality.Performance, GetRenderModeLabel(SkinRenderQuality.Performance)),
+            new(SkinRenderQuality.Detailed, GetRenderModeLabel(SkinRenderQuality.Detailed)),
+            new(SkinRenderQuality.Gpu, GetRenderModeLabel(SkinRenderQuality.Gpu))
+        ];
+
+        private static string GetRenderModeLabel(SkinRenderQuality quality) => LocalizationService.Instance.GetString(quality switch
+        {
+            SkinRenderQuality.Performance => "Settings_RenderPerformance",
+            SkinRenderQuality.Detailed => "Settings_RenderDetailed",
+            SkinRenderQuality.Gpu => "Settings_RenderGpu",
+            _ => throw new ArgumentOutOfRangeException(nameof(quality), quality, "Unknown skin rendering quality.")
+        });
+
+        private string? GetLatestVersionStatusKey() =>
+            s_latestVersionStatusKeys.FirstOrDefault(key => LatestVersion == LocalizationService.Instance.GetString(key));
 
         private void ApplySelectedTheme() =>
             ThemeManager.ApplyTheme(ThemeManager.GetThemeName(SelectedThemePalette, IsDarkMode));
@@ -105,7 +169,7 @@ namespace Runia.ViewModels.Main
                 ?? throw new InvalidOperationException("The launcher window is not available.");
             var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
             {
-                Title = "Выберите папку для файлов игры",
+                Title = LocalizationService.Instance.GetString("Settings_SelectGameFolder"),
                 AllowMultiple = false
             });
 
@@ -124,7 +188,7 @@ namespace Runia.ViewModels.Main
         private async Task CheckForUpdates()
         {
             IsCheckingUpdates = true;
-            LatestVersion = "Проверка...";
+            LatestVersion = LocalizationService.Instance.GetString("Settings_Checking");
             try
             {
                 using var httpClient = new HttpClient();
@@ -133,7 +197,7 @@ namespace Runia.ViewModels.Main
                 var response = await httpClient.GetAsync(GitHubApiUrl);
                 if (!response.IsSuccessStatusCode)
                 {
-                    LatestVersion = "Ошибка проверки";
+                    LatestVersion = LocalizationService.Instance.GetString("Settings_CheckError");
                     return;
                 }
 
@@ -142,14 +206,14 @@ namespace Runia.ViewModels.Main
                 var root = doc.RootElement;
 
                 var tagName = root.GetProperty("tag_name").GetString();
-                var version = tagName?.TrimStart('v') ?? "неизвестно";
+                var version = tagName?.TrimStart('v') ?? LocalizationService.Instance.GetString("Settings_UnknownVersion");
 
                 LatestVersion = version;
                 UpdateAvailable = CompareVersions(CurrentVersion, version) < 0;
             }
             catch (Exception ex)
             {
-                LatestVersion = "Ошибка: " + ex.Message;
+                LatestVersion = LocalizationService.Instance.Format("Settings_CheckErrorWithMessage", ex.Message);
             }
             finally
             {
@@ -165,7 +229,7 @@ namespace Runia.ViewModels.Main
         {
             if (!File.Exists(UpdaterPath))
             {
-                _dialog.ShowError("Updater.exe не найден!", "Ошибка обновления");
+                _dialog.ShowError(LocalizationService.Instance.GetString("Settings_UpdaterMissing"), LocalizationService.Instance.GetString("Settings_UpdateErrorTitle"));
                 return;
             }
 
@@ -186,7 +250,7 @@ namespace Runia.ViewModels.Main
             }
             catch (Exception ex)
             {
-                _dialog.ShowError($"Ошибка при запуске обновления: {ex.Message}", "Ошибка");
+                _dialog.ShowError(LocalizationService.Instance.Format("Settings_UpdateStartError", ex.Message), LocalizationService.Instance.GetString("Settings_ErrorTitle"));
             }
         }
 

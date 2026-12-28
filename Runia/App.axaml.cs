@@ -20,6 +20,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Runia.Services.Core.Infrastructure.Network.Clients;
+using Runia.Localization;
 using Velopack;
 using Velopack.Sources;
 
@@ -34,6 +35,7 @@ namespace Runia
 
         public override void Initialize()
         {
+            LocalizationService.Initialize();
             AvaloniaXamlLoader.Load(this);
         }
 

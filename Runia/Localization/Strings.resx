@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Settings_Title" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Settings_Interface" xml:space="preserve"><value>Интерфейс</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>Тёмная тема</value></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>Светлая тема</value></data>
+  <data name="Settings_PaletteHint" xml:space="preserve"><value>Палитра: {0}</value></data>
+  <data name="Settings_PaletteTitle" xml:space="preserve"><value>Цветовая палитра</value></data>
+  <data name="Settings_PaletteDescription" xml:space="preserve"><value>Выберите цветовое оформление лаунчера</value></data>
+  <data name="Settings_RenderTitle" xml:space="preserve"><value>Рендер скина</value></data>
+  <data name="Settings_RenderPerformance" xml:space="preserve"><value>Производительный</value></data>
+  <data name="Settings_RenderDetailed" xml:space="preserve"><value>Детальный</value></data>
+  <data name="Settings_RenderGpu" xml:space="preserve"><value>Аппаратный (OpenGL)</value></data>
+  <data name="Settings_RenderHintPerformance" xml:space="preserve"><value>Снижает нагрузку на процессор</value></data>
+  <data name="Settings_RenderHintGpu" xml:space="preserve"><value>Аппаратный OpenGL-рендеринг с CPU fallback</value></data>
+  <data name="Settings_RenderHintDetailed" xml:space="preserve"><value>Более чёткая модель, выше нагрузка на процессор</value></data>
+  <data name="Settings_SsaaTitle" xml:space="preserve"><value>SSAA 2x (GPU)</value></data>
+  <data name="Settings_SsaaDescription" xml:space="preserve"><value>Увеличить точность GPU-сцены перед выводом</value></data>
+  <data name="Settings_FxaaTitle" xml:space="preserve"><value>FXAA (GPU)</value></data>
+  <data name="Settings_FxaaDescription" xml:space="preserve"><value>Сглаживание краёв; по умолчанию выключено</value></data>
+  <data name="Settings_FullscreenTitle" xml:space="preserve"><value>Полноэкранный режим</value></data>
+  <data name="Settings_FullscreenDescription" xml:space="preserve"><value>Запуск игры во весь экран</value></data>
+  <data name="Settings_System" xml:space="preserve"><value>Система</value></data>
+  <data name="Settings_JvmArguments" xml:space="preserve"><value>JVM-аргументы</value></data>
+  <data name="Settings_JvmPlaceholder" xml:space="preserve"><value>Аргументы запуска (напр. -Xmx...)</value></data>
+  <data name="Settings_GamePath" xml:space="preserve"><value>Путь к файлам</value></data>
+  <data name="Settings_GamePathEmpty" xml:space="preserve"><value>Путь не выбран...</value></data>
+  <data name="Common_Browse" xml:space="preserve"><value>Обзор</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Обновления</value></data>
+  <data name="Settings_AutoUpdate" xml:space="preserve"><value>Автообновление</value></data>
+  <data name="Settings_AutoUpdateDescription" xml:space="preserve"><value>Проверять обновления при запуске</value></data>
+  <data name="Settings_CheckUpdatesTitle" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="Settings_VersionPrefix" xml:space="preserve"><value>Версия: </value></data>
+  <data name="Settings_Check" xml:space="preserve"><value>Проверить</value></data>
+  <data name="Settings_Resources" xml:space="preserve"><value>Ресурсы</value></data>
+  <data name="Settings_Memory" xml:space="preserve"><value>Выделяемая память</value></data>
+  <data name="Settings_MemoryAllocated" xml:space="preserve"><value>Выделено: {0} ГБ</value></data>
+  <data name="Settings_Behavior" xml:space="preserve"><value>Поведение</value></data>
+  <data name="Settings_ForgeConsole" xml:space="preserve"><value>Консоль Forge</value></data>
+  <data name="Settings_ForgeConsoleDescription" xml:space="preserve"><value>Показывать логи при запуске</value></data>
+  <data name="Settings_AutoClose" xml:space="preserve"><value>Авто-закрытие</value></data>
+  <data name="Settings_AutoCloseDescription" xml:space="preserve"><value>Закрывать лаунчер после старта</value></data>
+  <data name="Settings_NotChecked" xml:space="preserve"><value>Не проверено</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Проверка...</value></data>
+  <data name="Settings_CheckError" xml:space="preserve"><value>Ошибка проверки</value></data>
+	<data name="Settings_CheckErrorWithMessage" xml:space="preserve"><value>Ошибка: {0}</value></data>
+  <data name="Settings_UnknownVersion" xml:space="preserve"><value>неизвестно</value></data>
+  <data name="Settings_UpdaterMissing" xml:space="preserve"><value>Updater.exe не найден!</value></data>
+  <data name="Settings_UpdateErrorTitle" xml:space="preserve"><value>Ошибка обновления</value></data>
+  <data name="Settings_UpdateStartError" xml:space="preserve"><value>Ошибка при запуске обновления: {0}</value></data>
+  <data name="Settings_ErrorTitle" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="Settings_SelectGameFolder" xml:space="preserve"><value>Выберите папку для файлов игры</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>Личный кабинет</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Новости</value></data>
+  <data name="Nav_Servers" xml:space="preserve"><value>Серверы</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>Выйти из аккаунта</value></data>
+  <data name="Home_Welcome" xml:space="preserve"><value>С возвращением в Runia</value></data>
+  <data name="Home_Tagline" xml:space="preserve"><value>Мир без P2W. Играй и общайся вместе с сообществом.</value></data>
+  <data name="Home_Community" xml:space="preserve"><value>Сообщество Runia</value></data>
+  <data name="Home_KnowledgeBase" xml:space="preserve"><value>База знаний</value></data>
+  <data name="Home_Website" xml:space="preserve"><value>Сайт Runia</value></data>
+  <data name="Home_NewsSection" xml:space="preserve"><value>Новости и обновления</value></data>
+  <data name="Servers_Title" xml:space="preserve"><value>Серверы</value></data>
+  <data name="Servers_OnlineFormat" xml:space="preserve"><value>Онлайн: {0}</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>Играть</value></data>
+  <data name="Auth_UsernamePlaceholder" xml:space="preserve"><value>Имя пользователя</value></data>
+  <data name="Auth_PasswordPlaceholder" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Login_RememberMe" xml:space="preserve"><value>Запомнить меня</value></data>
+  <data name="Login_ForgotPassword" xml:space="preserve"><value>Забыли пароль?</value></data>
+  <data name="Login_Submit" xml:space="preserve"><value>Войти в аккаунт</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>Нет аккаунта?</value></data>
+  <data name="Login_CreateAccount" xml:space="preserve"><value>Создать аккаунт</value></data>
+  <data name="Register_Title" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="Register_EmailPlaceholder" xml:space="preserve"><value>Почта</value></data>
+  <data name="Register_PasswordPlaceholder" xml:space="preserve"><value>Придумайте пароль</value></data>
+  <data name="Register_Submit" xml:space="preserve"><value>Зарегистрироваться</value></data>
+  <data name="Auth_BackToLogin" xml:space="preserve"><value>Вернуться ко входу</value></data>
+  <data name="Forgot_Title" xml:space="preserve"><value>Восстановление доступа</value></data>
+  <data name="Forgot_EmailPlaceholder" xml:space="preserve"><value>Введите вашу почту</value></data>
+  <data name="Forgot_Submit" xml:space="preserve"><value>Отправить код</value></data>
+  <data name="ConfirmEmail_Title" xml:space="preserve"><value>Подтверждение почты</value></data>
+  <data name="ConfirmEmail_Description" xml:space="preserve"><value>Мы отправили 6-значный код на почту</value></data>
+  <data name="Common_Confirm" xml:space="preserve"><value>Подтвердить</value></data>
+  <data name="ConfirmEmail_Resend" xml:space="preserve"><value>Переотправить</value></data>
+  <data name="Common_Login" xml:space="preserve"><value>Ко входу</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>Сброс пароля</value></data>
+  <data name="Reset_Instruction" xml:space="preserve"><value>Введите код из письма и установите новый пароль</value></data>
+  <data name="Reset_CodePlaceholder" xml:space="preserve"><value>Код из письма</value></data>
+  <data name="Reset_NewPassword" xml:space="preserve"><value>Новый пароль</value></data>
+  <data name="Reset_RepeatPassword" xml:space="preserve"><value>Повторите пароль</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Вернуться</value></data>
+  <data name="LoginWindow_Title" xml:space="preserve"><value>Runia — вход</value></data>
+  <data name="LoginWindow_TaglineGame" xml:space="preserve"><value>ТВОЯ ИГРА.</value></data>
+  <data name="LoginWindow_TaglineCommunity" xml:space="preserve"><value>ТВОЁ СООБЩЕСТВО.</value></data>
+  <data name="LoginWindow_Description" xml:space="preserve"><value>Присоединяйся к Runia — миру без P2W.</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>Личный кабинет</value></data>
+  <data name="Profile_TabHome" xml:space="preserve"><value>Главная</value></data>
+  <data name="Profile_TabSecurity" xml:space="preserve"><value>Безопасность</value></data>
+  <data name="Profile_TabPayments" xml:space="preserve"><value>История платежей</value></data>
+  <data name="Profile_UserData" xml:space="preserve"><value>Ваши данные</value></data>
+  <data name="Profile_Nickname" xml:space="preserve"><value>Никнейм</value></data>
+  <data name="Profile_PrimaryEmail" xml:space="preserve"><value>Основная почта</value></data>
+  <data name="Profile_RegistrationDate" xml:space="preserve"><value>Дата регистрации</value></data>
+  <data name="Profile_Balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="Profile_CurrentBalance" xml:space="preserve"><value>Текущий баланс</value></data>
+  <data name="Profile_AvailablePurchases" xml:space="preserve"><value>Доступно для покупок</value></data>
+  <data name="Profile_GameStats" xml:space="preserve"><value>Игровая статистика</value></data>
+  <data name="Profile_PlayTime" xml:space="preserve"><value>Время в игре</value></data>
+  <data name="Profile_Role" xml:space="preserve"><value>Роль</value></data>
+  <data name="Profile_Kills" xml:space="preserve"><value>Убийств</value></data>
+  <data name="Profile_Deaths" xml:space="preserve"><value>Смертей</value></data>
+  <data name="Profile_Skin" xml:space="preserve"><value>Скин</value></data>
+  <data name="Profile_ChangeSkin" xml:space="preserve"><value>Изменить скин</value></data>
+  <data name="Payments_Title" xml:space="preserve"><value>ИСТОРИЯ ПЛАТЕЖЕЙ</value></data>
+  <data name="Payments_Unavailable" xml:space="preserve"><value>История чеков пока недоступна.</value></data>
+  <data name="Payments_Description" xml:space="preserve"><value>Платёжные чеки ещё не сохраняются на сервере, поэтому здесь пока нечего показывать.</value></data>
+  <data name="Security_AccountData" xml:space="preserve"><value>ДАННЫЕ АККАУНТА</value></data>
+  <data name="Security_ActiveEmail" xml:space="preserve"><value>Активная почта</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>ИЗМЕНИТЬ</value></data>
+  <data name="Security_ChangePrimaryEmail" xml:space="preserve"><value>СМЕНА ОСНОВНОЙ ПОЧТЫ</value></data>
+  <data name="Security_NewAddress" xml:space="preserve"><value>Новый адрес</value></data>
+  <data name="Security_CurrentPasswordNeeded" xml:space="preserve"><value>Для подтверждения потребуется текущий пароль.</value></data>
+  <data name="Security_CurrentPassword" xml:space="preserve"><value>Текущий пароль</value></data>
+  <data name="Common_SendCode" xml:space="preserve"><value>ОТПРАВИТЬ КОД</value></data>
+  <data name="Common_VerificationCode" xml:space="preserve"><value>Код подтверждения</value></data>
+  <data name="Security_ConfirmNewEmail" xml:space="preserve"><value>ПОДТВЕРДИТЬ НОВУЮ ПОЧТУ</value></data>
+  <data name="Security_ChangeAddress" xml:space="preserve"><value>ИЗМЕНИТЬ АДРЕС</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>ОТМЕНА</value></data>
+  <data name="Security_PasswordReset" xml:space="preserve"><value>СБРОС ПАРОЛЯ</value></data>
+  <data name="Security_ResetSteps" xml:space="preserve"><value>Сброс проходит в три шага: почта, код из письма и новый пароль.</value></data>
+  <data name="Security_StepOne" xml:space="preserve"><value>ШАГ 1 ИЗ 3</value></data>
+  <data name="Security_ResetEmailQuestion" xml:space="preserve"><value>На какую почту отправить код?</value></data>
+  <data name="Security_GetCode" xml:space="preserve"><value>ПОЛУЧИТЬ КОД</value></data>
+  <data name="Security_StepTwo" xml:space="preserve"><value>ШАГ 2 ИЗ 3</value></data>
+  <data name="Security_CodeVerificationInfo" xml:space="preserve"><value>Сервер проверит код при завершении сброса пароля.</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>ДАЛЕЕ</value></data>
+  <data name="Security_ChangeEmail" xml:space="preserve"><value>ИЗМЕНИТЬ ПОЧТУ</value></data>
+  <data name="Security_StepThree" xml:space="preserve"><value>ШАГ 3 ИЗ 3</value></data>
+  <data name="Security_NewPasswordPrompt" xml:space="preserve"><value>Придумайте новый пароль и повторите его для проверки.</value></data>
+  <data name="Security_RepeatNewPassword" xml:space="preserve"><value>Повторите новый пароль</value></data>
+  <data name="Security_ResetPasswordSubmit" xml:space="preserve"><value>СБРОСИТЬ ПАРОЛЬ</value></data>
+	<data name="Auth_NewPassword" xml:space="preserve"><value>Новый пароль</value></data>
+  <data name="Security_BackToCode" xml:space="preserve"><value>НАЗАД К ВВОДУ КОДА</value></data>
+  <data name="Security_ActiveSessions" xml:space="preserve"><value>АКТИВНЫЕ СЕССИИ</value></data>
+  <data name="Security_AccessManagement" xml:space="preserve"><value>Управление доступом</value></data>
+  <data name="Security_LogoutAll" xml:space="preserve"><value>Выйти со всех</value></data>
+  <data name="Security_CurrentDevice" xml:space="preserve"><value>Это устройство</value></data>
+  <data name="Common_Logout" xml:space="preserve"><value>Выйти</value></data>
+  <data name="Security_UnknownEmail" xml:space="preserve"><value>Не указана</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>Понятно</value></data>
+  <data name="Common_Continue" xml:space="preserve"><value>Продолжить</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>ДОСТУПНО ОБНОВЛЕНИЕ</value></data>
+  <data name="Update_InstallPrompt" xml:space="preserve"><value>Установить обновление сейчас? Лаунчер скачает его и перезапустится.</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Позже</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Проверяем обновления...</value></data>
+  <data name="Notification_Loading" xml:space="preserve"><value>ЗАГРУЗКА...</value></data>
+  <data name="Notification_SyncingFiles" xml:space="preserve"><value>Синхронизация файлов</value></data>
+  <data name="ServerDetails_Online" xml:space="preserve"><value>ОНЛАЙН</value></data>
+  <data name="ServerDetails_Description" xml:space="preserve"><value>ОПИСАНИЕ</value></data>
+  <data name="ServerDetails_Mods" xml:space="preserve"><value>МОДЫ</value></data>
+  <data name="ServerDetails_PlayerUnit" xml:space="preserve"><value>игроков</value></data>
+  <data name="Profile_HourUnit" xml:space="preserve"><value>ч.</value></data>
+  <data name="Security_CodeSentTo" xml:space="preserve"><value>Введите код из письма, отправленного на</value></data>
+  <data name="Security_ActiveDevices" xml:space="preserve"><value>Всего активных устройств:</value></data>
+  <data name="Servers_OnlineLabel" xml:space="preserve"><value>Онлайн:</value></data>
+  <data name="Notification_Play" xml:space="preserve"><value>ИГРАТЬ</value></data>
+  <data name="Security_AccountLoadError" xml:space="preserve"><value>Не удалось загрузить данные аккаунта.</value></data>
+  <data name="Security_EmailChangeInputError" xml:space="preserve"><value>Введите новую почту и текущий пароль.</value></data>
+  <data name="Security_EmailChangeRequestError" xml:space="preserve"><value>Не удалось отправить код подтверждения.</value></data>
+  <data name="Security_EmailChangeCodeError" xml:space="preserve"><value>Введите шестизначный код из письма.</value></data>
+  <data name="Security_EmailChangeSuccess" xml:space="preserve"><value>Основная почта подтверждена и обновлена.</value></data>
+  <data name="Security_EmailChangeProfileRefreshError" xml:space="preserve"><value>Почта подтверждена, но не удалось обновить её маску в профиле. Обновите страницу позже.</value></data>
+  <data name="Security_EmailChangeFailure" xml:space="preserve"><value>Не удалось завершить смену почты. Повторите попытку.</value></data>
+  <data name="Security_SessionsLoadError" xml:space="preserve"><value>Не удалось загрузить список сессий.</value></data>
+  <data name="Security_SessionsResponseShapeError" xml:space="preserve"><value>Сервер вернул неизвестный формат списка сессий.</value></data>
+  <data name="Security_SessionsParseError" xml:space="preserve"><value>Не удалось распознать записи сессий в ответе сервера.</value></data>
+  <data name="Security_SessionsSkippedItems" xml:space="preserve"><value>Не удалось показать записей: {0}.</value></data>
+  <data name="Security_ResetEmailRequired" xml:space="preserve"><value>Введите почту аккаунта.</value></data>
+  <data name="Security_ResetCodeSendError" xml:space="preserve"><value>Не удалось отправить код подтверждения.</value></data>
+  <data name="Security_ResetCodeRequired" xml:space="preserve"><value>Введите код из письма.</value></data>
+  <data name="Security_ResetCodeStepRequired" xml:space="preserve"><value>Вернитесь на шаг с кодом и введите его.</value></data>
+  <data name="Security_ResetPasswordValidation" xml:space="preserve"><value>Введите новый пароль и повторите его без ошибок.</value></data>
+  <data name="Security_ResetCodeInvalid" xml:space="preserve"><value>Код неверный или срок его действия истёк. Проверьте код или запросите новый.</value></data>
+  <data name="Security_ResetPasswordFailure" xml:space="preserve"><value>Не удалось изменить пароль.</value></data>
+  <data name="Security_ResetPasswordSuccess" xml:space="preserve"><value>Пароль успешно изменён.</value></data>
+  <data name="Security_LogoutAllConfirmation" xml:space="preserve"><value>Вы выйдете из аккаунта на всех устройствах. Продолжить?</value></data>
+  <data name="Common_ConfirmationTitle" xml:space="preserve"><value>Подтверждение</value></data>
+  <data name="Security_SessionRevokeError" xml:space="preserve"><value>Не удалось завершить сессию.</value></data>
+  <data name="Security_Title" xml:space="preserve"><value>Безопасность</value></data>
+  <data name="Security_LogoutAllError" xml:space="preserve"><value>Не удалось завершить все сессии.</value></data>
+  <data name="Security_UnknownDevice" xml:space="preserve"><value>Устройство</value></data>
+  <data name="Security_UnrecognizedDevice" xml:space="preserve"><value>Устройство не распознано</value></data>
+  <data name="Security_LastActiveFormat" xml:space="preserve"><value>Последняя активность: {0:dd.MM.yyyy HH:mm}</value></data>
+  <data name="Security_LoginAtFormat" xml:space="preserve"><value>Вход выполнен: {0:dd.MM.yyyy HH:mm}</value></data>
+  <data name="Security_ActivityUnknown" xml:space="preserve"><value>Активность не указана</value></data>
+  <data name="Security_EmailChangeSentTo" xml:space="preserve"><value>Введите код, отправленный на {0}.</value></data>
+  <data name="Security_ResetCodeSentTo" xml:space="preserve"><value>Если адрес зарегистрирован, код отправлен на {0}.</value></data>
+  <data name="Common_Guest" xml:space="preserve"><value>Гость</value></data>
+  <data name="Common_Player" xml:space="preserve"><value>Игрок</value></data>
+  <data name="Launcher_Preparing" xml:space="preserve"><value>Подготовка...</value></data>
+	<data name="Launcher_StartingServer" xml:space="preserve"><value>ЗАПУСК {0}</value></data>
+  <data name="Launcher_Initializing" xml:space="preserve"><value>Инициализация...</value></data>
+  <data name="Launcher_ProgressFormat" xml:space="preserve"><value>Прогресс: {0}%</value></data>
+  <data name="Launcher_Started" xml:space="preserve"><value>ИГРА ЗАПУЩЕНА</value></data>
+  <data name="Launcher_Welcome" xml:space="preserve"><value>Приятной игры!</value></data>
+  <data name="Launcher_Canceled" xml:space="preserve"><value>ОТМЕНЕНО</value></data>
+  <data name="Launcher_CanceledByUser" xml:space="preserve"><value>Загрузка отменена пользователем</value></data>
+  <data name="Launcher_Canceling" xml:space="preserve"><value>ОТМЕНА...</value></data>
+  <data name="Launcher_WaitingForProcess" xml:space="preserve"><value>Ожидание завершения процесса</value></data>
+  <data name="User_ProfileLoadError" xml:space="preserve"><value>Не удалось загрузить профиль.</value></data>
+  <data name="User_SkinFilePickerTitle" xml:space="preserve"><value>Выберите файл скина (64x64)</value></data>
+  <data name="User_SkinUpdated" xml:space="preserve"><value>Скин успешно обновлен!</value></data>
+	<data name="User_SkinUploadErrorTitle" xml:space="preserve"><value>Ошибка загрузки скина</value></data>
+  <data name="Common_Success" xml:space="preserve"><value>Успех</value></data>
+  <data name="User_SkinUploadApiNotFound" xml:space="preserve"><value>API вернул 404: маршрут загрузки скинов не найден. Проверьте версию и маршрутизацию API.</value></data>
+  <data name="User_SkinUploadHttpError" xml:space="preserve"><value>API отклонил загрузку (HTTP {0}). Проверьте требования сервера к скину.</value></data>
+  <data name="User_SkinUploadConnectionError" xml:space="preserve"><value>Не удалось связаться с API. Проверьте подключение и настройки прокси.</value></data>
+  <data name="User_SkinUploadFailedFormat" xml:space="preserve"><value>Не удалось загрузить скин: {0}</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="Login_FormLoadError" xml:space="preserve"><value>Не удалось загрузить форму входа. Перезапустите лаунчер.</value></data>
+  <data name="ServerDetails_NoServerSelected" xml:space="preserve"><value>Сервер не выбран</value></data>
+  <data name="ServerDetails_LaunchError" xml:space="preserve"><value>Ошибка: {0}</value></data>
+</root>

@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:vm="using:Runia.ViewModels.Main"
+             xmlns:loc="using:Runia.Localization"
              mc:Ignorable="d" d:DesignWidth="1000">
 
     
@@ -21,7 +22,7 @@
             <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel>
 
-                <TextBlock Text="ДАННЫЕ АККАУНТА" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <TextBlock Text="{loc:Loc Key=Security_AccountData}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                 <Border Classes="ModernCard" Margin="0,0,0,20">
                     <StackPanel>
                         <Grid Margin="0,0,0,10">
@@ -30,13 +31,13 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Основная почта" Classes="HeaderText"/>
+                                <TextBlock Text="{loc:Loc Key=Profile_PrimaryEmail}" Classes="HeaderText"/>
                                 <TextBlock Text="{Binding OriginalEmailDisplay}" Classes="HintText"/>
-                                <TextBlock Text="Активная почта" Classes="HeaderText" Margin="0,8,0,0"/>
+                                <TextBlock Text="{loc:Loc Key=Security_ActiveEmail}" Classes="HeaderText" Margin="0,8,0,0"/>
                                 <TextBlock Text="{Binding PrimaryEmail}" Classes="HintText"/>
                             </StackPanel>
                             <Button Grid.Column="1"
-                                    Content="ИЗМЕНИТЬ"
+                                    Content="{loc:Loc Key=Common_Edit}"
                                     Command="{Binding StartEmailChangeCommand}"
                                     Classes="GhostButtonStyle"
                                     Height="32"
@@ -66,29 +67,29 @@
                         Margin="0,0,0,20"
                         IsVisible="{Binding IsEmailChangeFormOpen}">
                     <StackPanel>
-                        <TextBlock Text="СМЕНА ОСНОВНОЙ ПОЧТЫ"
+                        <TextBlock Text="{loc:Loc Key=Security_ChangePrimaryEmail}"
                                    FontSize="11"
                                    FontWeight="Bold"
                                    Foreground="{DynamicResource GrayBrush}"
                                    Margin="0,0,0,12"/>
 
                         <StackPanel IsVisible="{Binding IsEmailChangeDetailsStep}">
-                            <TextBlock Text="Новый адрес" Classes="HeaderText" Margin="0,0,0,6"/>
+                            <TextBlock Text="{loc:Loc Key=Security_NewAddress}" Classes="HeaderText" Margin="0,0,0,6"/>
                             <TextBox Text="{Binding NewEmail}"
                                      Classes="ModernTextBox"
                                      Height="42"
                                      Padding="12,0"
                                      CaretBrush="{DynamicResource PrimaryBrush}"/>
-                            <TextBlock Text="Для подтверждения потребуется текущий пароль."
+                            <TextBlock Text="{loc:Loc Key=Security_CurrentPasswordNeeded}"
                                        Classes="HintText"
                                        Margin="0,8,0,12"
                                        TextWrapping="Wrap"/>
-                            <TextBlock Text="Текущий пароль" Classes="HeaderText" Margin="0,0,0,6"/>
+                            <TextBlock Text="{loc:Loc Key=Security_CurrentPassword}" Classes="HeaderText" Margin="0,0,0,6"/>
                             <TextBox PasswordChar="●" Classes="PasswordBoxStyle"
                                          Height="42"
                                          Padding="12,0"
                                          CaretBrush="{DynamicResource PrimaryBrush}" Text="{Binding CurrentPassword, Mode=TwoWay}"/>
-                            <Button Content="ОТПРАВИТЬ КОД"
+                            <Button Content="{loc:Loc Key=Common_SendCode}"
                                     Command="{Binding RequestEmailChangeCodeCommand}"
                                     Classes="PrimaryButtonStyle"
                                     Height="40"
@@ -97,7 +98,7 @@
                         </StackPanel>
 
                         <StackPanel IsVisible="{Binding IsEmailChangeConfirmationStep}">
-                            <TextBlock Text="Код подтверждения"
+                            <TextBlock Text="{loc:Loc Key=Common_VerificationCode}"
                                        Classes="HeaderText"
                                        Margin="0,0,0,6"/>
                             <TextBox Text="{Binding EmailChangeCode}"
@@ -106,13 +107,13 @@
                                      Padding="12,0"
                                      MaxLength="6"
                                      CaretBrush="{DynamicResource PrimaryBrush}"/>
-                            <Button Content="ПОДТВЕРДИТЬ НОВУЮ ПОЧТУ"
+                            <Button Content="{loc:Loc Key=Security_ConfirmNewEmail}"
                                     Command="{Binding ConfirmEmailChangeCommand}"
                                     Classes="PrimaryButtonStyle"
                                     Height="40"
                                     HorizontalAlignment="Stretch"
                                     Margin="0,12,0,0"/>
-                            <Button Content="ИЗМЕНИТЬ АДРЕС"
+                            <Button Content="{loc:Loc Key=Security_ChangeAddress}"
                                     Command="{Binding BackToEmailChangeDetailsCommand}"
                                     Classes="GhostButtonStyle"
                                     Height="34"
@@ -120,7 +121,7 @@
                                     Margin="0,6,0,0"/>
                         </StackPanel>
 
-                        <Button Content="ОТМЕНА"
+                        <Button Content="{loc:Loc Key=Common_Cancel}"
                                 Command="{Binding CancelEmailChangeCommand}"
                                 Classes="GhostButtonStyle"
                                 Height="34"
@@ -132,10 +133,10 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="СБРОС ПАРОЛЯ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <TextBlock Text="{loc:Loc Key=Security_PasswordReset}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                 <Border Classes="ModernCard">
                     <StackPanel>
-                        <TextBlock Text="Сброс проходит в три шага: почта, код из письма и новый пароль."
+                        <TextBlock Text="{loc:Loc Key=Security_ResetSteps}"
                                    FontSize="12"
                                    Foreground="{DynamicResource GrayBrush}"
                                    Margin="5,0,0,10"
@@ -153,15 +154,15 @@
                                    IsVisible="{Binding HasPasswordResetMessage}"/>
 
                         <StackPanel IsVisible="{Binding IsPasswordResetEmailStep}">
-                            <TextBlock Text="ШАГ 1 ИЗ 3" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
-                            <TextBlock Text="На какую почту отправить код?" Classes="HeaderText" Margin="0,0,0,10"/>
+                            <TextBlock Text="{loc:Loc Key=Security_StepOne}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{loc:Loc Key=Security_ResetEmailQuestion}" Classes="HeaderText" Margin="0,0,0,10"/>
                             <TextBox Text="{Binding ResetEmail}"
                                      Classes="ModernTextBox"
                                      Height="42"
                                      Padding="12,0"
                                      VerticalContentAlignment="Center"
                                      CaretBrush="{DynamicResource PrimaryBrush}"/>
-                            <Button Content="ПОЛУЧИТЬ КОД"
+                            <Button Content="{loc:Loc Key=Security_GetCode}"
                                     Command="{Binding RequestResetCodeCommand}"
                                     Classes="PrimaryButtonStyle"
                                     Height="40"
@@ -170,29 +171,29 @@
                         </StackPanel>
 
                         <StackPanel IsVisible="{Binding IsPasswordResetCodeStep}">
-                            <TextBlock Text="ШАГ 2 ИЗ 3" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
-                            <TextBlock Text="{Binding ResetEmail, StringFormat='Введите код из письма, отправленного на {0}.'}"
-                                       Classes="HintText"
-                                       Margin="0,0,0,12"
-                                       TextWrapping="Wrap"/>
-                            <TextBlock Text="Код подтверждения" Classes="HeaderText" Margin="0,0,0,6"/>
+                            <TextBlock Text="{loc:Loc Key=Security_StepTwo}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
+                            <StackPanel Margin="0,0,0,12">
+                                <TextBlock Text="{loc:Loc Key=Security_CodeSentTo}" Classes="HintText" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding ResetEmail}" Classes="HintText" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <TextBlock Text="{loc:Loc Key=Common_VerificationCode}" Classes="HeaderText" Margin="0,0,0,6"/>
                             <TextBox Text="{Binding ResetCode}"
                                      Classes="ModernTextBox"
                                      Height="42"
                                      Padding="12,0"
                                      MaxLength="32"
                                      CaretBrush="{DynamicResource PrimaryBrush}"/>
-                            <TextBlock Text="Сервер проверит код при завершении сброса пароля."
+                            <TextBlock Text="{loc:Loc Key=Security_CodeVerificationInfo}"
                                        Classes="HintText"
                                        Margin="0,8,0,0"
                                        TextWrapping="Wrap"/>
-                            <Button Content="ДАЛЕЕ"
+                            <Button Content="{loc:Loc Key=Common_Next}"
                                     Command="{Binding ContinueToNewPasswordCommand}"
                                     Classes="PrimaryButtonStyle"
                                     Height="40"
                                     HorizontalAlignment="Stretch"
                                     Margin="0,12,0,0"/>
-                            <Button Content="ИЗМЕНИТЬ ПОЧТУ"
+                            <Button Content="{loc:Loc Key=Security_ChangeEmail}"
                                     Command="{Binding BackToResetEmailCommand}"
                                     Classes="GhostButtonStyle"
                                     Height="34"
@@ -201,28 +202,28 @@
                         </StackPanel>
 
                         <StackPanel IsVisible="{Binding IsPasswordResetPasswordStep}">
-                            <TextBlock Text="ШАГ 3 ИЗ 3" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
-                            <TextBlock Text="Придумайте новый пароль и повторите его для проверки."
+                            <TextBlock Text="{loc:Loc Key=Security_StepThree}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{loc:Loc Key=Security_NewPasswordPrompt}"
                                        Classes="HintText"
                                        Margin="0,0,0,12"
                                        TextWrapping="Wrap"/>
-                            <TextBlock Text="Новый пароль" Classes="HeaderText" Margin="0,0,0,6"/>
+                            <TextBlock Text="{loc:Loc Key=Auth_NewPassword}" Classes="HeaderText" Margin="0,0,0,6"/>
                             <TextBox PasswordChar="●" Classes="PasswordBoxStyle"
                                          Height="42"
                                          Padding="12,0"
                                          CaretBrush="{DynamicResource PrimaryBrush}" Text="{Binding NewPassword, Mode=TwoWay}"/>
-                            <TextBlock Text="Повторите новый пароль" Classes="HeaderText" Margin="0,12,0,6"/>
+                            <TextBlock Text="{loc:Loc Key=Security_RepeatNewPassword}" Classes="HeaderText" Margin="0,12,0,6"/>
                             <TextBox PasswordChar="●" Classes="PasswordBoxStyle"
                                          Height="42"
                                          Padding="12,0"
                                          CaretBrush="{DynamicResource PrimaryBrush}" Text="{Binding ConfirmPassword, Mode=TwoWay}"/>
-                            <Button Content="СБРОСИТЬ ПАРОЛЬ"
+                            <Button Content="{loc:Loc Key=Security_ResetPasswordSubmit}"
                                     Command="{Binding ChangePasswordCommand}"
                                     Classes="PrimaryButtonStyle"
                                     Height="40"
                                     HorizontalAlignment="Stretch"
                                     Margin="0,12,0,0"/>
-                            <Button Content="НАЗАД К ВВОДУ КОДА"
+                            <Button Content="{loc:Loc Key=Security_BackToCode}"
                                     Command="{Binding BackToResetCodeCommand}"
                                     Classes="GhostButtonStyle"
                                     Height="34"
@@ -240,18 +241,19 @@
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel>
 
-                <TextBlock Text="АКТИВНЫЕ СЕССИИ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                <TextBlock Text="{loc:Loc Key=Security_ActiveSessions}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                 <Border Classes="ModernCard" Margin="0,0,0,20">
                     <StackPanel>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
                             <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                <TextBlock Text="Управление доступом" Classes="HeaderText"/>
-                                <TextBlock Text="{Binding ActiveSessions, StringFormat='Всего активных устройств: {0}'}"
-                                           Classes="HintText"
-                                           IsVisible="{Binding IsSessionCountAvailable}"/>
+                                <TextBlock Text="{loc:Loc Key=Security_AccessManagement}" Classes="HeaderText"/>
+                                <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsSessionCountAvailable}">
+                                    <TextBlock Text="{loc:Loc Key=Security_ActiveDevices}" Classes="HintText" />
+                                    <TextBlock Text="{Binding ActiveSessions}" Classes="HintText" />
+                                </StackPanel>
                             </StackPanel>
                             <Button Grid.Column="1"
-                                        Content="Выйти со всех"
+                                        Content="{loc:Loc Key=Security_LogoutAll}"
                                         Command="{Binding LogoutAllDevicesCommand}"
                                         Classes="PrimaryButtonStyle" 
                                         Height="36" MinWidth="132" Padding="12,0" Margin="12,0,0,0"
@@ -275,7 +277,7 @@
                                     <Border Background="{DynamicResource InputBackgroundBrush}" CornerRadius="8" Padding="12" Margin="0,4">
                                         <Grid ColumnDefinitions="*,Auto">
                                             <StackPanel>
-                                                <TextBlock Text="Это устройство"
+                                                <TextBlock Text="{loc:Loc Key=Security_CurrentDevice}"
                                                            Foreground="{DynamicResource PrimaryBrush}"
                                                            FontSize="11"
                                                            IsVisible="{Binding IsCurrent}" />
@@ -283,7 +285,7 @@
                                                 <TextBlock Text="{Binding Location}" Classes="HintText" IsVisible="{Binding HasLocation}" />
                                                 <TextBlock Text="{Binding LastActive}" Classes="HintText" />
                                             </StackPanel>
-                                            <Button Grid.Column="1" Content="Выйти" Classes="GhostButtonStyle" VerticalAlignment="Center"
+                                            <Button Grid.Column="1" Content="{loc:Loc Key=Common_Logout}" Classes="GhostButtonStyle" VerticalAlignment="Center"
                                                     Command="{Binding $parent[ItemsControl].DataContext.LogoutDeviceCommand}"
                                                     CommandParameter="{Binding SessionId}" />
                                         </Grid>

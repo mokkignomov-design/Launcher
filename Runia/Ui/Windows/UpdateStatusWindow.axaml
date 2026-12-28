@@ -1,6 +1,7 @@
 <Window x:Class="Runia.Ui.Windows.UpdateStatusWindow"
         xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:Runia.Localization"
         Width="360" Height="96"
         WindowStartupLocation="Manual"
         Background="Transparent"
@@ -30,7 +31,7 @@
                        FontSize="12"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource TextBrush}"
-                       Text="Проверяем обновления..." />
+                        Text="{loc:Loc Key=Update_Checking}" />
             <ProgressBar Grid.Row="1"
                          Height="2"
                          Margin="18,30,0,0"

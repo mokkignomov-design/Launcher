@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:controls="using:Runia.Ui.Pages.Controls"
              xmlns:profile="using:Runia.Ui.Pages.Profile"
+             xmlns:loc="using:Runia.Localization"
              mc:Ignorable="d"
              d:DesignHeight="720"
              d:DesignWidth="1100"
@@ -19,15 +20,15 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20" VerticalAlignment="Center">
-            <TextBlock Text="Личный кабинет" FontSize="28" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="{loc:Loc Key=Profile_Title}" FontSize="28" FontWeight="Bold" VerticalAlignment="Center"/>
 
             <ComboBox Classes="PremiumComboBoxStyle"
                       SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
                       Width="200" Margin="20,0,0,0"
                       VerticalAlignment="Center">
-                <ComboBoxItem Content="Главная"/>
-                <ComboBoxItem Content="Безопасность"/>
-                <ComboBoxItem Content="История платежей"/>
+                <ComboBoxItem Content="{loc:Loc Key=Profile_TabHome}"/>
+                <ComboBoxItem Content="{loc:Loc Key=Profile_TabSecurity}"/>
+                <ComboBoxItem Content="{loc:Loc Key=Profile_TabPayments}"/>
             </ComboBox>
         </StackPanel>
 
@@ -56,47 +57,50 @@
 
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,0,0,20">
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Ваши Данные" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                                <TextBlock Text="{loc:Loc Key=Profile_UserData}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                                 <Border Classes="ModernCard" MinHeight="160">
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="Никнейм" Classes="HintText" Margin="0,0,0,2"/>
+                                        <TextBlock Text="{loc:Loc Key=Profile_Nickname}" Classes="HintText" Margin="0,0,0,2"/>
                                         <TextBlock Text="{Binding Username}" Classes="HeaderText" Margin="0,0,0,12"/>
-                                        <TextBlock Text="Основная почта" Classes="HintText" Margin="0,0,0,2"/>
+                                        <TextBlock Text="{loc:Loc Key=Profile_PrimaryEmail}" Classes="HintText" Margin="0,0,0,2"/>
                                         <TextBlock Text="{Binding PrimaryEmail}" Classes="HeaderText" TextWrapping="Wrap" Margin="0,0,0,12"/>
-                                        <TextBlock Text="Дата регистрации" Classes="HintText" Margin="0,0,0,2"/>
+                                        <TextBlock Text="{loc:Loc Key=Profile_RegistrationDate}" Classes="HintText" Margin="0,0,0,2"/>
                                         <TextBlock Text="{Binding RegDate}" Classes="HeaderText"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
                             <StackPanel Grid.Column="1" VerticalAlignment="Top">
-                                <TextBlock Text="Баланс" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                                <TextBlock Text="{loc:Loc Key=Profile_Balance}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                                 <Border Classes="ModernCard" VerticalAlignment="Top">
                                     <StackPanel VerticalAlignment="Top">
-                                        <TextBlock Text="Текущий баланс" Classes="HeaderText" FontSize="14"/>
-                                        <TextBlock Text="Доступно для покупок" Classes="HintText"/>
+                                        <TextBlock Text="{loc:Loc Key=Profile_CurrentBalance}" Classes="HeaderText" FontSize="14"/>
+                                        <TextBlock Text="{loc:Loc Key=Profile_AvailablePurchases}" Classes="HintText"/>
                                         <TextBlock Text="{Binding Balance, StringFormat='{}{0} ₽'}" Foreground="{DynamicResource PrimaryBrush}" FontSize="20" FontWeight="Bold" Margin="0,12,0,0"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
                         </Grid>
 
-                        <TextBlock Text="Игровая Статистика" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                        <TextBlock Text="{loc:Loc Key=Profile_GameStats}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
                         <Border x:Name="ProfileStats" Classes="ModernCard" Padding="10,8">
                             <UniformGrid Columns="4" Rows="1">
                                 <StackPanel Margin="6,4">
-                                    <TextBlock Text="Время в игре" Classes="HintText"/>
-                                    <TextBlock Text="{Binding PlayedHours, StringFormat='{}{0} ч.'}" Classes="HeaderText" FontSize="16"/>
+                                    <TextBlock Text="{loc:Loc Key=Profile_PlayTime}" Classes="HintText"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="{Binding PlayedHours}" Classes="HeaderText" FontSize="16"/>
+                                        <TextBlock Text="{loc:Loc Key=Profile_HourUnit}" Classes="HeaderText" FontSize="16"/>
+                                    </StackPanel>
                                 </StackPanel>
                                 <StackPanel Margin="6,4">
-                                    <TextBlock Text="Роль" Classes="HintText"/>
+                                    <TextBlock Text="{loc:Loc Key=Profile_Role}" Classes="HintText"/>
                                     <TextBlock Text="{Binding Role}" Classes="HeaderText" FontSize="16" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <StackPanel Margin="6,4">
-                                    <TextBlock Text="Убийств" Classes="HintText"/>
+                                    <TextBlock Text="{loc:Loc Key=Profile_Kills}" Classes="HintText"/>
                                     <TextBlock Text="{Binding Kills}" Classes="HeaderText" FontSize="16"/>
                                 </StackPanel>
                                 <StackPanel Margin="6,4">
-                                    <TextBlock Text="Смертей" Classes="HintText"/>
+                                    <TextBlock Text="{loc:Loc Key=Profile_Deaths}" Classes="HintText"/>
                                     <TextBlock Text="{Binding Deaths}" Classes="HeaderText" FontSize="16"/>
                                 </StackPanel>
                             </UniformGrid>
@@ -104,8 +108,11 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="2">
-                        <TextBlock Text="Скин" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
-                        <Border x:Name="SkinCard" Classes="CharacterCardStyle" Height="340">
+                        <TextBlock Text="{loc:Loc Key=Profile_Skin}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource GrayBrush}" Margin="5,0,0,10"/>
+                        <Border x:Name="SkinCard" Classes="CharacterCardStyle"
+                                MinHeight="320"
+                                MaxHeight="520"
+                                VerticalAlignment="Stretch">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="*"/>
@@ -115,7 +122,7 @@
                                 <controls:SkinViewer Grid.Row="0" SkinSource="{Binding SkinSource}" Margin="-8"/>
 
                                 <StackPanel Grid.Row="1" Margin="4" VerticalAlignment="Bottom">
-                                    <Button x:Name="ChangeSkinButton" Content="Изменить скин"
+                                    <Button x:Name="ChangeSkinButton" Content="{loc:Loc Key=Profile_ChangeSkin}"
                                             Command="{Binding LoadSkinCommand}"
                                             Classes="PrimaryButtonStyle"
                                             HorizontalAlignment="Stretch"

@@ -29,6 +29,9 @@
     <Setting Name="AutoUpdate" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
+    <Setting Name="Language" Type="System.String" Scope="User">
+      <Value Profile="(Default)">ru-RU</Value>
+    </Setting>
     <Setting Name="SkinRenderMode" Type="System.String" Scope="User">
       <Value Profile="(Default)">Detailed</Value>
     </Setting>

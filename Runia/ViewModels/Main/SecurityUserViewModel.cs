@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Runia.Services.Common;
 using Runia.Services.Auth;
 using Runia.Services.Core.Infrastructure.Network.Clients;
+using Runia.Localization;
 using System.Globalization;
 using System.Text.Json;
 using System.Diagnostics;
@@ -74,7 +75,9 @@ namespace Runia.ViewModels.Main
         public bool IsPasswordResetPasswordStep => PasswordResetStep == 3;
         public bool IsEmailChangeDetailsStep => EmailChangeStep == 1;
         public bool IsEmailChangeConfirmationStep => EmailChangeStep == 2;
-        public string OriginalEmailDisplay => string.IsNullOrWhiteSpace(OriginalEmail) ? "Не указана" : OriginalEmail;
+        public string OriginalEmailDisplay => string.IsNullOrWhiteSpace(OriginalEmail)
+            ? LocalizationService.Instance.GetString("Security_UnknownEmail")
+            : OriginalEmail;
         public bool HasAccountError => !string.IsNullOrWhiteSpace(AccountError);
         public bool HasEmailChangeError => !string.IsNullOrWhiteSpace(EmailChangeError);
         public bool HasEmailChangeMessage => !string.IsNullOrWhiteSpace(EmailChangeMessage);
@@ -118,12 +121,12 @@ namespace Runia.ViewModels.Main
                 var result = await _userClient.GetCurrentUserProfileAsync();
                 if (!result.IsSuccess || result.Data is null)
                 {
-                    AccountError = result.ErrorMessage ?? "Не удалось загрузить данные аккаунта.";
+                    AccountError = result.ErrorMessage ?? LocalizationService.Instance.GetString("Security_AccountLoadError");
                     return;
                 }
 
                 PrimaryEmail = string.IsNullOrWhiteSpace(result.Data.PrimaryEmail)
-                    ? "Не указана"
+                    ? LocalizationService.Instance.GetString("Security_UnknownEmail")
                     : result.Data.PrimaryEmail;
                 OriginalEmail = !string.IsNullOrWhiteSpace(result.Data.OriginalEmail)
                     ? result.Data.OriginalEmail
@@ -135,7 +138,7 @@ namespace Runia.ViewModels.Main
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to load account details");
-                AccountError = "Не удалось загрузить данные аккаунта.";
+                AccountError = LocalizationService.Instance.GetString("Security_AccountLoadError");
             }
         }
 
@@ -180,7 +183,7 @@ namespace Runia.ViewModels.Main
             EmailChangeMessage = string.Empty;
             if (string.IsNullOrWhiteSpace(NewEmail) || string.IsNullOrWhiteSpace(CurrentPassword))
             {
-                EmailChangeError = "Введите новую почту и текущий пароль.";
+                EmailChangeError = LocalizationService.Instance.GetString("Security_EmailChangeInputError");
                 return;
             }
 
@@ -190,7 +193,7 @@ namespace Runia.ViewModels.Main
                 var result = await _authClient.RequestEmailChangeAsync(NewEmail.Trim(), CurrentPassword);
                 if (!result.IsSuccess)
                 {
-                    EmailChangeError = result.ErrorMessage ?? "Не удалось запросить смену почты.";
+                    EmailChangeError = result.ErrorMessage ?? LocalizationService.Instance.GetString("Security_EmailChangeRequestError");
                     return;
                 }
 
@@ -198,13 +201,13 @@ namespace Runia.ViewModels.Main
                 EmailChangeCode = string.Empty;
                 EmailChangeStep = 2;
                 EmailChangeMessage = string.IsNullOrWhiteSpace(result.Data?.Message)
-                    ? $"Введите код, отправленный на {NewEmail.Trim()}."
+                    ? LocalizationService.Instance.Format("Security_EmailChangeSentTo", NewEmail.Trim())
                     : result.Data.Message;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to request account email change");
-                EmailChangeError = "Не удалось отправить код подтверждения.";
+                EmailChangeError = LocalizationService.Instance.GetString("Security_EmailChangeRequestError");
             }
             finally
             {
@@ -220,7 +223,7 @@ namespace Runia.ViewModels.Main
             var code = EmailChangeCode.Trim();
             if (code.Length != 6 || code.Any(character => character < '0' || character > '9'))
             {
-                EmailChangeError = "Введите шестизначный код из письма.";
+                EmailChangeError = LocalizationService.Instance.GetString("Security_EmailChangeCodeError");
                 return;
             }
 
@@ -231,7 +234,7 @@ namespace Runia.ViewModels.Main
                 var result = await _authClient.ConfirmEmailChangeAsync(code);
                 if (!result.IsSuccess || result.Data is null)
                 {
-                    EmailChangeError = result.ErrorMessage ?? "Не удалось подтвердить новую почту.";
+                    EmailChangeError = result.ErrorMessage ?? LocalizationService.Instance.GetString("Security_EmailChangeFailure");
                     return;
                 }
 
@@ -250,12 +253,12 @@ namespace Runia.ViewModels.Main
                     if (!string.IsNullOrWhiteSpace(profileResult.Data.OriginalEmail))
                         OriginalEmail = profileResult.Data.OriginalEmail;
                     AccountError = string.Empty;
-                    EmailChangeMessage = "Основная почта подтверждена и обновлена.";
+                    EmailChangeMessage = LocalizationService.Instance.GetString("Security_EmailChangeSuccess");
                 }
                 else
                 {
                     PrimaryEmail = requestedEmail;
-                    EmailChangeMessage = "Почта подтверждена, но не удалось обновить её маску в профиле. Обновите страницу позже.";
+                    EmailChangeMessage = LocalizationService.Instance.GetString("Security_EmailChangeProfileRefreshError");
                     _logger.LogWarning("Email change was confirmed, but the current profile could not be refreshed: {Error}", profileResult.ErrorMessage);
                 }
 
@@ -268,7 +271,7 @@ namespace Runia.ViewModels.Main
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to confirm account email change");
-                EmailChangeError = "Не удалось завершить смену почты. Повторите попытку.";
+                EmailChangeError = LocalizationService.Instance.GetString("Security_EmailChangeFailure");
             }
             finally
             {
@@ -287,7 +290,7 @@ namespace Runia.ViewModels.Main
                 var result = await _authClient.GetSessionsAsync();
                 if (!result.IsSuccess)
                 {
-                    SessionsError = result.ErrorMessage ?? "Не удалось загрузить список сессий.";
+                    SessionsError = result.ErrorMessage ?? LocalizationService.Instance.GetString("Security_SessionsLoadError");
                     _logger.LogWarning("GET /api/auth/sessions failed: {Error}", SessionsError);
                     Debug.WriteLine($"[SecurityUserViewModel] GET /api/auth/sessions failed: {SessionsError}");
                     return;
@@ -296,7 +299,7 @@ namespace Runia.ViewModels.Main
                 var sessionArray = FindSessionArray(result.Data);
                 if (sessionArray is null)
                 {
-                    SessionsError = "Сервер вернул неизвестный формат списка сессий.";
+                    SessionsError = LocalizationService.Instance.GetString("Security_SessionsResponseShapeError");
                     var shape = DescribeSessionShape(result.Data);
                     _logger.LogWarning("GET /api/auth/sessions returned an unsupported response shape: {Shape}", shape);
                     Debug.WriteLine($"[SecurityUserViewModel] GET /api/auth/sessions response shape: {shape}");
@@ -328,7 +331,7 @@ namespace Runia.ViewModels.Main
 
                 if (invalidItems > 0 && loadedSessions.Count == 0)
                 {
-                    SessionsError = "Не удалось распознать записи сессий в ответе сервера.";
+                    SessionsError = LocalizationService.Instance.GetString("Security_SessionsParseError");
                     var shape = DescribeSessionShape(result.Data);
                     _logger.LogWarning("GET /api/auth/sessions records could not be parsed: {Shape}", shape);
                     Debug.WriteLine($"[SecurityUserViewModel] GET /api/auth/sessions records could not be parsed: {shape}");
@@ -342,13 +345,13 @@ namespace Runia.ViewModels.Main
                 Debug.WriteLine($"[SecurityUserViewModel] GET /api/auth/sessions returned {loadedSessions.Count} parseable sessions.");
                 if (invalidItems > 0)
                 {
-                    SessionsError = $"Не удалось показать записей: {invalidItems}.";
+                    SessionsError = LocalizationService.Instance.Format("Security_SessionsSkippedItems", invalidItems);
                 }
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to load account sessions");
-                SessionsError = "Не удалось загрузить список сессий.";
+                SessionsError = LocalizationService.Instance.GetString("Security_SessionsLoadError");
             }
             finally
             {
@@ -364,7 +367,7 @@ namespace Runia.ViewModels.Main
 
             if (string.IsNullOrWhiteSpace(ResetEmail))
             {
-                PasswordResetError = "Введите почту аккаунта.";
+                PasswordResetError = LocalizationService.Instance.GetString("Security_ResetEmailRequired");
                 return;
             }
 
@@ -374,7 +377,7 @@ namespace Runia.ViewModels.Main
                 var result = await _authClient.RequestPasswordResetAsync(ResetEmail.Trim());
                 if (!result.IsSuccess)
                 {
-                    PasswordResetError = result.ErrorMessage ?? "Не удалось отправить код.";
+                    PasswordResetError = result.ErrorMessage ?? LocalizationService.Instance.GetString("Security_ResetCodeSendError");
                     return;
                 }
 
@@ -382,12 +385,12 @@ namespace Runia.ViewModels.Main
                 NewPassword = string.Empty;
                 ConfirmPassword = string.Empty;
                 PasswordResetStep = 2;
-                PasswordResetMessage = $"Если адрес зарегистрирован, код отправлен на {ResetEmail.Trim()}.";
+                PasswordResetMessage = LocalizationService.Instance.Format("Security_ResetCodeSentTo", ResetEmail.Trim());
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to request password reset code");
-                PasswordResetError = "Не удалось отправить код подтверждения.";
+                PasswordResetError = LocalizationService.Instance.GetString("Security_ResetCodeSendError");
             }
             finally
             {
@@ -402,7 +405,7 @@ namespace Runia.ViewModels.Main
             PasswordResetMessage = string.Empty;
             if (string.IsNullOrWhiteSpace(ResetCode))
             {
-                PasswordResetError = "Введите код из письма.";
+                PasswordResetError = LocalizationService.Instance.GetString("Security_ResetCodeRequired");
                 return;
             }
 
@@ -433,13 +436,13 @@ namespace Runia.ViewModels.Main
 
             if (string.IsNullOrWhiteSpace(ResetCode))
             {
-                PasswordResetError = "Вернитесь на шаг с кодом и введите его.";
+                PasswordResetError = LocalizationService.Instance.GetString("Security_ResetCodeStepRequired");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(NewPassword) || NewPassword != ConfirmPassword)
             {
-                PasswordResetError = "Введите новый пароль и повторите его без ошибок.";
+                PasswordResetError = LocalizationService.Instance.GetString("Security_ResetPasswordValidation");
                 return;
             }
 
@@ -452,27 +455,29 @@ namespace Runia.ViewModels.Main
                     if (IsInvalidResetCodeError(result.ErrorMessage))
                     {
                         PasswordResetStep = 2;
-                        PasswordResetError = "Код неверный или срок его действия истёк. Проверьте код или запросите новый.";
+                        PasswordResetError = LocalizationService.Instance.GetString("Security_ResetCodeInvalid");
                     }
                     else
                     {
-                        PasswordResetError = result.ErrorMessage ?? "Не удалось изменить пароль.";
+                        PasswordResetError = result.ErrorMessage ?? LocalizationService.Instance.GetString("Security_ResetPasswordFailure");
                     }
                     return;
                 }
 
-                _dialog.ShowMessage("Пароль успешно изменён.", "Сброс пароля");
+                _dialog.ShowMessage(
+                    LocalizationService.Instance.GetString("Security_ResetPasswordSuccess"),
+                    LocalizationService.Instance.GetString("Security_PasswordReset"));
                 ResetCode = string.Empty;
                 NewPassword = string.Empty;
                 ConfirmPassword = string.Empty;
                 ResetEmail = string.Empty;
                 PasswordResetStep = 1;
-                PasswordResetMessage = "Пароль успешно изменён.";
+                PasswordResetMessage = LocalizationService.Instance.GetString("Security_ResetPasswordSuccess");
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to change password");
-                PasswordResetError = "Не удалось изменить пароль.";
+                PasswordResetError = LocalizationService.Instance.GetString("Security_ResetPasswordFailure");
             }
             finally
             {
@@ -484,8 +489,8 @@ namespace Runia.ViewModels.Main
         private async Task LogoutAllDevicesAsync()
         {
             var confirmed = await _dialog.ShowConfirmationAsync(
-                "Вы выйдете из аккаунта на всех устройствах. Продолжить?",
-                "Подтверждение");
+                LocalizationService.Instance.GetString("Security_LogoutAllConfirmation"),
+                LocalizationService.Instance.GetString("Common_ConfirmationTitle"));
 
             if (!confirmed)
             {
@@ -497,7 +502,7 @@ namespace Runia.ViewModels.Main
                 var result = await _authClient.RevokeAllSessionsAsync();
                 if (!result.IsSuccess)
                 {
-                    _dialog.ShowError(result.ErrorMessage ?? "Не удалось завершить сессии.", "Безопасность");
+                    _dialog.ShowError(result.ErrorMessage ?? LocalizationService.Instance.GetString("Security_SessionRevokeError"), LocalizationService.Instance.GetString("Security_Title"));
                     return;
                 }
 
@@ -510,7 +515,7 @@ namespace Runia.ViewModels.Main
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to logout all devices");
-                _dialog.ShowError("Не удалось завершить все сессии.", "Безопасность");
+                _dialog.ShowError(LocalizationService.Instance.GetString("Security_LogoutAllError"), LocalizationService.Instance.GetString("Security_Title"));
             }
         }
 
@@ -522,7 +527,7 @@ namespace Runia.ViewModels.Main
                 var result = await _authClient.RevokeSessionAsync(sessionId);
                 if (!result.IsSuccess)
                 {
-                    _dialog.ShowError(result.ErrorMessage ?? "Не удалось завершить сессию.", "Безопасность");
+                    _dialog.ShowError(result.ErrorMessage ?? LocalizationService.Instance.GetString("Security_SessionRevokeError"), LocalizationService.Instance.GetString("Security_Title"));
                     return;
                 }
 
@@ -532,7 +537,7 @@ namespace Runia.ViewModels.Main
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to logout device");
-                _dialog.ShowError("Не удалось завершить сессию.", "Безопасность");
+                _dialog.ShowError(LocalizationService.Instance.GetString("Security_SessionRevokeError"), LocalizationService.Instance.GetString("Security_Title"));
             }
         }
 
@@ -682,7 +687,7 @@ namespace Runia.ViewModels.Main
             return null;
         }
 
-        private static string FormatDeviceName(JsonElement item)
+        private string FormatDeviceName(JsonElement item)
         {
             var name = ReadString(item, "deviceName", "device");
             if (!string.IsNullOrWhiteSpace(name) && !LooksLikeUserAgent(name)
@@ -694,7 +699,7 @@ namespace Runia.ViewModels.Main
             var deviceInfo = ReadString(item, "deviceInfo", "userAgent") ?? name;
             if (string.IsNullOrWhiteSpace(deviceInfo) || IPAddress.TryParse(deviceInfo, out _))
             {
-                return "Устройство";
+                return LocalizationService.Instance.GetString("Security_UnknownDevice");
             }
 
             string? platform = deviceInfo.Contains("Android", StringComparison.OrdinalIgnoreCase) ? "Android"
@@ -719,7 +724,7 @@ namespace Runia.ViewModels.Main
             }
 
             return LooksLikeUserAgent(deviceInfo) || deviceInfo.Length > 48
-                ? "Устройство не распознано"
+                ? LocalizationService.Instance.GetString("Security_UnrecognizedDevice")
                 : deviceInfo.Trim();
         }
 
@@ -737,19 +742,19 @@ namespace Runia.ViewModels.Main
             || value.Contains("Windows NT", StringComparison.OrdinalIgnoreCase)
             || value.Contains("Gecko/", StringComparison.OrdinalIgnoreCase);
 
-        private static string FormatLastActive(string? lastActive, string? createdAt)
+        private string FormatLastActive(string? lastActive, string? createdAt)
         {
             if (DateTimeOffset.TryParse(lastActive, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var lastActiveAt))
             {
-                return $"Последняя активность: {lastActiveAt.ToLocalTime():dd.MM.yyyy HH:mm}";
+                return LocalizationService.Instance.Format("Security_LastActiveFormat", lastActiveAt.ToLocalTime());
             }
 
             if (DateTimeOffset.TryParse(createdAt, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var createdAtTime))
             {
-                return $"Вход выполнен: {createdAtTime.ToLocalTime():dd.MM.yyyy HH:mm}";
+                return LocalizationService.Instance.Format("Security_LoginAtFormat", createdAtTime.ToLocalTime());
             }
 
-            return "Активность не указана";
+            return LocalizationService.Instance.GetString("Security_ActivityUnknown");
         }
     }
 

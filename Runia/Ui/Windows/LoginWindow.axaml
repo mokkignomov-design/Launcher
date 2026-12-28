@@ -1,10 +1,11 @@
 <Window x:Class="Runia.Ui.Windows.LoginWindow"
         xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:Runia.Localization"
         WindowStartupLocation="CenterScreen"
         SystemDecorations="None"
         Background="Transparent"
-        Title="Runia — вход"
+        Title="{loc:Loc Key=LoginWindow_Title}"
         Height="520"
         Width="860">
     <Border x:Name="MainBorder"
@@ -39,17 +40,17 @@
                                 Background="{DynamicResource PrimaryBrush}"
                                 CornerRadius="2" />
                         <StackPanel Spacing="2">
-                            <TextBlock Text="ТВОЯ ИГРА."
+                            <TextBlock Text="{loc:Loc Key=LoginWindow_TaglineGame}"
                                        FontSize="26"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource LoginBannerTextBrush}" />
-                            <TextBlock Text="ТВОЁ СООБЩЕСТВО."
+                            <TextBlock Text="{loc:Loc Key=LoginWindow_TaglineCommunity}"
                                        FontSize="26"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource LoginBannerTextBrush}"
                                        TextWrapping="Wrap" />
                         </StackPanel>
-                        <TextBlock Text="Присоединяйся к Runia — миру без P2W."
+                        <TextBlock Text="{loc:Loc Key=LoginWindow_Description}"
                                    FontSize="13"
                                    LineHeight="19"
                                    Foreground="{DynamicResource LoginBannerTextBrush}"

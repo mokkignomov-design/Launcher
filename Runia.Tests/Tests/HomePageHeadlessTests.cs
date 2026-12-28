@@ -65,7 +65,7 @@ public class HomePageHeadlessTests
         var path = Path.Combine(Path.GetTempPath(), $"Runia-image-{Guid.NewGuid():N}.png");
         try
         {
-            using (var asset = AssetLoader.Open(new Uri("avares://Runia/assets/Icons/discord-small.png")))
+            using (var asset = AssetLoader.Open(new Uri("avares://Runia/assets/Icons/nav-news.png")))
             using (var file = File.Create(path))
                 asset.CopyTo(file);
 
@@ -188,7 +188,7 @@ public class HomePageHeadlessTests
             var cache = (Dictionary<string, WeakReference<IImage>>)typeof(ImageSourceValueConverter)
                 .GetField("s_images", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
             Assert.InRange(cache.Count, 1, 128);
-            Assert.All(images, image => Assert.Equal(112, image.PixelSize.Width));
+            Assert.All(images, image => Assert.Equal(96, image.PixelSize.Width));
         }
         finally
         {
@@ -306,7 +306,6 @@ public class HomePageHeadlessTests
             Dispatcher.UIThread.RunJobs();
             window.UpdateLayout();
             var scroll = page.GetVisualDescendants().OfType<ScrollViewer>().Single(s => s.Name == "NewsScrollViewer");
-            var homePageScroll = page.FindControl<ScrollViewer>("HomePageScroll")!;
             var items = page.GetVisualDescendants().OfType<ItemsControl>().Single(c => ReferenceEquals(c.ItemsSource, model.NewsItems));
             var cards = items.GetVisualDescendants().OfType<Border>().Where(b => b.Classes.Contains("NewsCardStyle")).ToArray();
             Assert.Equal(count, cards.Length);
@@ -318,11 +317,15 @@ public class HomePageHeadlessTests
             Assert.Contains(page.GetVisualDescendants().OfType<Button>(), button => AutomationProperties.GetName(button) == "Discord");
             Assert.Contains(page.GetVisualDescendants().OfType<Button>(), button => AutomationProperties.GetName(button) == "Telegram");
             var newsArea = page.FindControl<Border>("NewsArea")!;
-            if (homePageScroll.Extent.Height <= homePageScroll.Viewport.Height + 1)
-            {
-                var newsBottom = newsArea.TranslatePoint(default, page)!.Value.Y + newsArea.Bounds.Height;
-                Assert.InRange(page.Bounds.Height - newsBottom, 0, 24);
-            }
+            Assert.Null(page.FindControl<ScrollViewer>("HomePageScroll"));
+            Assert.Equal(ScrollBarVisibility.Disabled, scroll.VerticalScrollBarVisibility);
+            var newsSection = page.FindControl<StackPanel>("NewsSection")!;
+            var sectionTop = newsSection.TranslatePoint(default, page)!.Value.Y;
+            var sectionBottom = sectionTop + newsSection.Bounds.Height;
+            var welcomeCard = page.FindControl<Border>("WelcomeCard")!;
+            var welcomeBottom = welcomeCard.TranslatePoint(default, page)!.Value.Y + welcomeCard.Bounds.Height;
+            Assert.True(sectionTop > welcomeBottom, "The news area should remain below the welcome card with whitespace between them.");
+            Assert.InRange(page.Bounds.Height - sectionBottom, 0, 24);
             Assert.Null(page.FindControl<TextBlock>("NewsCount"));
             Assert.Equal(ScrollBarVisibility.Visible, scroll.HorizontalScrollBarVisibility);
             Assert.True(scroll.AllowAutoHide);
@@ -331,6 +334,10 @@ public class HomePageHeadlessTests
             Assert.True(scrollbar.IsVisible);
             Assert.True(scrollbar.AllowAutoHide);
             Assert.False(scrollbar.IsExpanded);
+            Assert.Equal(8, scrollbar.Height);
+            var thumb = Assert.Single(scrollbar.GetVisualDescendants().OfType<Thumb>());
+            Assert.Equal(4, thumb.Height);
+            Assert.Equal(2, thumb.CornerRadius.TopLeft);
             Assert.Equal(336, HomePage.NewsSlotWidth);
             Assert.All(cards, card =>
             {
@@ -371,19 +378,23 @@ public class HomePageHeadlessTests
                 }
 
                 if (width == 1102)
-                    CheckScrollInteractions(window, page, scroll, scrollbar, cards);
+                    CheckScrollInteractions(window, scroll, scrollbar, cards);
             }
 
             foreach (var name in new[] { "Discord", "Telegram" })
             {
                 var button = page.GetVisualDescendants().OfType<Button>().Single(b => AutomationProperties.GetName(b) == name);
+                Assert.Equal(48, button.Bounds.Width);
+                Assert.Equal(48, button.Bounds.Height);
                 Assert.NotNull(button.Command);
                 Assert.True(button.Command.CanExecute(button.CommandParameter));
                 button.Command.Execute(button.CommandParameter);
                 Assert.Equal(button.CommandParameter, model.LastUrl);
-                var image = button.GetVisualDescendants().OfType<Image>().Single();
-                var bitmap = Assert.IsType<Bitmap>(image.Source);
-                Assert.Equal(112, Math.Max(bitmap.PixelSize.Width, bitmap.PixelSize.Height));
+                var icon = Assert.Single(button.GetVisualDescendants().OfType<PathIcon>());
+                Assert.Equal(28, icon.Bounds.Width);
+                Assert.Equal(28, icon.Bounds.Height);
+                Assert.NotNull(icon.Data);
+                Assert.IsType<IBrush>(icon.Foreground, exactMatch: false);
             }
 
             if (count == 0)
@@ -404,7 +415,31 @@ public class HomePageHeadlessTests
 
     private static void CheckOtherPages()
     {
-        var settings = new SettingsPage();
+        var settings = new SettingsPage
+        {
+            DataContext = new
+            {
+                ThemeModeText = "Тёмная тема",
+                ThemeHintText = "Оформление лаунчера",
+                IsDarkMode = true,
+                ThemePalettes = new[] { "Amber", "Graphite" },
+                SelectedThemePalette = "Amber",
+                SkinRenderHint = "Режим рендеринга",
+                SkinRenderModes = new[] { "OpenGL", "Software" },
+                SkinRenderMode = "OpenGL",
+                EnableSkinSsaa = false,
+                EnableSkinFxaa = false,
+                IsFullscreen = false,
+                JvmArgs = "-Xmx4G -XX:+UseG1GC",
+                GamePath = @"C:\Games\Runia",
+                AutoUpdate = true,
+                LatestVersion = "1.8.2",
+                IsCheckingUpdates = false,
+                RamAmount = 8,
+                ShowConsole = false,
+                AutoClose = false
+            }
+        };
         var window = new Window { Width = 1000, Height = 520, Content = settings };
         try
         {
@@ -413,11 +448,20 @@ public class HomePageHeadlessTests
             window.UpdateLayout();
             var scroll = settings.FindControl<ScrollViewer>("SettingsScroll")!;
             var gamePath = settings.FindControl<TextBox>("GamePathInput")!;
+            var scrollContent = Assert.IsType<Border>(scroll.Content);
+            Assert.Equal(32, scrollContent.Padding.Bottom);
+            var columns = Assert.IsType<Grid>(scrollContent.Child);
+            var leftColumn = Assert.Single(columns.Children.OfType<StackPanel>(), panel => Grid.GetColumn(panel) == 0);
+            var rightColumn = Assert.Single(columns.Children.OfType<StackPanel>(), panel => Grid.GetColumn(panel) == 2);
+            Assert.Contains(leftColumn.GetVisualAncestors(), ancestor => ReferenceEquals(ancestor, scroll));
+            Assert.Contains(rightColumn.GetVisualAncestors(), ancestor => ReferenceEquals(ancestor, scroll));
+            SaveSmokeScreenshot(window, "settings-start.png");
             Assert.True(scroll.Extent.Height > scroll.Viewport.Height);
             scroll.Offset = new Vector(0, scroll.Extent.Height - scroll.Viewport.Height);
             window.UpdateLayout();
             var bottom = gamePath.TranslatePoint(default, scroll)!.Value.Y + gamePath.Bounds.Height;
-            Assert.True(bottom <= scroll.Viewport.Height - 20, $"Missing bottom inset: {bottom}/{scroll.Viewport.Height}");
+            Assert.True(bottom <= scroll.Viewport.Height - 31, $"Missing bottom inset: {bottom}/{scroll.Viewport.Height}");
+            SaveSmokeScreenshot(window, "settings-end.png");
             Assert.True(scroll.Bounds.Right <= settings.Bounds.Width - 24);
 
             var profileModel = new ProfileModel();
@@ -426,7 +470,9 @@ public class HomePageHeadlessTests
             window.UpdateLayout();
             var skinCard = profile.FindControl<Border>("SkinCard")!;
             var stats = profile.FindControl<Border>("ProfileStats")!;
-            Assert.Equal(340, skinCard.Bounds.Height);
+            Assert.Equal(320, skinCard.MinHeight);
+            Assert.Equal(520, skinCard.MaxHeight);
+            Assert.InRange(skinCard.Bounds.Height, 320, 520);
             var statsBottom = stats.TranslatePoint(default, profile)!.Value.Y + stats.Bounds.Height;
             var skinBottom = skinCard.TranslatePoint(default, profile)!.Value.Y + skinCard.Bounds.Height;
             Assert.InRange(skinBottom - statsBottom, -100, 100);
@@ -456,7 +502,23 @@ public class HomePageHeadlessTests
             var servers = new ServerPage { DataContext = serversModel };
             window.Content = servers;
             window.UpdateLayout();
-            var card = Assert.Single(servers.GetVisualDescendants().OfType<Border>(), b => b.Classes.Contains("ServerCardStyle"));
+            var heading = Assert.Single(servers.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == "Серверы");
+            Assert.Equal(28, heading.FontSize);
+            Assert.Equal(FontWeight.Bold, heading.FontWeight);
+            Assert.Equal(16, heading.Margin.Bottom);
+            var wrapPanel = Assert.Single(servers.GetVisualDescendants().OfType<WrapPanel>());
+            Assert.Equal(Avalonia.Layout.Orientation.Horizontal, wrapPanel.Orientation);
+            var cards = servers.GetVisualDescendants().OfType<Border>()
+                .Where(border => border.Classes.Contains("ServerCardStyle"))
+                .ToArray();
+            Assert.Equal(3, cards.Length);
+            Assert.All(cards, card => Assert.Equal(340, card.Bounds.Width));
+            var firstCardOrigin = cards[0].TranslatePoint(default, wrapPanel)!.Value;
+            var secondCardOrigin = cards[1].TranslatePoint(default, wrapPanel)!.Value;
+            Assert.InRange(Math.Abs(secondCardOrigin.Y - firstCardOrigin.Y), 0, 1);
+            Assert.InRange(Math.Abs(secondCardOrigin.X - firstCardOrigin.X - cards[0].Bounds.Width - 24), 0, 1);
+            SaveSmokeScreenshot(window, "servers.png");
+            var card = cards[0];
             var online = Assert.Single(card.GetVisualDescendants().OfType<TextBlock>(), text => text.Text?.StartsWith("Онлайн:") == true);
             var play = Assert.Single(card.GetVisualDescendants().OfType<Button>(), button => Equals(button.Content, "Играть"));
             var onlineBottom = online.TranslatePoint(default, card)!.Value.Y + online.Bounds.Height;
@@ -479,6 +541,21 @@ public class HomePageHeadlessTests
         }
     }
 
+    private static void SaveSmokeScreenshot(Control control, string fileName)
+    {
+        var directory = Environment.GetEnvironmentVariable("RUNIA_SMOKE_DIR");
+        if (string.IsNullOrWhiteSpace(directory))
+            return;
+
+        Directory.CreateDirectory(directory);
+        var size = control.Bounds.Size;
+        using var bitmap = new RenderTargetBitmap(
+            new PixelSize((int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height)),
+            new Vector(96, 96));
+        bitmap.Render(control);
+        bitmap.Save(Path.Combine(directory, fileName));
+    }
+
     private static void AssertWholeVisibleCards(Border[] cards, ScrollViewer scroll)
     {
         foreach (var card in cards)
@@ -493,10 +570,8 @@ public class HomePageHeadlessTests
         }
     }
 
-    private static void CheckScrollInteractions(Window window, HomePage page, ScrollViewer scroll, ScrollBar scrollbar, Border[] cards)
+    private static void CheckScrollInteractions(Window window, ScrollViewer scroll, ScrollBar scrollbar, Border[] cards)
     {
-        var outer = page.FindControl<ScrollViewer>("HomePageScroll")!;
-        outer.Offset = new Vector(0, Math.Max(0, outer.Extent.Height - outer.Viewport.Height));
         scroll.Offset = default;
         window.UpdateLayout();
         var wheelPoint = scroll.TranslatePoint(new Point(120, 120), window)!.Value;
@@ -626,7 +701,12 @@ public class HomePageHeadlessTests
 
     private sealed class ServersModel
     {
-        public ObservableCollection<ServerPack> Servers { get; } = [new ServerPack { Title = "Сервер", ShortDesc = "Описание" }];
+        public ObservableCollection<ServerPack> Servers { get; } =
+        [
+            new ServerPack { Title = "Зимняя база", ShortDesc = "Кооперативное строительство и исследование заснеженных биомов.", Online = 42 },
+            new ServerPack { Title = "Тихая долина", ShortDesc = "Небольшой сервер для спокойного выживания с друзьями.", Online = 18 },
+            new ServerPack { Title = "Медные острова", ShortDesc = "Приключения, новые структуры и общие задания.", Online = 7 }
+        ];
         public ServerPack? Selected { get; private set; }
         public ServerPack? Joined { get; private set; }
         public ICommand SelectServerCommand => new TestCommand(value => Selected = (ServerPack?)value);
